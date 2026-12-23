@@ -1,0 +1,4330 @@
+{
+  "environment": {
+    "processor": "11th Gen Intel(R) Core(TM) i5-11600K @ 3.90GHz",
+    "physical_cores": 6,
+    "largest_thread_count": 6,
+    "load_average_before_the_run": 4.80810546875,
+    "python": "3.12.15",
+    "packages": {
+      "torch": "2.16.0+cpu",
+      "transformers": "5.27.1",
+      "tokenizers": "0.23.3",
+      "sentence-transformers": "6.3.0",
+      "qdrant-client": "1.21.0"
+    },
+    "seconds_waited_for_idle": 120.01368541305419
+  },
+  "assets": [
+    {
+      "repository": "HuggingFaceTB/SmolLM2-360M-Instruct",
+      "revision": "a10cc1512eabd3dde888204e902eca88bddb4951",
+      "licence": "apache-2.0",
+      "bytes": 726652059
+    },
+    {
+      "repository": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "licence": "apache-2.0",
+      "bytes": 91617680
+    },
+    {
+      "repository": "rajpurkar/squad_v2",
+      "revision": "3ffb306f725f7d2ce8394bc1873b24868140c412",
+      "licence": "cc-by-sa-4.0",
+      "bytes": 1359427
+    }
+  ],
+  "settings": {
+    "quality_questions": 50,
+    "timing_questions": 12,
+    "paragraphs": 300,
+    "seed": 2026,
+    "output_token_limit": 64
+  },
+  "speed_check": {
+    "context_tokens": 550,
+    "threads": {
+      "prompt": 4,
+      "step": 3
+    },
+    "one_token_ms_library_defaults": 101.9732630229555,
+    "one_token_ms_this_engine": 100.75304552447051,
+    "one_token_ms_by_threads": {
+      "1": 120.60745997587219,
+      "2": 106.67608201038092,
+      "3": 98.7550625577569,
+      "4": 100.88496305979788,
+      "6": 110.80418399069458
+    },
+    "block_tokens": 128,
+    "block_ms_by_threads": {
+      "1": 1131.486394093372,
+      "2": 620.2295559924096,
+      "3": 690.0950550334528,
+      "4": 516.5415169904009,
+      "6": 550.4877930507064
+    },
+    "new_mask_state_ms": 1.6701299682608806
+  },
+  "plan": {
+    "timing_seconds_available": 713.7286581409862,
+    "timing_seconds_per_question_predicted": 39.5152914240025,
+    "timing_questions": 10,
+    "quality_seconds_available": 406.7093456420116,
+    "quality_seconds_per_run": 5.574382455227896,
+    "quality_seconds_predicted": 301.0166525823064,
+    "quality_questions": 32,
+    "safety_factor": 1.25,
+    "budget_met": true,
+    "reduced": true
+  },
+  "quality": {
+    "free": {
+      "valid_call": {
+        "value": 0.375,
+        "low": 0.22933887309454212,
+        "high": 0.5474559264692255,
+        "n": 32,
+        "count": 12
+      },
+      "valid_answer": {
+        "value": 0.375,
+        "low": 0.22933887309454212,
+        "high": 0.5474559264692255,
+        "n": 32,
+        "count": 12
+      },
+      "cut_off": {
+        "value": 0.0,
+        "low": 0.0,
+        "high": 0.10717919825507058,
+        "n": 32,
+        "count": 0
+      },
+      "retrieval_hit": {
+        "value": 0.28125,
+        "low": 0.1556458049774277,
+        "high": 0.4537450942591657,
+        "n": 32,
+        "count": 9
+      },
+      "answered": {
+        "value": 0.25,
+        "low": 0.10182067491213048,
+        "high": 0.49498316535508774,
+        "n": 16,
+        "count": 4
+      },
+      "exact_match": {
+        "value": 0.0,
+        "low": 0.0,
+        "high": 0.19360768053443644,
+        "n": 16,
+        "count": 0
+      },
+      "token_f1": {
+        "value": 0.05208333333333333,
+        "low": 0.0,
+        "high": 0.125,
+        "n": 16
+      },
+      "token_f1_given_hit": {
+        "value": 0.20833333333333331,
+        "low": null,
+        "high": null,
+        "n": 4
+      },
+      "correct_citation": {
+        "value": 0.0625,
+        "low": 0.011119344764642547,
+        "high": 0.28328737570298934,
+        "n": 16,
+        "count": 1
+      },
+      "correct_abstention": {
+        "value": 0.125,
+        "low": 0.03497748774324047,
+        "high": 0.36022827265758683,
+        "n": 16,
+        "count": 2
+      }
+    },
+    "constrained": {
+      "valid_call": {
+        "value": 1.0,
+        "low": 0.8928208017449296,
+        "high": 1.0,
+        "n": 32,
+        "count": 32
+      },
+      "valid_answer": {
+        "value": 1.0,
+        "low": 0.8928208017449296,
+        "high": 1.0,
+        "n": 32,
+        "count": 32
+      },
+      "cut_off": {
+        "value": 0.0,
+        "low": 0.0,
+        "high": 0.10717919825507058,
+        "n": 32,
+        "count": 0
+      },
+      "retrieval_hit": {
+        "value": 0.78125,
+        "low": 0.6124500635075647,
+        "high": 0.8897616374739581,
+        "n": 32,
+        "count": 25
+      },
+      "answered": {
+        "value": 0.8125,
+        "low": 0.5699111903802587,
+        "high": 0.9340840092857186,
+        "n": 16,
+        "count": 13
+      },
+      "exact_match": {
+        "value": 0.0,
+        "low": 0.0,
+        "high": 0.19360768053443644,
+        "n": 16,
+        "count": 0
+      },
+      "token_f1": {
+        "value": 0.11875,
+        "low": 0.03125,
+        "high": 0.21666666666666665,
+        "n": 16
+      },
+      "token_f1_given_hit": {
+        "value": 0.12666666666666665,
+        "low": 0.03333333333333333,
+        "high": 0.2311111111111111,
+        "n": 15
+      },
+      "correct_citation": {
+        "value": 0.125,
+        "low": 0.03497748774324047,
+        "high": 0.36022827265758683,
+        "n": 16,
+        "count": 2
+      },
+      "correct_abstention": {
+        "value": 0.375,
+        "low": 0.18481232558863642,
+        "high": 0.6135895945449727,
+        "n": 16,
+        "count": 6
+      }
+    },
+    "constrained_minus_free": {
+      "valid_call": {
+        "value": 0.625,
+        "low": 0.46875,
+        "high": 0.78125,
+        "n": 32
+      },
+      "valid_answer": {
+        "value": 0.625,
+        "low": 0.46875,
+        "high": 0.78125,
+        "n": 32
+      },
+      "cut_off": {
+        "value": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 32
+      },
+      "retrieval_hit": {
+        "value": 0.5,
+        "low": 0.34375,
+        "high": 0.6875,
+        "n": 32
+      },
+      "answered": {
+        "value": 0.5625,
+        "low": 0.3125,
+        "high": 0.8125,
+        "n": 16
+      },
+      "exact_match": {
+        "value": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 16
+      },
+      "token_f1": {
+        "value": 0.06666666666666667,
+        "low": 0.0,
+        "high": 0.15,
+        "n": 16
+      },
+      "token_f1_given_hit": {
+        "value": 0.0,
+        "low": null,
+        "high": null,
+        "n": 4
+      },
+      "correct_citation": {
+        "value": 0.0625,
+        "low": 0.0,
+        "high": 0.1875,
+        "n": 16
+      },
+      "correct_abstention": {
+        "value": 0.25,
+        "low": 0.0625,
+        "high": 0.5,
+        "n": 16
+      }
+    }
+  },
+  "retrieval_hit_with_question_as_query": {
+    "value": 0.9375,
+    "low": 0.7985287685584542,
+    "high": 0.982689432968359,
+    "n": 32,
+    "count": 30
+  },
+  "timing": {
+    "conditions": [
+      {
+        "layout": "stable_first",
+        "cached": false,
+        "runs": 10,
+        "median_seconds": 8.70306229608832,
+        "quartile_1_seconds": 8.221481804241193,
+        "quartile_3_seconds": 9.114613002166152,
+        "reused_share": 0.0,
+        "mean_processed_tokens": 1444.1,
+        "mean_reused_tokens": 0.0,
+        "mean_output_tokens": 42.8,
+        "mean_input_seconds": 4.575126089015976,
+        "mean_output_seconds": 4.156690636079293,
+        "mean_total_seconds": 8.744355631095823,
+        "generation_share": 0.47603961087879354
+      },
+      {
+        "layout": "stable_first",
+        "cached": true,
+        "runs": 10,
+        "median_seconds": 5.647926650010049,
+        "quartile_1_seconds": 5.069697231869213,
+        "quartile_3_seconds": 6.09601100825239,
+        "reused_share": 0.7297278581815664,
+        "mean_processed_tokens": 390.3,
+        "mean_reused_tokens": 1053.8,
+        "mean_output_tokens": 42.8,
+        "mean_input_seconds": 1.5381550871185028,
+        "mean_output_seconds": 4.0239296985906545,
+        "mean_total_seconds": 5.574382455227896,
+        "generation_share": 0.7234570945285599
+      },
+      {
+        "layout": "variable_first",
+        "cached": false,
+        "runs": 10,
+        "median_seconds": 9.014860916533507,
+        "quartile_1_seconds": 8.413206806784729,
+        "quartile_3_seconds": 9.33640518860193,
+        "reused_share": 0.0,
+        "mean_processed_tokens": 1432.5,
+        "mean_reused_tokens": 0.0,
+        "mean_output_tokens": 44.1,
+        "mean_input_seconds": 4.5151189106050875,
+        "mean_output_seconds": 4.355590166314505,
+        "mean_total_seconds": 8.882393540604971,
+        "generation_share": 0.491008117676542
+      },
+      {
+        "layout": "variable_first",
+        "cached": true,
+        "runs": 10,
+        "median_seconds": 7.397342325944919,
+        "quartile_1_seconds": 7.055920938437339,
+        "quartile_3_seconds": 7.902475660172058,
+        "reused_share": 0.39008726003490396,
+        "mean_processed_tokens": 873.7,
+        "mean_reused_tokens": 558.8,
+        "mean_output_tokens": 44.1,
+        "mean_input_seconds": 2.964077300543431,
+        "mean_output_seconds": 4.466502373944968,
+        "mean_total_seconds": 7.458589545066934,
+        "generation_share": 0.6010974337950948
+      }
+    ],
+    "relative_saving": {
+      "stable_first": {
+        "total_seconds": {
+          "value": 0.36581688381076116,
+          "low": 0.33664404646663476,
+          "high": 0.3945067886209646,
+          "n": 10
+        },
+        "input_seconds": {
+          "value": 0.6585813656747859,
+          "low": 0.6256468215143964,
+          "high": 0.6917275959972669,
+          "n": 10
+        }
+      },
+      "variable_first": {
+        "total_seconds": {
+          "value": 0.1593649959568712,
+          "low": 0.12232073619905082,
+          "high": 0.22966635768057198,
+          "n": 10
+        },
+        "input_seconds": {
+          "value": 0.3377483594581362,
+          "low": 0.3134846246762266,
+          "high": 0.37371888246645685,
+          "n": 10
+        }
+      }
+    },
+    "reuse_by_step": {
+      "stable_first": {
+        "search_call": {
+          "mean_prompt_tokens": 535.8,
+          "mean_reused_tokens": 501.3
+        },
+        "answer": {
+          "mean_prompt_tokens": 908.3,
+          "mean_reused_tokens": 552.5
+        }
+      },
+      "variable_first": {
+        "search_call": {
+          "mean_prompt_tokens": 535.8,
+          "mean_reused_tokens": 5.4
+        },
+        "answer": {
+          "mean_prompt_tokens": 896.7,
+          "mean_reused_tokens": 553.4
+        }
+      }
+    }
+  },
+  "layout_outputs": {
+    "stable_first": {
+      "questions": 10,
+      "distinct_search_calls": 10,
+      "distinct_passage_lists": 10,
+      "scores": {
+        "valid_call": {
+          "value": 1.0,
+          "low": 0.7224672001371109,
+          "high": 1.0,
+          "n": 10,
+          "count": 10
+        },
+        "valid_answer": {
+          "value": 1.0,
+          "low": 0.7224672001371109,
+          "high": 1.0,
+          "n": 10,
+          "count": 10
+        },
+        "cut_off": {
+          "value": 0.0,
+          "low": 2.7755575615628914e-17,
+          "high": 0.27753279986288915,
+          "n": 10,
+          "count": 0
+        },
+        "retrieval_hit": {
+          "value": 0.7,
+          "low": 0.39677814746114537,
+          "high": 0.8922087325936989,
+          "n": 10,
+          "count": 7
+        },
+        "answered": {
+          "value": 0.8,
+          "low": 0.3755346297625255,
+          "high": 0.9637758913675698,
+          "n": 5,
+          "count": 4
+        },
+        "exact_match": {
+          "value": 0.0,
+          "low": 2.7755575615628914e-17,
+          "high": 0.43448246478317465,
+          "n": 5,
+          "count": 0
+        },
+        "token_f1": {
+          "value": 0.19999999999999998,
+          "low": 0.03333333333333333,
+          "high": 0.36666666666666664,
+          "n": 5
+        },
+        "token_f1_given_hit": {
+          "value": 0.24999999999999997,
+          "low": null,
+          "high": null,
+          "n": 4
+        },
+        "correct_citation": {
+          "value": 0.2,
+          "low": 0.03622410863243014,
+          "high": 0.6244653702374745,
+          "n": 5,
+          "count": 1
+        },
+        "correct_abstention": {
+          "value": 0.4,
+          "low": 0.11762077423264794,
+          "high": 0.769275718723987,
+          "n": 5,
+          "count": 2
+        }
+      }
+    },
+    "variable_first": {
+      "questions": 10,
+      "distinct_search_calls": 10,
+      "distinct_passage_lists": 10,
+      "scores": {
+        "valid_call": {
+          "value": 1.0,
+          "low": 0.7224672001371109,
+          "high": 1.0,
+          "n": 10,
+          "count": 10
+        },
+        "valid_answer": {
+          "value": 1.0,
+          "low": 0.7224672001371109,
+          "high": 1.0,
+          "n": 10,
+          "count": 10
+        },
+        "cut_off": {
+          "value": 0.0,
+          "low": 2.7755575615628914e-17,
+          "high": 0.27753279986288915,
+          "n": 10,
+          "count": 0
+        },
+        "retrieval_hit": {
+          "value": 0.6,
+          "low": 0.3126737697336583,
+          "high": 0.8318196702937637,
+          "n": 10,
+          "count": 6
+        },
+        "answered": {
+          "value": 1.0,
+          "low": 0.5655175352168254,
+          "high": 1.0,
+          "n": 5,
+          "count": 5
+        },
+        "exact_match": {
+          "value": 0.0,
+          "low": 2.7755575615628914e-17,
+          "high": 0.43448246478317465,
+          "n": 5,
+          "count": 0
+        },
+        "token_f1": {
+          "value": 0.13333333333333333,
+          "low": 0.0,
+          "high": 0.3333333333333333,
+          "n": 5
+        },
+        "token_f1_given_hit": {
+          "value": 0.2222222222222222,
+          "low": null,
+          "high": null,
+          "n": 3
+        },
+        "correct_citation": {
+          "value": 0.0,
+          "low": 2.7755575615628914e-17,
+          "high": 0.43448246478317465,
+          "n": 5,
+          "count": 0
+        },
+        "correct_abstention": {
+          "value": 0.0,
+          "low": 2.7755575615628914e-17,
+          "high": 0.43448246478317465,
+          "n": 5,
+          "count": 0
+        }
+      }
+    }
+  },
+  "cost_model": {
+    "fit_questions": 5,
+    "fit_requests": 40,
+    "held_out_requests": 40,
+    "fit_output_token_spread": 5.702268440040037,
+    "measured_input_milliseconds_per_token": 3.2491210556688785,
+    "measured_output_milliseconds_per_token": 97.13377757065001,
+    "price_tolerance": 0.2,
+    "models": {
+      "without_fixed_time": {
+        "input_milliseconds_per_token": 2.9493646777643963,
+        "output_milliseconds_per_token": 103.77575012369515,
+        "fixed_seconds_per_request": 0.0,
+        "output_to_input_price_ratio": null,
+        "ratio_withheld_because": "fewer than 6 questions were fitted",
+        "held_out_median_relative_error_per_request": 0.039648593105313754,
+        "held_out_median_relative_error_per_run": 0.0232985883930655,
+        "held_out_median_relative_error_per_run_by_layout": {
+          "stable_first": 0.02030977087488687,
+          "variable_first": 0.0277461397387787
+        }
+      },
+      "with_fixed_time": {
+        "input_milliseconds_per_token": 2.911437807741518,
+        "output_milliseconds_per_token": 99.2266210666138,
+        "fixed_seconds_per_request": 0.12512377842213895,
+        "output_to_input_price_ratio": null,
+        "ratio_withheld_because": "fewer than 6 questions were fitted",
+        "held_out_median_relative_error_per_request": 0.03502092264495174,
+        "held_out_median_relative_error_per_run": 0.024421120087941908,
+        "held_out_median_relative_error_per_run_by_layout": {
+          "stable_first": 0.02297788804369061,
+          "variable_first": 0.030126520938266572
+        }
+      }
+    }
+  },
+  "quality_runs": [
+    {
+      "mode": "free",
+      "question_id": "5ad3fb6e604f3c001a3ffb5f",
+      "outputs": [
+        "{\"answerable\": true, \"answer\": \"the Netherlands\"}"
+      ],
+      "source_paragraph": "p0001",
+      "retrieved_paragraphs": [],
+      "source_rank": null,
+      "scores": {
+        "valid_call": 0.0,
+        "valid_answer": 0.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 0.0
+      }
+    },
+    {
+      "mode": "constrained",
+      "question_id": "5ad3fb6e604f3c001a3ffb5f",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"dominace of william before conquest\"}",
+        "{\"answerable\": false, \"answer\": \"\", \"passage_id\": null}"
+      ],
+      "source_paragraph": "p0001",
+      "retrieved_paragraphs": [
+        "p0225",
+        "p0156",
+        "p0195"
+      ],
+      "source_rank": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 1.0
+      }
+    },
+    {
+      "mode": "free",
+      "question_id": "57274e975951b619008f87f9",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"project structures that assist the owner in integration\"}",
+        "{\"answerable\": true, \"answer\": \"design-build\", \"passage_id\": 1}"
+      ],
+      "source_paragraph": "p0002",
+      "retrieved_paragraphs": [
+        "p0002",
+        "p0274",
+        "p0125"
+      ],
+      "source_rank": 1,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": 1.0,
+        "exact_match": 0.0,
+        "token_f1": 0.3333333333333333,
+        "token_f1_given_hit": 0.3333333333333333,
+        "correct_citation": 1.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "mode": "constrained",
+      "question_id": "57274e975951b619008f87f9",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"project structures that assist the owner in integration\"}",
+        "{\"answerable\": true, \"answer\": \"design-build\", \"passage_id\": 1}"
+      ],
+      "source_paragraph": "p0002",
+      "retrieved_paragraphs": [
+        "p0002",
+        "p0274",
+        "p0125"
+      ],
+      "source_rank": 1,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": 1.0,
+        "exact_match": 0.0,
+        "token_f1": 0.3333333333333333,
+        "token_f1_given_hit": 0.3333333333333333,
+        "correct_citation": 1.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "mode": "free",
+      "question_id": "5ad5501f5b96ef001a10ac90",
+      "outputs": [
+        "{\"answerable\": true, \"answer\": \"P\", \"passage_id\": 1}"
+      ],
+      "source_paragraph": "p0003",
+      "retrieved_paragraphs": [],
+      "source_rank": null,
+      "scores": {
+        "valid_call": 0.0,
+        "valid_answer": 0.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 0.0
+      }
+    },
+    {
+      "mode": "constrained",
+      "question_id": "5ad5501f5b96ef001a10ac90",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"framework of complexity classes\"}",
+        "{\"answerable\": true, \"answer\": \"many important complexity classes of decision problems defined in this manner are the following: the following: many of\", \"passage_id\": 3}"
+      ],
+      "source_paragraph": "p0003",
+      "retrieved_paragraphs": [
+        "p0003",
+        "p0109",
+        "p0298"
+      ],
+      "source_rank": 1,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 0.0
+      }
+    },
+    {
+      "mode": "free",
+      "question_id": "5728f7774b864d1900165132",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"immune response\"}",
+        "{\"answerable\": false, \"answer\": \"\", \"passage_id\": null}"
+      ],
+      "source_paragraph": "p0004",
+      "retrieved_paragraphs": [
+        "p0160",
+        "p0116",
+        "p0268"
+      ],
+      "source_rank": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": 0.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": null,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "mode": "constrained",
+      "question_id": "5728f7774b864d1900165132",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"immune response\"}",
+        "{\"answerable\": false, \"answer\": \"\", \"passage_id\": null}"
+      ],
+      "source_paragraph": "p0004",
+      "retrieved_paragraphs": [
+        "p0160",
+        "p0116",
+        "p0268"
+      ],
+      "source_rank": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": 0.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": null,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "mode": "free",
+      "question_id": "5ad3c626604f3c001a3ff013",
+      "outputs": [
+        "{\"answerable\": true, \"answer\": \"the Habsburgs\"}"
+      ],
+      "source_paragraph": "p0005",
+      "retrieved_paragraphs": [],
+      "source_rank": null,
+      "scores": {
+        "valid_call": 0.0,
+        "valid_answer": 0.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 0.0
+      }
+    },
+    {
+      "mode": "constrained",
+      "question_id": "5ad3c626604f3c001a3ff013",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"aristocracy that served as avid Crusaders\"}",
+        "{\"answerable\": false, \"answer\": \"\", \"passage_id\": null}"
+      ],
+      "source_paragraph": "p0005",
+      "retrieved_paragraphs": [
+        "p0005",
+        "p0221",
+        "p0070"
+      ],
+      "source_rank": 1,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 1.0
+      }
+    },
+    {
+      "mode": "free",
+      "question_id": "5726ed6cf1498d1400e8f00c",
+      "outputs": [
+        "{\"answerable\": true, \"answer\": \"to save money\", \"passage_id\": 1}"
+      ],
+      "source_paragraph": "p0006",
+      "retrieved_paragraphs": [],
+      "source_rank": null,
+      "scores": {
+        "valid_call": 0.0,
+        "valid_answer": 0.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": 0.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": null,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "mode": "constrained",
+      "question_id": "5726ed6cf1498d1400e8f00c",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"why might customers order from internet pharmacies\"}",
+        "{\"answerable\": true, \"answer\": \"the American Medical Association (AMA) Code of Ethics\", \"passage_id\": 3}"
+      ],
+      "source_paragraph": "p0006",
+      "retrieved_paragraphs": [
+        "p0006",
+        "p0075",
+        "p0204"
+      ],
+      "source_rank": 1,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": 1.0,
+        "exact_match": 0.0,
+        "token_f1": 0.16666666666666666,
+        "token_f1_given_hit": 0.16666666666666666,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "mode": "free",
+      "question_id": "5ad3fc1f604f3c001a3ffb7c",
+      "outputs": [
+        "{\"answerable\": true, \"answer\": \"the harbour\", \"passage_id\": 1}"
+      ],
+      "source_paragraph": "p0007",
+      "retrieved_paragraphs": [],
+      "source_rank": null,
+      "scores": {
+        "valid_call": 0.0,
+        "valid_answer": 0.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 0.0
+      }
+    },
+    {
+      "mode": "constrained",
+      "question_id": "5ad3fc1f604f3c001a3ffb7c",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"port face\"}",
+        "{\"answerable\": true, \"answer\": \"port face\", \"passage_id\": 2}"
+      ],
+      "source_paragraph": "p0007",
+      "retrieved_paragraphs": [
+        "p0174",
+        "p0141",
+        "p0146"
+      ],
+      "source_rank": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 0.0
+      }
+    },
+    {
+      "mode": "free",
+      "question_id": "57114dfb50c2381900b54a55",
+      "outputs": [
+        "{\"answerable\": true, \"answer\": \"mercury vapor turbine\", \"passage_id\": 1}"
+      ],
+      "source_paragraph": "p0008",
+      "retrieved_paragraphs": [],
+      "source_rank": null,
+      "scores": {
+        "valid_call": 0.0,
+        "valid_answer": 0.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": 0.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": null,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "mode": "constrained",
+      "question_id": "57114dfb50c2381900b54a55",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"working fluid used in mercury vapor turbine\"}",
+        "{\"answerable\": true, \"answer\": \"mercury vapor turbine\", \"passage_id\": 3}"
+      ],
+      "source_paragraph": "p0008",
+      "retrieved_paragraphs": [
+        "p0008",
+        "p0102",
+        "p0294"
+      ],
+      "source_rank": 1,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": 1.0,
+        "exact_match": 0.0,
+        "token_f1": 0.5,
+        "token_f1_given_hit": 0.5,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "mode": "free",
+      "question_id": "5a6cb89e4eec6b001a80a642",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"translation of Dioscorides\"}",
+        "{\"answerable\": true, \"answer\": \"De Materia Medica\", \"passage_id\": 2}"
+      ],
+      "source_paragraph": "p0009",
+      "retrieved_paragraphs": [
+        "p0009",
+        "p0153",
+        "p0167"
+      ],
+      "source_rank": 1,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 0.0
+      }
+    },
+    {
+      "mode": "constrained",
+      "question_id": "5a6cb89e4eec6b001a80a642",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"translation of Dioscorides\"}",
+        "{\"answerable\": true, \"answer\": \"De Materia Medica\", \"passage_id\": 2}"
+      ],
+      "source_paragraph": "p0009",
+      "retrieved_paragraphs": [
+        "p0009",
+        "p0153",
+        "p0167"
+      ],
+      "source_rank": 1,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 0.0
+      }
+    },
+    {
+      "mode": "free",
+      "question_id": "572a07a86aef0514001551d3",
+      "outputs": [
+        "{\"answerable\": true, \"answer\": \"Sir James Frazer\", \"passage_id\": 1}"
+      ],
+      "source_paragraph": "p0010",
+      "retrieved_paragraphs": [],
+      "source_rank": null,
+      "scores": {
+        "valid_call": 0.0,
+        "valid_answer": 0.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": 0.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": null,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "mode": "constrained",
+      "question_id": "572a07a86aef0514001551d3",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"index of health and social problems\"}",
+        "{\"answerable\": true, \"answer\": \"the Black Death\", \"passage_id\": 3}"
+      ],
+      "source_paragraph": "p0010",
+      "retrieved_paragraphs": [
+        "p0010",
+        "p0058",
+        "p0276"
+      ],
+      "source_rank": 1,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": 1.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": 0.0,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "mode": "free",
+      "question_id": "5a582cfa770dc0001aef0018",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"one catastrophic event\"}",
+        "{\"answerable\": false, \"answer\": \"\", \"passage_id\": null}"
+      ],
+      "source_paragraph": "p0011",
+      "retrieved_paragraphs": [
+        "p0239",
+        "p0099",
+        "p0215"
+      ],
+      "source_rank": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 1.0
+      }
+    },
+    {
+      "mode": "constrained",
+      "question_id": "5a582cfa770dc0001aef0018",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"one catastrophic event\"}",
+        "{\"answerable\": false, \"answer\": \"\", \"passage_id\": null}"
+      ],
+      "source_paragraph": "p0011",
+      "retrieved_paragraphs": [
+        "p0239",
+        "p0099",
+        "p0215"
+      ],
+      "source_rank": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 1.0
+      }
+    },
+    {
+      "mode": "free",
+      "question_id": "57060df252bb891400689821",
+      "outputs": [
+        "{\"answerable\": false, \"answer\": \"\", \"passage_id\": null}"
+      ],
+      "source_paragraph": "p0012",
+      "retrieved_paragraphs": [],
+      "source_rank": null,
+      "scores": {
+        "valid_call": 0.0,
+        "valid_answer": 0.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": 0.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": null,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "mode": "constrained",
+      "question_id": "57060df252bb891400689821",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"other cities that maintain districts including University Town\"}",
+        "{\"answerable\": true, \"answer\": \"the University of Chicago\", \"passage_id\": 2}"
+      ],
+      "source_paragraph": "p0012",
+      "retrieved_paragraphs": [
+        "p0012",
+        "p0026",
+        "p0233"
+      ],
+      "source_rank": 1,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": 1.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": 0.0,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "mode": "free",
+      "question_id": "5a894b333b2508001a72a5b9",
+      "outputs": [
+        "{\"answerable\": true, \"answer\": \"19th etude of Neumes rythmiques\"}"
+      ],
+      "source_paragraph": "p0013",
+      "retrieved_paragraphs": [],
+      "source_rank": null,
+      "scores": {
+        "valid_call": 0.0,
+        "valid_answer": 0.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 0.0
+      }
+    },
+    {
+      "mode": "constrained",
+      "question_id": "5a894b333b2508001a72a5b9",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"prime 19\"}",
+        "{\"answerable\": true, \"answer\": \"prime number theorem\", \"passage_id\": 3}"
+      ],
+      "source_paragraph": "p0013",
+      "retrieved_paragraphs": [
+        "p0108",
+        "p0168",
+        "p0192"
+      ],
+      "source_rank": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 0.0
+      }
+    },
+    {
+      "mode": "free",
+      "question_id": "56e19724cd28a01900c679f8",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"type of problem\"}",
+        "{\"answerable\": true, \"answer\": \"computational problem\", \"passage_id\": 3}"
+      ],
+      "source_paragraph": "p0014",
+      "retrieved_paragraphs": [
+        "p0035",
+        "p0014",
+        "p0154"
+      ],
+      "source_rank": 2,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": 1.0,
+        "exact_match": 0.0,
+        "token_f1": 0.5,
+        "token_f1_given_hit": 0.5,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "mode": "constrained",
+      "question_id": "56e19724cd28a01900c679f8",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"type of problem\"}",
+        "{\"answerable\": true, \"answer\": \"computational problem\", \"passage_id\": 3}"
+      ],
+      "source_paragraph": "p0014",
+      "retrieved_paragraphs": [
+        "p0035",
+        "p0014",
+        "p0154"
+      ],
+      "source_rank": 2,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": 1.0,
+        "exact_match": 0.0,
+        "token_f1": 0.5,
+        "token_f1_given_hit": 0.5,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "mode": "free",
+      "question_id": "5ad2895bd7d075001a429983",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"what is net mechanical energy in an open system\"}",
+        "{\"answerable\": true, \"answer\": \"conserved\", \"passage_id\": 3}"
+      ],
+      "source_paragraph": "p0015",
+      "retrieved_paragraphs": [
+        "p0015",
+        "p0080",
+        "p0008"
+      ],
+      "source_rank": 1,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 0.0
+      }
+    },
+    {
+      "mode": "constrained",
+      "question_id": "5ad2895bd7d075001a429983",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"what is net mechanical energy in an open system\"}",
+        "{\"answerable\": true, \"answer\": \"conserved\", \"passage_id\": 3}"
+      ],
+      "source_paragraph": "p0015",
+      "retrieved_paragraphs": [
+        "p0015",
+        "p0080",
+        "p0008"
+      ],
+      "source_rank": 1,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 0.0
+      }
+    },
+    {
+      "mode": "free",
+      "question_id": "5728d9403acd2414000e001c",
+      "outputs": [
+        "{\"answerable\": true, \"answer\": \"the right to vote\", \"passage_id\": 1}"
+      ],
+      "source_paragraph": "p0016",
+      "retrieved_paragraphs": [],
+      "source_rank": null,
+      "scores": {
+        "valid_call": 0.0,
+        "valid_answer": 0.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": 0.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": null,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "mode": "constrained",
+      "question_id": "5728d9403acd2414000e001c",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"not civil disobedience\"}",
+        "{\"answerable\": false, \"answer\": \"\", \"passage_id\": null}"
+      ],
+      "source_paragraph": "p0016",
+      "retrieved_paragraphs": [
+        "p0016",
+        "p0150",
+        "p0072"
+      ],
+      "source_rank": 1,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": 0.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": 0.0,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "mode": "free",
+      "question_id": "5acfab5077cf76001a6857d4",
+      "outputs": [
+        "{\"answerable\": true, \"answer\": \"Albert Einstein\"}"
+      ],
+      "source_paragraph": "p0017",
+      "retrieved_paragraphs": [],
+      "source_rank": null,
+      "scores": {
+        "valid_call": 0.0,
+        "valid_answer": 0.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 0.0
+      }
+    },
+    {
+      "mode": "constrained",
+      "question_id": "5acfab5077cf76001a6857d4",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"political philosopher\"}",
+        "{\"answerable\": true, \"answer\": \"the concept of political Islam\", \"passage_id\": 3}"
+      ],
+      "source_paragraph": "p0017",
+      "retrieved_paragraphs": [
+        "p0170",
+        "p0017",
+        "p0020"
+      ],
+      "source_rank": 2,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 0.0
+      }
+    },
+    {
+      "mode": "free",
+      "question_id": "572a020f6aef051400155198",
+      "outputs": [
+        "{\"answerable\": true, \"answer\": \"Amazon rainforest\", \"passage_id\": 1}"
+      ],
+      "source_paragraph": "p0018",
+      "retrieved_paragraphs": [],
+      "source_rank": null,
+      "scores": {
+        "valid_call": 0.0,
+        "valid_answer": 0.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": 0.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": null,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "mode": "constrained",
+      "question_id": "572a020f6aef051400155198",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"environmental threats to the Amazon forest\"}",
+        "{\"answerable\": false, \"answer\": \"\", \"passage_id\": null}"
+      ],
+      "source_paragraph": "p0018",
+      "retrieved_paragraphs": [
+        "p0018",
+        "p0122",
+        "p0079"
+      ],
+      "source_rank": 1,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": 0.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": 0.0,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "mode": "free",
+      "question_id": "5ad251d6d7d075001a428ce9",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"main oxygen cycles\"}",
+        "{\"answerable\": true, \"answer\": \"the atmosphere\", \"passage_id\": 1}"
+      ],
+      "source_paragraph": "p0019",
+      "retrieved_paragraphs": [
+        "p0019",
+        "p0194",
+        "p0159"
+      ],
+      "source_rank": 1,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 0.0
+      }
+    },
+    {
+      "mode": "constrained",
+      "question_id": "5ad251d6d7d075001a428ce9",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"main oxygen cycles\"}",
+        "{\"answerable\": true, \"answer\": \"the atmosphere\", \"passage_id\": 1}"
+      ],
+      "source_paragraph": "p0019",
+      "retrieved_paragraphs": [
+        "p0019",
+        "p0194",
+        "p0159"
+      ],
+      "source_rank": 1,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 0.0
+      }
+    },
+    {
+      "mode": "free",
+      "question_id": "572ffabf04bcaa1900d76fa2",
+      "outputs": [
+        "{\"answerable\": true, \"answer\": \"1948\"}"
+      ],
+      "source_paragraph": "p0020",
+      "retrieved_paragraphs": [],
+      "source_rank": null,
+      "scores": {
+        "valid_call": 0.0,
+        "valid_answer": 0.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": 0.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": null,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "mode": "constrained",
+      "question_id": "572ffabf04bcaa1900d76fa2",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"heyday of secular Arab nationalism\"}",
+        "{\"answerable\": true, \"answer\": \"the 1990s\", \"passage_id\": 3}"
+      ],
+      "source_paragraph": "p0020",
+      "retrieved_paragraphs": [
+        "p0020",
+        "p0220",
+        "p0119"
+      ],
+      "source_rank": 1,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": 1.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": 0.0,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "mode": "free",
+      "question_id": "5a2c0fb8bfd06b001a5ae9ba",
+      "outputs": [
+        "{\"answerable\": true, \"answer\": \"British Telecom\"}"
+      ],
+      "source_paragraph": "p0021",
+      "retrieved_paragraphs": [],
+      "source_rank": null,
+      "scores": {
+        "valid_call": 0.0,
+        "valid_answer": 0.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 0.0
+      }
+    },
+    {
+      "mode": "constrained",
+      "question_id": "5a2c0fb8bfd06b001a5ae9ba",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"company that supported BSkyB most\"}",
+        "{\"answerable\": true, \"answer\": \"Sky\", \"passage_id\": 3}"
+      ],
+      "source_paragraph": "p0021",
+      "retrieved_paragraphs": [
+        "p0021",
+        "p0197",
+        "p0299"
+      ],
+      "source_rank": 1,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 0.0
+      }
+    },
+    {
+      "mode": "free",
+      "question_id": "5728d5793acd2414000dffb6",
+      "outputs": [
+        "{\"answerable\": true, \"answer\": \"the death penalty\", \"passage_id\": 1}"
+      ],
+      "source_paragraph": "p0022",
+      "retrieved_paragraphs": [],
+      "source_rank": null,
+      "scores": {
+        "valid_call": 0.0,
+        "valid_answer": 0.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": 0.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": null,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "mode": "constrained",
+      "question_id": "5728d5793acd2414000dffb6",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"protest in Antigone\"}",
+        "{\"answerable\": true, \"answer\": \"civil disobedience\", \"passage_id\": 3}"
+      ],
+      "source_paragraph": "p0022",
+      "retrieved_paragraphs": [
+        "p0022",
+        "p0150",
+        "p0058"
+      ],
+      "source_rank": 1,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": 1.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": 0.0,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "mode": "free",
+      "question_id": "5ad4d6a75b96ef001a10a2c6",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"deactivated\"}",
+        "{\"answerable\": false, \"answer\": \"\", \"passage_id\": null}"
+      ],
+      "source_paragraph": "p0023",
+      "retrieved_paragraphs": [
+        "p0267",
+        "p0158",
+        "p0213"
+      ],
+      "source_rank": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 1.0
+      }
+    },
+    {
+      "mode": "constrained",
+      "question_id": "5ad4d6a75b96ef001a10a2c6",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"deactivated\"}",
+        "{\"answerable\": false, \"answer\": \"\", \"passage_id\": null}"
+      ],
+      "source_paragraph": "p0023",
+      "retrieved_paragraphs": [
+        "p0267",
+        "p0158",
+        "p0213"
+      ],
+      "source_rank": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 1.0
+      }
+    },
+    {
+      "mode": "free",
+      "question_id": "5705e4fe75f01819005e7704",
+      "outputs": [
+        "{\"answerable\": true, \"answer\": \"the Danube\", \"passage_id\": 1}"
+      ],
+      "source_paragraph": "p0024",
+      "retrieved_paragraphs": [],
+      "source_rank": null,
+      "scores": {
+        "valid_call": 0.0,
+        "valid_answer": 0.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": 0.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": null,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "mode": "constrained",
+      "question_id": "5705e4fe75f01819005e7704",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"east water body\"}",
+        "{\"answerable\": true, \"answer\": \"the Amazon\", \"passage_id\": 3}"
+      ],
+      "source_paragraph": "p0024",
+      "retrieved_paragraphs": [
+        "p0024",
+        "p0224",
+        "p0071"
+      ],
+      "source_rank": 1,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": 1.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": 0.0,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "mode": "free",
+      "question_id": "5a38d2f9a4b263001a8c1940",
+      "outputs": [
+        "{\"answerable\": false, \"answer\": \"the 1973 oil embargo\"}"
+      ],
+      "source_paragraph": "p0025",
+      "retrieved_paragraphs": [],
+      "source_rank": null,
+      "scores": {
+        "valid_call": 0.0,
+        "valid_answer": 0.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 0.0
+      }
+    },
+    {
+      "mode": "constrained",
+      "question_id": "5a38d2f9a4b263001a8c1940",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"policy that ended\"}",
+        "{\"answerable\": false, \"answer\": \"\", \"passage_id\": null}"
+      ],
+      "source_paragraph": "p0025",
+      "retrieved_paragraphs": [
+        "p0037",
+        "p0137",
+        "p0031"
+      ],
+      "source_rank": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 1.0
+      }
+    },
+    {
+      "mode": "free",
+      "question_id": "57284e9fff5b5019007da153",
+      "outputs": [
+        "{\"answerable\": true, \"answer\": \"Beijing Normal University\"}"
+      ],
+      "source_paragraph": "p0026",
+      "retrieved_paragraphs": [],
+      "source_rank": null,
+      "scores": {
+        "valid_call": 0.0,
+        "valid_answer": 0.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": 0.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": null,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "mode": "constrained",
+      "question_id": "57284e9fff5b5019007da153",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"university center in Beijing next to school's campus\"}",
+        "{\"answerable\": true, \"answer\": \"the University of Chicago\", \"passage_id\": 1}"
+      ],
+      "source_paragraph": "p0026",
+      "retrieved_paragraphs": [
+        "p0026",
+        "p0143",
+        "p0259"
+      ],
+      "source_rank": 1,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": 1.0,
+        "exact_match": 0.0,
+        "token_f1": 0.4,
+        "token_f1_given_hit": 0.4,
+        "correct_citation": 1.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "mode": "free",
+      "question_id": "5ad02ee077cf76001a686d58",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"definition of southern california in 1909\"}",
+        "{\"answerable\": true, \"answer\": \"the seven counties of Los Angeles, San Bernardino, Orange, Riverside, San Diego, Ventura, and Santa Barbara\", \"passage_id\": 1}"
+      ],
+      "source_paragraph": "p0027",
+      "retrieved_paragraphs": [
+        "p0027",
+        "p0147",
+        "p0250"
+      ],
+      "source_rank": 1,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 0.0
+      }
+    },
+    {
+      "mode": "constrained",
+      "question_id": "5ad02ee077cf76001a686d58",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"definition of southern california in 1909\"}",
+        "{\"answerable\": true, \"answer\": \"the seven counties of Los Angeles, San Bernardino, Orange, Riverside, San Diego, Ventura, and Santa Barbara\", \"passage_id\": 1}"
+      ],
+      "source_paragraph": "p0027",
+      "retrieved_paragraphs": [
+        "p0027",
+        "p0147",
+        "p0250"
+      ],
+      "source_rank": 1,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 0.0
+      }
+    },
+    {
+      "mode": "free",
+      "question_id": "572a0b0b6aef0514001551f9",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"cytokine TBF-B suppresses the activity of\"}",
+        "{\"answerable\": true, \"answer\": \"cytokine TBF-B suppresses the activity of\", \"passage_id\": 2}"
+      ],
+      "source_paragraph": "p0028",
+      "retrieved_paragraphs": [
+        "p0160",
+        "p0023",
+        "p0028"
+      ],
+      "source_rank": 3,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": 1.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": 0.0,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "mode": "constrained",
+      "question_id": "572a0b0b6aef0514001551f9",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"cytokine TBF-B suppresses the activity of\"}",
+        "{\"answerable\": true, \"answer\": \"cytokine TBF-B suppresses the activity of\", \"passage_id\": 2}"
+      ],
+      "source_paragraph": "p0028",
+      "retrieved_paragraphs": [
+        "p0160",
+        "p0023",
+        "p0028"
+      ],
+      "source_rank": 3,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": 1.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": 0.0,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "mode": "free",
+      "question_id": "5ad0327377cf76001a686e06",
+      "outputs": [
+        "{\"answerable\": true, \"answer\": \"the police\"}"
+      ],
+      "source_paragraph": "p0029",
+      "retrieved_paragraphs": [],
+      "source_rank": null,
+      "scores": {
+        "valid_call": 0.0,
+        "valid_answer": 0.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 0.0
+      }
+    },
+    {
+      "mode": "constrained",
+      "question_id": "5ad0327377cf76001a686e06",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"primary role of the group\"}",
+        "{\"answerable\": false, \"answer\": \"\", \"passage_id\": null}"
+      ],
+      "source_paragraph": "p0029",
+      "retrieved_paragraphs": [
+        "p0029",
+        "p0091",
+        "p0077"
+      ],
+      "source_rank": 1,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 1.0
+      }
+    },
+    {
+      "mode": "free",
+      "question_id": "56e1bd4acd28a01900c67afc",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"expression used to convey upper or lower bounds\"}",
+        "{\"answerable\": true, \"answer\": \"P\", \"passage_id\": 3}"
+      ],
+      "source_paragraph": "p0030",
+      "retrieved_paragraphs": [
+        "p0030",
+        "p0222",
+        "p0109"
+      ],
+      "source_rank": 1,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": 1.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": 0.0,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "mode": "constrained",
+      "question_id": "56e1bd4acd28a01900c67afc",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"expression used to convey upper or lower bounds\"}",
+        "{\"answerable\": true, \"answer\": \"P\", \"passage_id\": 3}"
+      ],
+      "source_paragraph": "p0030",
+      "retrieved_paragraphs": [
+        "p0030",
+        "p0222",
+        "p0109"
+      ],
+      "source_rank": 1,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": 1.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": 0.0,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "mode": "free",
+      "question_id": "5a38bbe3a4b263001a8c18e6",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"price control action\"}",
+        "{\"answerable\": true, \"answer\": \"the embargo\", \"passage_id\": 3}"
+      ],
+      "source_paragraph": "p0031",
+      "retrieved_paragraphs": [
+        "p0031",
+        "p0223",
+        "p0087"
+      ],
+      "source_rank": 1,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 0.0
+      }
+    },
+    {
+      "mode": "constrained",
+      "question_id": "5a38bbe3a4b263001a8c18e6",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"price control action\"}",
+        "{\"answerable\": true, \"answer\": \"the embargo\", \"passage_id\": 3}"
+      ],
+      "source_paragraph": "p0031",
+      "retrieved_paragraphs": [
+        "p0031",
+        "p0223",
+        "p0087"
+      ],
+      "source_rank": 1,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 0.0
+      }
+    },
+    {
+      "mode": "free",
+      "question_id": "571c9348dd7acb1400e4c115",
+      "outputs": [
+        "{\"answerable\": true, \"answer\": \"1923\"}"
+      ],
+      "source_paragraph": "p0032",
+      "retrieved_paragraphs": [],
+      "source_rank": null,
+      "scores": {
+        "valid_call": 0.0,
+        "valid_answer": 0.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": 0.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": null,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "mode": "constrained",
+      "question_id": "571c9348dd7acb1400e4c115",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"year of experiment on liquid oxygen\"}",
+        "{\"answerable\": true, \"answer\": \"3.5 billion years ago\", \"passage_id\": 2}"
+      ],
+      "source_paragraph": "p0032",
+      "retrieved_paragraphs": [
+        "p0032",
+        "p0194",
+        "p0094"
+      ],
+      "source_rank": 1,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": 1.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": 0.0,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    }
+  ],
+  "timing_runs": [
+    {
+      "question": 6,
+      "layout": "stable_first",
+      "cached": false,
+      "processed_tokens": 1449,
+      "reused_tokens": 0,
+      "output_tokens": 37,
+      "input_seconds": 4.547972196945921,
+      "output_seconds": 3.4490787939867005,
+      "model_seconds": 7.997050990932621,
+      "total_seconds": 8.018244519946165,
+      "requests": [
+        {
+          "processed_tokens": 532,
+          "reused_tokens": 0,
+          "output_tokens": 14,
+          "input_seconds": 1.6484538749791682,
+          "output_seconds": 1.2632005229825154
+        },
+        {
+          "processed_tokens": 917,
+          "reused_tokens": 0,
+          "output_tokens": 23,
+          "input_seconds": 2.8995183219667524,
+          "output_seconds": 2.185878271004185
+        }
+      ],
+      "question_id": "5ad3fc1f604f3c001a3ffb7c",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"port face\"}",
+        "{\"answerable\": true, \"answer\": \"port face\", \"passage_id\": 2}"
+      ],
+      "source_paragraph": "p0007",
+      "retrieved_paragraphs": [
+        "p0174",
+        "p0141",
+        "p0146"
+      ],
+      "source_rank": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 0.0
+      }
+    },
+    {
+      "question": 5,
+      "layout": "variable_first",
+      "cached": false,
+      "processed_tokens": 1430,
+      "reused_tokens": 0,
+      "output_tokens": 50,
+      "input_seconds": 4.226810034015216,
+      "output_seconds": 4.946984341018833,
+      "model_seconds": 9.17379437503405,
+      "total_seconds": 9.184691139031202,
+      "requests": [
+        {
+          "processed_tokens": 530,
+          "reused_tokens": 0,
+          "output_tokens": 19,
+          "input_seconds": 1.5813618199899793,
+          "output_seconds": 1.7774864110397175
+        },
+        {
+          "processed_tokens": 900,
+          "reused_tokens": 0,
+          "output_tokens": 31,
+          "input_seconds": 2.6454482140252367,
+          "output_seconds": 3.1694979299791157
+        }
+      ],
+      "question_id": "5726ed6cf1498d1400e8f00c",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"why might customers order from internet pharmacies\"}",
+        "{\"answerable\": true, \"answer\": \"the American Medical Association (AMA) Code of Ethics\", \"passage_id\": 3}"
+      ],
+      "source_paragraph": "p0006",
+      "retrieved_paragraphs": [
+        "p0006",
+        "p0075",
+        "p0204"
+      ],
+      "source_rank": 1,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": 1.0,
+        "exact_match": 0.0,
+        "token_f1": 0.16666666666666666,
+        "token_f1_given_hit": 0.16666666666666666,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "question": 7,
+      "layout": "variable_first",
+      "cached": false,
+      "processed_tokens": 1464,
+      "reused_tokens": 0,
+      "output_tokens": 45,
+      "input_seconds": 4.768638023873791,
+      "output_seconds": 4.414221498067491,
+      "model_seconds": 9.182859521941282,
+      "total_seconds": 9.195289615890943,
+      "requests": [
+        {
+          "processed_tokens": 536,
+          "reused_tokens": 0,
+          "output_tokens": 20,
+          "input_seconds": 1.9419176529627293,
+          "output_seconds": 1.9958808349911124
+        },
+        {
+          "processed_tokens": 928,
+          "reused_tokens": 0,
+          "output_tokens": 25,
+          "input_seconds": 2.8267203709110618,
+          "output_seconds": 2.4183406630763784
+        }
+      ],
+      "question_id": "57114dfb50c2381900b54a55",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"working fluid used in a mercury vapor turbine\"}",
+        "{\"answerable\": true, \"answer\": \"mercury vapor turbine\", \"passage_id\": 3}"
+      ],
+      "source_paragraph": "p0008",
+      "retrieved_paragraphs": [
+        "p0008",
+        "p0102",
+        "p0294"
+      ],
+      "source_rank": 1,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": 1.0,
+        "exact_match": 0.0,
+        "token_f1": 0.5,
+        "token_f1_given_hit": 0.5,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "question": 9,
+      "layout": "stable_first",
+      "cached": false,
+      "processed_tokens": 1509,
+      "reused_tokens": 0,
+      "output_tokens": 42,
+      "input_seconds": 4.5079197230516,
+      "output_seconds": 4.171061518019997,
+      "model_seconds": 8.678981241071597,
+      "total_seconds": 8.688817835063674,
+      "requests": [
+        {
+          "processed_tokens": 534,
+          "reused_tokens": 0,
+          "output_tokens": 18,
+          "input_seconds": 1.503619822091423,
+          "output_seconds": 1.6982743099797517
+        },
+        {
+          "processed_tokens": 975,
+          "reused_tokens": 0,
+          "output_tokens": 24,
+          "input_seconds": 3.004299900960177,
+          "output_seconds": 2.472787208040245
+        }
+      ],
+      "question_id": "572a07a86aef0514001551d3",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"index of health and social problems\"}",
+        "{\"answerable\": true, \"answer\": \"the Black Death\", \"passage_id\": 3}"
+      ],
+      "source_paragraph": "p0010",
+      "retrieved_paragraphs": [
+        "p0010",
+        "p0058",
+        "p0276"
+      ],
+      "source_rank": 1,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": 1.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": 0.0,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "question": 6,
+      "layout": "variable_first",
+      "cached": true,
+      "processed_tokens": 898,
+      "reused_tokens": 551,
+      "output_tokens": 38,
+      "input_seconds": 3.0333114529494196,
+      "output_seconds": 4.058362002018839,
+      "model_seconds": 7.091673454968259,
+      "total_seconds": 7.1013319079065695,
+      "requests": [
+        {
+          "processed_tokens": 526,
+          "reused_tokens": 6,
+          "output_tokens": 14,
+          "input_seconds": 1.7365327229490504,
+          "output_seconds": 1.5613581381039694
+        },
+        {
+          "processed_tokens": 372,
+          "reused_tokens": 545,
+          "output_tokens": 24,
+          "input_seconds": 1.2967787300003693,
+          "output_seconds": 2.4970038639148697
+        }
+      ],
+      "question_id": "5ad3fc1f604f3c001a3ffb7c",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"port face\"}",
+        "{\"answerable\": true, \"answer\": \"the port face\", \"passage_id\": 2}"
+      ],
+      "source_paragraph": "p0007",
+      "retrieved_paragraphs": [
+        "p0174",
+        "p0141",
+        "p0146"
+      ],
+      "source_rank": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 0.0
+      }
+    },
+    {
+      "question": 9,
+      "layout": "variable_first",
+      "cached": false,
+      "processed_tokens": 1432,
+      "reused_tokens": 0,
+      "output_tokens": 37,
+      "input_seconds": 4.5336361300433055,
+      "output_seconds": 3.7024132220540196,
+      "model_seconds": 8.236049352097325,
+      "total_seconds": 8.246650614077225,
+      "requests": [
+        {
+          "processed_tokens": 534,
+          "reused_tokens": 0,
+          "output_tokens": 14,
+          "input_seconds": 1.7465200379956514,
+          "output_seconds": 1.391991388052702
+        },
+        {
+          "processed_tokens": 898,
+          "reused_tokens": 0,
+          "output_tokens": 23,
+          "input_seconds": 2.787116092047654,
+          "output_seconds": 2.3104218340013176
+        }
+      ],
+      "question_id": "572a07a86aef0514001551d3",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"index creator\"}",
+        "{\"answerable\": true, \"answer\": \"polytime\", \"passage_id\": 3}"
+      ],
+      "source_paragraph": "p0010",
+      "retrieved_paragraphs": [
+        "p0260",
+        "p0063",
+        "p0144"
+      ],
+      "source_rank": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": 1.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": null,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "question": 1,
+      "layout": "stable_first",
+      "cached": false,
+      "processed_tokens": 1439,
+      "reused_tokens": 0,
+      "output_tokens": 44,
+      "input_seconds": 4.597841367009096,
+      "output_seconds": 4.1749741829698905,
+      "model_seconds": 8.772815549978986,
+      "total_seconds": 8.783311614999548,
+      "requests": [
+        {
+          "processed_tokens": 532,
+          "reused_tokens": 0,
+          "output_tokens": 20,
+          "input_seconds": 1.6766486000269651,
+          "output_seconds": 1.8295554149663076
+        },
+        {
+          "processed_tokens": 907,
+          "reused_tokens": 0,
+          "output_tokens": 24,
+          "input_seconds": 2.9211927669821307,
+          "output_seconds": 2.345418768003583
+        }
+      ],
+      "question_id": "57274e975951b619008f87f9",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"project structures that assist the owner in integration\"}",
+        "{\"answerable\": true, \"answer\": \"design-build\", \"passage_id\": 1}"
+      ],
+      "source_paragraph": "p0002",
+      "retrieved_paragraphs": [
+        "p0002",
+        "p0274",
+        "p0125"
+      ],
+      "source_rank": 1,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": 1.0,
+        "exact_match": 0.0,
+        "token_f1": 0.3333333333333333,
+        "token_f1_given_hit": 0.3333333333333333,
+        "correct_citation": 1.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "question": 6,
+      "layout": "stable_first",
+      "cached": true,
+      "processed_tokens": 402,
+      "reused_tokens": 1047,
+      "output_tokens": 37,
+      "input_seconds": 1.6116716951364651,
+      "output_seconds": 3.272054649889469,
+      "model_seconds": 4.883726345025934,
+      "total_seconds": 4.893437659018673,
+      "requests": [
+        {
+          "processed_tokens": 30,
+          "reused_tokens": 502,
+          "output_tokens": 14,
+          "input_seconds": 0.2569571010535583,
+          "output_seconds": 1.2075092339655384
+        },
+        {
+          "processed_tokens": 372,
+          "reused_tokens": 545,
+          "output_tokens": 23,
+          "input_seconds": 1.3547145940829068,
+          "output_seconds": 2.0645454159239307
+        }
+      ],
+      "question_id": "5ad3fc1f604f3c001a3ffb7c",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"port face\"}",
+        "{\"answerable\": true, \"answer\": \"port face\", \"passage_id\": 2}"
+      ],
+      "source_paragraph": "p0007",
+      "retrieved_paragraphs": [
+        "p0174",
+        "p0141",
+        "p0146"
+      ],
+      "source_rank": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 0.0
+      }
+    },
+    {
+      "question": 3,
+      "layout": "stable_first",
+      "cached": true,
+      "processed_tokens": 425,
+      "reused_tokens": 1060,
+      "output_tokens": 33,
+      "input_seconds": 1.6015275210374966,
+      "output_seconds": 3.102791198063642,
+      "model_seconds": 4.704318719101138,
+      "total_seconds": 4.717067562160082,
+      "requests": [
+        {
+          "processed_tokens": 45,
+          "reused_tokens": 501,
+          "output_tokens": 14,
+          "input_seconds": 0.2578249979997054,
+          "output_seconds": 1.368203894002363
+        },
+        {
+          "processed_tokens": 380,
+          "reused_tokens": 559,
+          "output_tokens": 19,
+          "input_seconds": 1.3437025230377913,
+          "output_seconds": 1.7345873040612787
+        }
+      ],
+      "question_id": "5728f7774b864d1900165132",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"immune response\"}",
+        "{\"answerable\": false, \"answer\": \"\", \"passage_id\": null}"
+      ],
+      "source_paragraph": "p0004",
+      "retrieved_paragraphs": [
+        "p0160",
+        "p0116",
+        "p0268"
+      ],
+      "source_rank": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": 0.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": null,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "question": 0,
+      "layout": "stable_first",
+      "cached": true,
+      "processed_tokens": 403,
+      "reused_tokens": 1053,
+      "output_tokens": 38,
+      "input_seconds": 1.4950199531158432,
+      "output_seconds": 3.684988272958435,
+      "model_seconds": 5.180008226074278,
+      "total_seconds": 5.19809810409788,
+      "requests": [
+        {
+          "processed_tokens": 33,
+          "reused_tokens": 501,
+          "output_tokens": 19,
+          "input_seconds": 0.2385399560444057,
+          "output_seconds": 1.8538913499796763
+        },
+        {
+          "processed_tokens": 370,
+          "reused_tokens": 552,
+          "output_tokens": 19,
+          "input_seconds": 1.2564799970714375,
+          "output_seconds": 1.8310969229787588
+        }
+      ],
+      "question_id": "5ad3fb6e604f3c001a3ffb5f",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"dominace of william before conquest\"}",
+        "{\"answerable\": false, \"answer\": \"\", \"passage_id\": null}"
+      ],
+      "source_paragraph": "p0001",
+      "retrieved_paragraphs": [
+        "p0225",
+        "p0156",
+        "p0195"
+      ],
+      "source_rank": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 1.0
+      }
+    },
+    {
+      "question": 4,
+      "layout": "stable_first",
+      "cached": false,
+      "processed_tokens": 1434,
+      "reused_tokens": 0,
+      "output_tokens": 39,
+      "input_seconds": 4.747579421149567,
+      "output_seconds": 3.6609439079184085,
+      "model_seconds": 8.408523329067975,
+      "total_seconds": 8.421043500071391,
+      "requests": [
+        {
+          "processed_tokens": 538,
+          "reused_tokens": 0,
+          "output_tokens": 20,
+          "input_seconds": 1.9433231140719727,
+          "output_seconds": 1.9793669839855283
+        },
+        {
+          "processed_tokens": 896,
+          "reused_tokens": 0,
+          "output_tokens": 19,
+          "input_seconds": 2.804256307077594,
+          "output_seconds": 1.6815769239328802
+        }
+      ],
+      "question_id": "5ad3c626604f3c001a3ff013",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"aristocracy that served as avid Crusaders\"}",
+        "{\"answerable\": false, \"answer\": \"\", \"passage_id\": null}"
+      ],
+      "source_paragraph": "p0005",
+      "retrieved_paragraphs": [
+        "p0005",
+        "p0221",
+        "p0070"
+      ],
+      "source_rank": 1,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 1.0
+      }
+    },
+    {
+      "question": 4,
+      "layout": "variable_first",
+      "cached": false,
+      "processed_tokens": 1434,
+      "reused_tokens": 0,
+      "output_tokens": 44,
+      "input_seconds": 4.262181109050289,
+      "output_seconds": 4.139991657924838,
+      "model_seconds": 8.402172766975127,
+      "total_seconds": 8.413037779042497,
+      "requests": [
+        {
+          "processed_tokens": 538,
+          "reused_tokens": 0,
+          "output_tokens": 20,
+          "input_seconds": 1.6898108180612326,
+          "output_seconds": 1.9474773110123351
+        },
+        {
+          "processed_tokens": 896,
+          "reused_tokens": 0,
+          "output_tokens": 24,
+          "input_seconds": 2.5723702909890562,
+          "output_seconds": 2.1925143469125032
+        }
+      ],
+      "question_id": "5ad3c626604f3c001a3ff013",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"aristocracy that served as avid Crusaders\"}",
+        "{\"answerable\": true, \"answer\": \"the Normans\", \"passage_id\": 2}"
+      ],
+      "source_paragraph": "p0005",
+      "retrieved_paragraphs": [
+        "p0005",
+        "p0221",
+        "p0070"
+      ],
+      "source_rank": 1,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 0.0
+      }
+    },
+    {
+      "question": 4,
+      "layout": "stable_first",
+      "cached": true,
+      "processed_tokens": 376,
+      "reused_tokens": 1058,
+      "output_tokens": 39,
+      "input_seconds": 1.4036601460538805,
+      "output_seconds": 3.6130436150124297,
+      "model_seconds": 5.01670376106631,
+      "total_seconds": 5.026896941126324,
+      "requests": [
+        {
+          "processed_tokens": 37,
+          "reused_tokens": 501,
+          "output_tokens": 20,
+          "input_seconds": 0.2163555750157684,
+          "output_seconds": 1.830768913961947
+        },
+        {
+          "processed_tokens": 339,
+          "reused_tokens": 557,
+          "output_tokens": 19,
+          "input_seconds": 1.187304571038112,
+          "output_seconds": 1.7822747010504827
+        }
+      ],
+      "question_id": "5ad3c626604f3c001a3ff013",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"aristocracy that served as avid Crusaders\"}",
+        "{\"answerable\": false, \"answer\": \"\", \"passage_id\": null}"
+      ],
+      "source_paragraph": "p0005",
+      "retrieved_paragraphs": [
+        "p0005",
+        "p0221",
+        "p0070"
+      ],
+      "source_rank": 1,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 1.0
+      }
+    },
+    {
+      "question": 1,
+      "layout": "stable_first",
+      "cached": true,
+      "processed_tokens": 387,
+      "reused_tokens": 1052,
+      "output_tokens": 44,
+      "input_seconds": 1.6112937850411981,
+      "output_seconds": 3.9614561969647184,
+      "model_seconds": 5.5727499820059165,
+      "total_seconds": 5.582889501005411,
+      "requests": [
+        {
+          "processed_tokens": 31,
+          "reused_tokens": 501,
+          "output_tokens": 20,
+          "input_seconds": 0.23943951702676713,
+          "output_seconds": 1.7581952139735222
+        },
+        {
+          "processed_tokens": 356,
+          "reused_tokens": 551,
+          "output_tokens": 24,
+          "input_seconds": 1.371854268014431,
+          "output_seconds": 2.203260982991196
+        }
+      ],
+      "question_id": "57274e975951b619008f87f9",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"project structures that assist the owner in integration\"}",
+        "{\"answerable\": true, \"answer\": \"design-build\", \"passage_id\": 1}"
+      ],
+      "source_paragraph": "p0002",
+      "retrieved_paragraphs": [
+        "p0002",
+        "p0274",
+        "p0125"
+      ],
+      "source_rank": 1,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": 1.0,
+        "exact_match": 0.0,
+        "token_f1": 0.3333333333333333,
+        "token_f1_given_hit": 0.3333333333333333,
+        "correct_citation": 1.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "question": 5,
+      "layout": "variable_first",
+      "cached": true,
+      "processed_tokens": 877,
+      "reused_tokens": 553,
+      "output_tokens": 50,
+      "input_seconds": 3.3138592711184174,
+      "output_seconds": 4.800677824881859,
+      "model_seconds": 8.114537096000277,
+      "total_seconds": 8.127990842913277,
+      "requests": [
+        {
+          "processed_tokens": 525,
+          "reused_tokens": 5,
+          "output_tokens": 19,
+          "input_seconds": 1.9163352550240234,
+          "output_seconds": 1.7559480759082362
+        },
+        {
+          "processed_tokens": 352,
+          "reused_tokens": 548,
+          "output_tokens": 31,
+          "input_seconds": 1.397524016094394,
+          "output_seconds": 3.044729748973623
+        }
+      ],
+      "question_id": "5726ed6cf1498d1400e8f00c",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"why might customers order from internet pharmacies\"}",
+        "{\"answerable\": true, \"answer\": \"the American Medical Association (AMA) Code of Ethics\", \"passage_id\": 3}"
+      ],
+      "source_paragraph": "p0006",
+      "retrieved_paragraphs": [
+        "p0006",
+        "p0075",
+        "p0204"
+      ],
+      "source_rank": 1,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": 1.0,
+        "exact_match": 0.0,
+        "token_f1": 0.16666666666666666,
+        "token_f1_given_hit": 0.16666666666666666,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "question": 2,
+      "layout": "variable_first",
+      "cached": true,
+      "processed_tokens": 681,
+      "reused_tokens": 549,
+      "output_tokens": 42,
+      "input_seconds": 2.234794642077759,
+      "output_seconds": 4.127863433910534,
+      "model_seconds": 6.362658075988293,
+      "total_seconds": 6.373392267967574,
+      "requests": [
+        {
+          "processed_tokens": 525,
+          "reused_tokens": 5,
+          "output_tokens": 15,
+          "input_seconds": 1.64361380005721,
+          "output_seconds": 1.4349746078951284
+        },
+        {
+          "processed_tokens": 156,
+          "reused_tokens": 544,
+          "output_tokens": 27,
+          "input_seconds": 0.5911808420205489,
+          "output_seconds": 2.6928888260154054
+        }
+      ],
+      "question_id": "5ad5501f5b96ef001a10ac90",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"fitting complexity classes\"}",
+        "{\"answerable\": true, \"answer\": \"the Blum complexity axioms\", \"passage_id\": 3}"
+      ],
+      "source_paragraph": "p0003",
+      "retrieved_paragraphs": [
+        "p0003",
+        "p0109",
+        "p0118"
+      ],
+      "source_rank": 1,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 0.0
+      }
+    },
+    {
+      "question": 2,
+      "layout": "stable_first",
+      "cached": false,
+      "processed_tokens": 1286,
+      "reused_tokens": 0,
+      "output_tokens": 57,
+      "input_seconds": 3.9048646729206666,
+      "output_seconds": 5.308217157027684,
+      "model_seconds": 9.21308182994835,
+      "total_seconds": 9.225046797888353,
+      "requests": [
+        {
+          "processed_tokens": 530,
+          "reused_tokens": 0,
+          "output_tokens": 16,
+          "input_seconds": 1.5880277099786326,
+          "output_seconds": 1.3915583769557998
+        },
+        {
+          "processed_tokens": 756,
+          "reused_tokens": 0,
+          "output_tokens": 41,
+          "input_seconds": 2.316836962942034,
+          "output_seconds": 3.9166587800718844
+        }
+      ],
+      "question_id": "5ad5501f5b96ef001a10ac90",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"framework of complexity classes\"}",
+        "{\"answerable\": true, \"answer\": \"many important complexity classes of decision problems defined in this manner are the following: the following: many of\", \"passage_id\": 3}"
+      ],
+      "source_paragraph": "p0003",
+      "retrieved_paragraphs": [
+        "p0003",
+        "p0109",
+        "p0298"
+      ],
+      "source_rank": 1,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 0.0
+      }
+    },
+    {
+      "question": 3,
+      "layout": "stable_first",
+      "cached": false,
+      "processed_tokens": 1485,
+      "reused_tokens": 0,
+      "output_tokens": 33,
+      "input_seconds": 4.485717156087048,
+      "output_seconds": 2.959090517833829,
+      "model_seconds": 7.444807673920877,
+      "total_seconds": 7.454967088880949,
+      "requests": [
+        {
+          "processed_tokens": 546,
+          "reused_tokens": 0,
+          "output_tokens": 14,
+          "input_seconds": 1.680439192103222,
+          "output_seconds": 1.3711502759251744
+        },
+        {
+          "processed_tokens": 939,
+          "reused_tokens": 0,
+          "output_tokens": 19,
+          "input_seconds": 2.8052779639838263,
+          "output_seconds": 1.5879402419086546
+        }
+      ],
+      "question_id": "5728f7774b864d1900165132",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"immune response\"}",
+        "{\"answerable\": false, \"answer\": \"\", \"passage_id\": null}"
+      ],
+      "source_paragraph": "p0004",
+      "retrieved_paragraphs": [
+        "p0160",
+        "p0116",
+        "p0268"
+      ],
+      "source_rank": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": 0.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": null,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "question": 8,
+      "layout": "variable_first",
+      "cached": true,
+      "processed_tokens": 943,
+      "reused_tokens": 572,
+      "output_tokens": 48,
+      "input_seconds": 3.351959857158363,
+      "output_seconds": 5.705966120935045,
+      "model_seconds": 9.057925978093408,
+      "total_seconds": 9.192549791070633,
+      "requests": [
+        {
+          "processed_tokens": 540,
+          "reused_tokens": 6,
+          "output_tokens": 21,
+          "input_seconds": 1.662662771064788,
+          "output_seconds": 2.7820767619414255
+        },
+        {
+          "processed_tokens": 403,
+          "reused_tokens": 566,
+          "output_tokens": 27,
+          "input_seconds": 1.6892970860935748,
+          "output_seconds": 2.9238893589936197
+        }
+      ],
+      "question_id": "5a6cb89e4eec6b001a80a642",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"German translation of Dioscorides' book\"}",
+        "{\"answerable\": true, \"answer\": \"the Rhine-Meuse delta\", \"passage_id\": 2}"
+      ],
+      "source_paragraph": "p0009",
+      "retrieved_paragraphs": [
+        "p0009",
+        "p0167",
+        "p0022"
+      ],
+      "source_rank": 1,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 0.0
+      }
+    },
+    {
+      "question": 2,
+      "layout": "variable_first",
+      "cached": false,
+      "processed_tokens": 1230,
+      "reused_tokens": 0,
+      "output_tokens": 42,
+      "input_seconds": 4.384166317991912,
+      "output_seconds": 4.017941637081094,
+      "model_seconds": 8.402107955073006,
+      "total_seconds": 8.413713890011422,
+      "requests": [
+        {
+          "processed_tokens": 530,
+          "reused_tokens": 0,
+          "output_tokens": 15,
+          "input_seconds": 2.1032722109230235,
+          "output_seconds": 1.4952029311098158
+        },
+        {
+          "processed_tokens": 700,
+          "reused_tokens": 0,
+          "output_tokens": 27,
+          "input_seconds": 2.280894107068889,
+          "output_seconds": 2.5227387059712783
+        }
+      ],
+      "question_id": "5ad5501f5b96ef001a10ac90",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"fitting complexity classes\"}",
+        "{\"answerable\": true, \"answer\": \"the Blum complexity axioms\", \"passage_id\": 3}"
+      ],
+      "source_paragraph": "p0003",
+      "retrieved_paragraphs": [
+        "p0003",
+        "p0109",
+        "p0118"
+      ],
+      "source_rank": 1,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 0.0
+      }
+    },
+    {
+      "question": 3,
+      "layout": "variable_first",
+      "cached": true,
+      "processed_tokens": 921,
+      "reused_tokens": 576,
+      "output_tokens": 49,
+      "input_seconds": 3.036499714013189,
+      "output_seconds": 4.870710250921547,
+      "model_seconds": 7.9072099649347365,
+      "total_seconds": 7.948107871925458,
+      "requests": [
+        {
+          "processed_tokens": 541,
+          "reused_tokens": 5,
+          "output_tokens": 26,
+          "input_seconds": 1.6802694520447403,
+          "output_seconds": 2.606545288930647
+        },
+        {
+          "processed_tokens": 380,
+          "reused_tokens": 571,
+          "output_tokens": 23,
+          "input_seconds": 1.3562302619684488,
+          "output_seconds": 2.2641649619909003
+        }
+      ],
+      "question_id": "5728f7774b864d1900165132",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"what antigen binds to in order to elicit a response of the immune system\"}",
+        "{\"answerable\": true, \"answer\": \"antigen\", \"passage_id\": 3}"
+      ],
+      "source_paragraph": "p0004",
+      "retrieved_paragraphs": [
+        "p0116",
+        "p0160",
+        "p0268"
+      ],
+      "source_rank": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": 1.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": null,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "question": 5,
+      "layout": "stable_first",
+      "cached": true,
+      "processed_tokens": 381,
+      "reused_tokens": 1049,
+      "output_tokens": 50,
+      "input_seconds": 1.5084104269044474,
+      "output_seconds": 4.775228490005247,
+      "model_seconds": 6.283638916909695,
+      "total_seconds": 6.29707410489209,
+      "requests": [
+        {
+          "processed_tokens": 29,
+          "reused_tokens": 501,
+          "output_tokens": 19,
+          "input_seconds": 0.2077809099573642,
+          "output_seconds": 1.749682458001189
+        },
+        {
+          "processed_tokens": 352,
+          "reused_tokens": 548,
+          "output_tokens": 31,
+          "input_seconds": 1.3006295169470832,
+          "output_seconds": 3.0255460320040584
+        }
+      ],
+      "question_id": "5726ed6cf1498d1400e8f00c",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"why might customers order from internet pharmacies\"}",
+        "{\"answerable\": true, \"answer\": \"the American Medical Association (AMA) Code of Ethics\", \"passage_id\": 3}"
+      ],
+      "source_paragraph": "p0006",
+      "retrieved_paragraphs": [
+        "p0006",
+        "p0075",
+        "p0204"
+      ],
+      "source_rank": 1,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": 1.0,
+        "exact_match": 0.0,
+        "token_f1": 0.16666666666666666,
+        "token_f1_given_hit": 0.16666666666666666,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "question": 7,
+      "layout": "stable_first",
+      "cached": true,
+      "processed_tokens": 408,
+      "reused_tokens": 1055,
+      "output_tokens": 44,
+      "input_seconds": 1.8570243929279968,
+      "output_seconds": 4.342052672058344,
+      "model_seconds": 6.199077064986341,
+      "total_seconds": 6.213719716994092,
+      "requests": [
+        {
+          "processed_tokens": 35,
+          "reused_tokens": 501,
+          "output_tokens": 19,
+          "input_seconds": 0.2865632449975237,
+          "output_seconds": 1.880559309036471
+        },
+        {
+          "processed_tokens": 373,
+          "reused_tokens": 554,
+          "output_tokens": 25,
+          "input_seconds": 1.570461147930473,
+          "output_seconds": 2.461493363021873
+        }
+      ],
+      "question_id": "57114dfb50c2381900b54a55",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"working fluid used in mercury vapor turbine\"}",
+        "{\"answerable\": true, \"answer\": \"mercury vapor turbine\", \"passage_id\": 3}"
+      ],
+      "source_paragraph": "p0008",
+      "retrieved_paragraphs": [
+        "p0008",
+        "p0102",
+        "p0294"
+      ],
+      "source_rank": 1,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": 1.0,
+        "exact_match": 0.0,
+        "token_f1": 0.5,
+        "token_f1_given_hit": 0.5,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "question": 8,
+      "layout": "variable_first",
+      "cached": false,
+      "processed_tokens": 1515,
+      "reused_tokens": 0,
+      "output_tokens": 48,
+      "input_seconds": 4.779752991045825,
+      "output_seconds": 4.838900775066577,
+      "model_seconds": 9.618653766112402,
+      "total_seconds": 9.630189131130464,
+      "requests": [
+        {
+          "processed_tokens": 546,
+          "reused_tokens": 0,
+          "output_tokens": 21,
+          "input_seconds": 1.7387353180674836,
+          "output_seconds": 2.1824153480120003
+        },
+        {
+          "processed_tokens": 969,
+          "reused_tokens": 0,
+          "output_tokens": 27,
+          "input_seconds": 3.0410176729783416,
+          "output_seconds": 2.6564854270545766
+        }
+      ],
+      "question_id": "5a6cb89e4eec6b001a80a642",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"German translation of Dioscorides' book\"}",
+        "{\"answerable\": true, \"answer\": \"the Rhine-Meuse delta\", \"passage_id\": 2}"
+      ],
+      "source_paragraph": "p0009",
+      "retrieved_paragraphs": [
+        "p0009",
+        "p0167",
+        "p0022"
+      ],
+      "source_rank": 1,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 0.0
+      }
+    },
+    {
+      "question": 8,
+      "layout": "stable_first",
+      "cached": true,
+      "processed_tokens": 425,
+      "reused_tokens": 1065,
+      "output_tokens": 44,
+      "input_seconds": 1.6027161770034581,
+      "output_seconds": 4.099690031958744,
+      "model_seconds": 5.702406208962202,
+      "total_seconds": 5.7129637990146875,
+      "requests": [
+        {
+          "processed_tokens": 44,
+          "reused_tokens": 502,
+          "output_tokens": 18,
+          "input_seconds": 0.265378957032226,
+          "output_seconds": 1.6331299520097673
+        },
+        {
+          "processed_tokens": 381,
+          "reused_tokens": 563,
+          "output_tokens": 26,
+          "input_seconds": 1.3373372199712321,
+          "output_seconds": 2.4665600799489766
+        }
+      ],
+      "question_id": "5a6cb89e4eec6b001a80a642",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"translation of Dioscorides\"}",
+        "{\"answerable\": true, \"answer\": \"De Materia Medica\", \"passage_id\": 2}"
+      ],
+      "source_paragraph": "p0009",
+      "retrieved_paragraphs": [
+        "p0009",
+        "p0153",
+        "p0167"
+      ],
+      "source_rank": 1,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 0.0
+      }
+    },
+    {
+      "question": 2,
+      "layout": "stable_first",
+      "cached": true,
+      "processed_tokens": 239,
+      "reused_tokens": 1047,
+      "output_tokens": 57,
+      "input_seconds": 0.8911288769450039,
+      "output_seconds": 5.456369154970162,
+      "model_seconds": 6.3474980319151655,
+      "total_seconds": 6.358792281942442,
+      "requests": [
+        {
+          "processed_tokens": 28,
+          "reused_tokens": 502,
+          "output_tokens": 16,
+          "input_seconds": 0.20678864500951022,
+          "output_seconds": 1.3808031909866259
+        },
+        {
+          "processed_tokens": 211,
+          "reused_tokens": 545,
+          "output_tokens": 41,
+          "input_seconds": 0.6843402319354936,
+          "output_seconds": 4.075565963983536
+        }
+      ],
+      "question_id": "5ad5501f5b96ef001a10ac90",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"framework of complexity classes\"}",
+        "{\"answerable\": true, \"answer\": \"many important complexity classes of decision problems defined in this manner are the following: the following: many of\", \"passage_id\": 3}"
+      ],
+      "source_paragraph": "p0003",
+      "retrieved_paragraphs": [
+        "p0003",
+        "p0109",
+        "p0298"
+      ],
+      "source_rank": 1,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 0.0
+      }
+    },
+    {
+      "question": 0,
+      "layout": "variable_first",
+      "cached": true,
+      "processed_tokens": 880,
+      "reused_tokens": 556,
+      "output_tokens": 45,
+      "input_seconds": 2.925497433054261,
+      "output_seconds": 4.818622694932856,
+      "model_seconds": 7.744120127987117,
+      "total_seconds": 7.765579024911858,
+      "requests": [
+        {
+          "processed_tokens": 529,
+          "reused_tokens": 5,
+          "output_tokens": 18,
+          "input_seconds": 1.6322971610352397,
+          "output_seconds": 1.9373549879528582
+        },
+        {
+          "processed_tokens": 351,
+          "reused_tokens": 551,
+          "output_tokens": 27,
+          "input_seconds": 1.2932002720190212,
+          "output_seconds": 2.8812677069799975
+        }
+      ],
+      "question_id": "5ad3fb6e604f3c001a3ffb5f",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"dominace before the conquest\"}",
+        "{\"answerable\": true, \"answer\": \"the Edict of Nantes\", \"passage_id\": 2}"
+      ],
+      "source_paragraph": "p0001",
+      "retrieved_paragraphs": [
+        "p0219",
+        "p0221",
+        "p0047"
+      ],
+      "source_rank": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 0.0
+      }
+    },
+    {
+      "question": 0,
+      "layout": "variable_first",
+      "cached": false,
+      "processed_tokens": 1436,
+      "reused_tokens": 0,
+      "output_tokens": 45,
+      "input_seconds": 4.52941917499993,
+      "output_seconds": 4.842042962904088,
+      "model_seconds": 9.371462137904018,
+      "total_seconds": 9.383443712838925,
+      "requests": [
+        {
+          "processed_tokens": 534,
+          "reused_tokens": 0,
+          "output_tokens": 18,
+          "input_seconds": 1.7489827879471704,
+          "output_seconds": 2.183409232995473
+        },
+        {
+          "processed_tokens": 902,
+          "reused_tokens": 0,
+          "output_tokens": 27,
+          "input_seconds": 2.7804363870527595,
+          "output_seconds": 2.6586337299086154
+        }
+      ],
+      "question_id": "5ad3fb6e604f3c001a3ffb5f",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"dominace before the conquest\"}",
+        "{\"answerable\": true, \"answer\": \"the Edict of Nantes\", \"passage_id\": 2}"
+      ],
+      "source_paragraph": "p0001",
+      "retrieved_paragraphs": [
+        "p0219",
+        "p0221",
+        "p0047"
+      ],
+      "source_rank": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 0.0
+      }
+    },
+    {
+      "question": 4,
+      "layout": "variable_first",
+      "cached": true,
+      "processed_tokens": 872,
+      "reused_tokens": 562,
+      "output_tokens": 44,
+      "input_seconds": 2.8353118340019137,
+      "output_seconds": 4.199589495896362,
+      "model_seconds": 7.034901329898275,
+      "total_seconds": 7.046747603919357,
+      "requests": [
+        {
+          "processed_tokens": 533,
+          "reused_tokens": 5,
+          "output_tokens": 20,
+          "input_seconds": 1.760868235025555,
+          "output_seconds": 1.8307717279531062
+        },
+        {
+          "processed_tokens": 339,
+          "reused_tokens": 557,
+          "output_tokens": 24,
+          "input_seconds": 1.0744435989763588,
+          "output_seconds": 2.3688177679432556
+        }
+      ],
+      "question_id": "5ad3c626604f3c001a3ff013",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"aristocracy that served as avid Crusaders\"}",
+        "{\"answerable\": true, \"answer\": \"the Normans\", \"passage_id\": 2}"
+      ],
+      "source_paragraph": "p0005",
+      "retrieved_paragraphs": [
+        "p0005",
+        "p0221",
+        "p0070"
+      ],
+      "source_rank": 1,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 0.0
+      }
+    },
+    {
+      "question": 0,
+      "layout": "stable_first",
+      "cached": false,
+      "processed_tokens": 1456,
+      "reused_tokens": 0,
+      "output_tokens": 38,
+      "input_seconds": 4.497767518041655,
+      "output_seconds": 3.645491442992352,
+      "model_seconds": 8.143258961034007,
+      "total_seconds": 8.15496123896446,
+      "requests": [
+        {
+          "processed_tokens": 534,
+          "reused_tokens": 0,
+          "output_tokens": 19,
+          "input_seconds": 1.644208307028748,
+          "output_seconds": 1.7929376310203224
+        },
+        {
+          "processed_tokens": 922,
+          "reused_tokens": 0,
+          "output_tokens": 19,
+          "input_seconds": 2.8535592110129073,
+          "output_seconds": 1.8525538119720295
+        }
+      ],
+      "question_id": "5ad3fb6e604f3c001a3ffb5f",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"dominace of william before conquest\"}",
+        "{\"answerable\": false, \"answer\": \"\", \"passage_id\": null}"
+      ],
+      "source_paragraph": "p0001",
+      "retrieved_paragraphs": [
+        "p0225",
+        "p0156",
+        "p0195"
+      ],
+      "source_rank": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 1.0
+      }
+    },
+    {
+      "question": 9,
+      "layout": "variable_first",
+      "cached": true,
+      "processed_tokens": 879,
+      "reused_tokens": 553,
+      "output_tokens": 37,
+      "input_seconds": 2.961731846095063,
+      "output_seconds": 3.2822735959198326,
+      "model_seconds": 6.244005442014895,
+      "total_seconds": 6.25340245408006,
+      "requests": [
+        {
+          "processed_tokens": 528,
+          "reused_tokens": 6,
+          "output_tokens": 14,
+          "input_seconds": 1.7658418490318581,
+          "output_seconds": 1.192443256964907
+        },
+        {
+          "processed_tokens": 351,
+          "reused_tokens": 547,
+          "output_tokens": 23,
+          "input_seconds": 1.1958899970632046,
+          "output_seconds": 2.0898303389549255
+        }
+      ],
+      "question_id": "572a07a86aef0514001551d3",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"index creator\"}",
+        "{\"answerable\": true, \"answer\": \"polytime\", \"passage_id\": 3}"
+      ],
+      "source_paragraph": "p0010",
+      "retrieved_paragraphs": [
+        "p0260",
+        "p0063",
+        "p0144"
+      ],
+      "source_rank": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": 1.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": null,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "question": 7,
+      "layout": "stable_first",
+      "cached": false,
+      "processed_tokens": 1463,
+      "reused_tokens": 0,
+      "output_tokens": 44,
+      "input_seconds": 4.7092574359849095,
+      "output_seconds": 3.9970976400654763,
+      "model_seconds": 8.706355076050386,
+      "total_seconds": 8.717306757112965,
+      "requests": [
+        {
+          "processed_tokens": 536,
+          "reused_tokens": 0,
+          "output_tokens": 19,
+          "input_seconds": 1.8252421909710392,
+          "output_seconds": 1.6292011090554297
+        },
+        {
+          "processed_tokens": 927,
+          "reused_tokens": 0,
+          "output_tokens": 25,
+          "input_seconds": 2.8840152450138703,
+          "output_seconds": 2.3678965310100466
+        }
+      ],
+      "question_id": "57114dfb50c2381900b54a55",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"working fluid used in mercury vapor turbine\"}",
+        "{\"answerable\": true, \"answer\": \"mercury vapor turbine\", \"passage_id\": 3}"
+      ],
+      "source_paragraph": "p0008",
+      "retrieved_paragraphs": [
+        "p0008",
+        "p0102",
+        "p0294"
+      ],
+      "source_rank": 1,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": 1.0,
+        "exact_match": 0.0,
+        "token_f1": 0.5,
+        "token_f1_given_hit": 0.5,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "question": 7,
+      "layout": "variable_first",
+      "cached": true,
+      "processed_tokens": 904,
+      "reused_tokens": 560,
+      "output_tokens": 45,
+      "input_seconds": 2.857762119965628,
+      "output_seconds": 4.2141859700204805,
+      "model_seconds": 7.071948089986108,
+      "total_seconds": 7.0834409419912845,
+      "requests": [
+        {
+          "processed_tokens": 531,
+          "reused_tokens": 5,
+          "output_tokens": 20,
+          "input_seconds": 1.6050339799840003,
+          "output_seconds": 1.7357786550419405
+        },
+        {
+          "processed_tokens": 373,
+          "reused_tokens": 555,
+          "output_tokens": 25,
+          "input_seconds": 1.2527281399816275,
+          "output_seconds": 2.47840731497854
+        }
+      ],
+      "question_id": "57114dfb50c2381900b54a55",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"working fluid used in a mercury vapor turbine\"}",
+        "{\"answerable\": true, \"answer\": \"mercury vapor turbine\", \"passage_id\": 3}"
+      ],
+      "source_paragraph": "p0008",
+      "retrieved_paragraphs": [
+        "p0008",
+        "p0102",
+        "p0294"
+      ],
+      "source_rank": 1,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": 1.0,
+        "exact_match": 0.0,
+        "token_f1": 0.5,
+        "token_f1_given_hit": 0.5,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "question": 6,
+      "layout": "variable_first",
+      "cached": false,
+      "processed_tokens": 1449,
+      "reused_tokens": 0,
+      "output_tokens": 38,
+      "input_seconds": 4.565406357054599,
+      "output_seconds": 3.512186767999083,
+      "model_seconds": 8.077593125053681,
+      "total_seconds": 8.091033024014905,
+      "requests": [
+        {
+          "processed_tokens": 532,
+          "reused_tokens": 0,
+          "output_tokens": 14,
+          "input_seconds": 1.6232198550133035,
+          "output_seconds": 1.252985161030665
+        },
+        {
+          "processed_tokens": 917,
+          "reused_tokens": 0,
+          "output_tokens": 24,
+          "input_seconds": 2.942186502041295,
+          "output_seconds": 2.2592016069684178
+        }
+      ],
+      "question_id": "5ad3fc1f604f3c001a3ffb7c",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"port face\"}",
+        "{\"answerable\": true, \"answer\": \"the port face\", \"passage_id\": 2}"
+      ],
+      "source_paragraph": "p0007",
+      "retrieved_paragraphs": [
+        "p0174",
+        "p0141",
+        "p0146"
+      ],
+      "source_rank": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 0.0
+      }
+    },
+    {
+      "question": 3,
+      "layout": "variable_first",
+      "cached": false,
+      "processed_tokens": 1497,
+      "reused_tokens": 0,
+      "output_tokens": 49,
+      "input_seconds": 4.600121969007887,
+      "output_seconds": 4.8111225119791925,
+      "model_seconds": 9.41124448098708,
+      "total_seconds": 9.420855805976316,
+      "requests": [
+        {
+          "processed_tokens": 546,
+          "reused_tokens": 0,
+          "output_tokens": 26,
+          "input_seconds": 1.7336380319902673,
+          "output_seconds": 2.4783982570515946
+        },
+        {
+          "processed_tokens": 951,
+          "reused_tokens": 0,
+          "output_tokens": 23,
+          "input_seconds": 2.8664839370176196,
+          "output_seconds": 2.332724254927598
+        }
+      ],
+      "question_id": "5728f7774b864d1900165132",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"what antigen binds to in order to elicit a response of the immune system\"}",
+        "{\"answerable\": true, \"answer\": \"antigen\", \"passage_id\": 3}"
+      ],
+      "source_paragraph": "p0004",
+      "retrieved_paragraphs": [
+        "p0116",
+        "p0160",
+        "p0268"
+      ],
+      "source_rank": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": 1.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": null,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "question": 1,
+      "layout": "variable_first",
+      "cached": false,
+      "processed_tokens": 1438,
+      "reused_tokens": 0,
+      "output_tokens": 43,
+      "input_seconds": 4.501056998968124,
+      "output_seconds": 4.330096289049834,
+      "model_seconds": 8.831153288017958,
+      "total_seconds": 8.845030694035813,
+      "requests": [
+        {
+          "processed_tokens": 532,
+          "reused_tokens": 0,
+          "output_tokens": 19,
+          "input_seconds": 1.6305236029438674,
+          "output_seconds": 1.7187708590645343
+        },
+        {
+          "processed_tokens": 906,
+          "reused_tokens": 0,
+          "output_tokens": 24,
+          "input_seconds": 2.870533396024257,
+          "output_seconds": 2.6113254299852997
+        }
+      ],
+      "question_id": "57274e975951b619008f87f9",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"project structures assist the owner in integration\"}",
+        "{\"answerable\": true, \"answer\": \"several project structures\", \"passage_id\": 2}"
+      ],
+      "source_paragraph": "p0002",
+      "retrieved_paragraphs": [
+        "p0002",
+        "p0274",
+        "p0125"
+      ],
+      "source_rank": 1,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": 1.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": 0.0,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "question": 9,
+      "layout": "stable_first",
+      "cached": true,
+      "processed_tokens": 457,
+      "reused_tokens": 1052,
+      "output_tokens": 42,
+      "input_seconds": 1.7990978970192373,
+      "output_seconds": 3.931622704025358,
+      "model_seconds": 5.730720601044595,
+      "total_seconds": 5.742884882027283,
+      "requests": [
+        {
+          "processed_tokens": 33,
+          "reused_tokens": 501,
+          "output_tokens": 18,
+          "input_seconds": 0.2582314070314169,
+          "output_seconds": 1.7499357810011134
+        },
+        {
+          "processed_tokens": 424,
+          "reused_tokens": 551,
+          "output_tokens": 24,
+          "input_seconds": 1.5408664899878204,
+          "output_seconds": 2.1816869230242446
+        }
+      ],
+      "question_id": "572a07a86aef0514001551d3",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"index of health and social problems\"}",
+        "{\"answerable\": true, \"answer\": \"the Black Death\", \"passage_id\": 3}"
+      ],
+      "source_paragraph": "p0010",
+      "retrieved_paragraphs": [
+        "p0010",
+        "p0058",
+        "p0276"
+      ],
+      "source_rank": 1,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": 1.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": 0.0,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "question": 8,
+      "layout": "stable_first",
+      "cached": false,
+      "processed_tokens": 1490,
+      "reused_tokens": 0,
+      "output_tokens": 44,
+      "input_seconds": 5.051584945991635,
+      "output_seconds": 4.660020540934056,
+      "model_seconds": 9.711605486925691,
+      "total_seconds": 9.724733483977616,
+      "requests": [
+        {
+          "processed_tokens": 546,
+          "reused_tokens": 0,
+          "output_tokens": 18,
+          "input_seconds": 1.8922060939949006,
+          "output_seconds": 1.7853935799794272
+        },
+        {
+          "processed_tokens": 944,
+          "reused_tokens": 0,
+          "output_tokens": 26,
+          "input_seconds": 3.1593788519967347,
+          "output_seconds": 2.874626960954629
+        }
+      ],
+      "question_id": "5a6cb89e4eec6b001a80a642",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"translation of Dioscorides\"}",
+        "{\"answerable\": true, \"answer\": \"De Materia Medica\", \"passage_id\": 2}"
+      ],
+      "source_paragraph": "p0009",
+      "retrieved_paragraphs": [
+        "p0009",
+        "p0153",
+        "p0167"
+      ],
+      "source_rank": 1,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 0.0
+      }
+    },
+    {
+      "question": 5,
+      "layout": "stable_first",
+      "cached": false,
+      "processed_tokens": 1430,
+      "reused_tokens": 0,
+      "output_tokens": 50,
+      "input_seconds": 4.700756452977657,
+      "output_seconds": 5.540930659044534,
+      "model_seconds": 10.241687112022191,
+      "total_seconds": 10.255123474053107,
+      "requests": [
+        {
+          "processed_tokens": 530,
+          "reused_tokens": 0,
+          "output_tokens": 19,
+          "input_seconds": 1.747246711049229,
+          "output_seconds": 1.871933315997012
+        },
+        {
+          "processed_tokens": 900,
+          "reused_tokens": 0,
+          "output_tokens": 31,
+          "input_seconds": 2.9535097419284284,
+          "output_seconds": 3.668997343047522
+        }
+      ],
+      "question_id": "5726ed6cf1498d1400e8f00c",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"why might customers order from internet pharmacies\"}",
+        "{\"answerable\": true, \"answer\": \"the American Medical Association (AMA) Code of Ethics\", \"passage_id\": 3}"
+      ],
+      "source_paragraph": "p0006",
+      "retrieved_paragraphs": [
+        "p0006",
+        "p0075",
+        "p0204"
+      ],
+      "source_rank": 1,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": 1.0,
+        "exact_match": 0.0,
+        "token_f1": 0.16666666666666666,
+        "token_f1_given_hit": 0.16666666666666666,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "question": 1,
+      "layout": "variable_first",
+      "cached": true,
+      "processed_tokens": 882,
+      "reused_tokens": 556,
+      "output_tokens": 43,
+      "input_seconds": 3.090044835000299,
+      "output_seconds": 4.586772350012325,
+      "model_seconds": 7.676817185012624,
+      "total_seconds": 7.693352743983269,
+      "requests": [
+        {
+          "processed_tokens": 526,
+          "reused_tokens": 6,
+          "output_tokens": 19,
+          "input_seconds": 1.700822192011401,
+          "output_seconds": 2.0150327780283988
+        },
+        {
+          "processed_tokens": 356,
+          "reused_tokens": 550,
+          "output_tokens": 24,
+          "input_seconds": 1.3892226429888979,
+          "output_seconds": 2.571739571983926
+        }
+      ],
+      "question_id": "57274e975951b619008f87f9",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"project structures assist the owner in integration\"}",
+        "{\"answerable\": true, \"answer\": \"several project structures\", \"passage_id\": 2}"
+      ],
+      "source_paragraph": "p0002",
+      "retrieved_paragraphs": [
+        "p0002",
+        "p0274",
+        "p0125"
+      ],
+      "source_rank": 1,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": 1.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": 0.0,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    }
+  ],
+  "checks": {
+    "generated_tokens_identical": true,
+    "compared_requests": 40,
+    "largest_logit_difference": 2.765655517578125e-05,
+    "logit_tolerance": 0.001,
+    "logits_within_tolerance": true,
+    "requests": 168,
+    "token_accounting_exact": true,
+    "masked_outputs_completed": 124,
+    "masked_outputs_cut_off": 0,
+    "completed_masked_outputs_all_valid": true,
+    "search_calls_follow_questions": true,
+    "runtime_seconds": 748.7251660419861,
+    "runtime_within_limit": true,
+    "all_passed": true,
+    "machine_idle": false
+  }
+}
