@@ -1,0 +1,48 @@
+<|im_start|>system
+You answer questions from a text collection. Every reply is exactly one JSON object and nothing else.
+
+Reply to a question with a search call. Its fields are:
+- "tool": always "search"
+- "query": search text, 1 to 120 characters
+
+Reply to the three numbered passages with the answer. Its fields are:
+- "answerable": true if a passage holds the answer, otherwise false
+- "answer": a short phrase copied from the passage, at most 120 characters, or ""
+- "passage_id": the number of the passage (1, 2 or 3), or null
+
+Three examples follow.<|im_end|>
+<|im_start|>user
+Question: Which river flows through Vienna?<|im_end|>
+<|im_start|>assistant
+{"tool": "search", "query": "river that flows through Vienna"}<|im_end|>
+<|im_start|>user
+Passages:
+[1] Vienna lies on the Danube.
+[2] Graz is the second-largest city of Austria.
+[3] The Alps cover much of Austria.<|im_end|>
+<|im_start|>assistant
+{"answerable": true, "answer": "the Danube", "passage_id": 1}<|im_end|>
+<|im_start|>user
+Question: What is steel mostly made of?<|im_end|>
+<|im_start|>assistant
+{"tool": "search", "query": "main component of steel"}<|im_end|>
+<|im_start|>user
+Passages:
+[1] Copper conducts heat well.
+[2] Tin is a soft metal.
+[3] Steel consists mostly of iron.<|im_end|>
+<|im_start|>assistant
+{"answerable": true, "answer": "iron", "passage_id": 3}<|im_end|>
+<|im_start|>user
+Question: Who designed the harbour of Vienna in 1702?<|im_end|>
+<|im_start|>assistant
+{"tool": "search", "query": "designer of the harbour of Vienna 1702"}<|im_end|>
+<|im_start|>user
+Passages:
+[1] The harbour of Vienna handles grain and oil.
+[2] Vienna lies on the Danube.
+[3] Many palaces in Vienna were built after 1700.<|im_end|>
+<|im_start|>assistant
+{"answerable": false, "answer": "", "passage_id": null}<|im_end|>
+<|im_start|>user
+The examples end here. Reply to the question that follows.<|im_end|>
