@@ -9,14 +9,7 @@ from time import perf_counter
 from tokenizers import Tokenizer
 from transformers import AutoModelForCausalLM, PreTrainedModel
 
-from grounded_extraction.engine import (
-    ATTENTION,
-    Generation,
-    PrefixCache,
-    Threads,
-    generate,
-    profile,
-)
+from grounded_extraction.engine import Generation, PrefixCache, Threads, generate, profile
 from grounded_extraction.retrieval import Passage
 from grounded_extraction.structured import (
     START,
@@ -58,6 +51,11 @@ class Trace:
     def total(self, name: str) -> float:
         """Sum one numeric field over all requests."""
         return sum(getattr(generation, name) for generation in self.generations)
+
+    @property
+    def seconds(self) -> float:
+        """Time of the model and the search."""
+        return self.total("input_seconds") + self.total("output_seconds") + self.search_seconds
 
 
 def dispatch(text: str, search: Search) -> tuple[SearchCall | None, list[Passage]]:
@@ -105,7 +103,6 @@ class Assistant:
             str(path), local_files_only=True, use_safetensors=True
         )
         tokenizer = Tokenizer.from_file(str(path / "tokenizer.json"))
-        model.set_attn_implementation(ATTENTION)
         return cls(model.float().eval(), tokenizer, search, OUTPUT_LIMIT)
 
     def calibrate(self, question: str) -> dict:
@@ -148,3 +145,13 @@ class Assistant:
             text = self._request(trace, prompt, cache, self._answer_mask if constrained else None)
             trace.answer = parse(GroundedAnswer, text)
         return trace
+
+    def unchanged_by_masks(self, free: Trace) -> bool:
+        """Return whether the masks allow every token of a complete free run.
+
+        The most likely token is then never blocked, so a constrained run gives the same tokens.
+        """
+        if free.answer is None:
+            return False
+        call, answer = (generation.tokens for generation in free.generations)
+        return self._call_mask.allows(call) and self._answer_mask.allows(answer)

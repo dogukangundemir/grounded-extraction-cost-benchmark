@@ -5,17 +5,22 @@ import pandas as pd
 import pytest
 from scipy import stats
 
-from grounded_extraction.engine import Generation
+from grounded_extraction.engine import Generation, PrefixCache
 from grounded_extraction.experiment import (
     Settings,
     calls_follow_questions,
     check_runs,
+    compare_modes,
     evaluate_cost_model,
+    failure_kind,
     plan_quality,
     plan_timing,
+    run_quality,
     schedule,
     score,
+    summarise_failures,
     summarise_layouts,
+    summarise_quality,
     summarise_reuse,
     summarise_timing,
 )
@@ -158,18 +163,19 @@ def test_schedule_holds_every_condition_once_in_a_reproducible_random_order() ->
 
 
 def test_timing_plan_uses_its_share_of_the_time() -> None:
-    """65% of 800 s are 520 s."""
-    assert plan_timing(40.0, Settings(), 800) == 12
-    assert plan_timing(50.0, Settings(), 800) == 10
-    assert plan_timing(70.0, Settings(), 800) == 6
+    """75% of 800 s are 600 s."""
+    assert plan_timing(50.0, Settings(), 800) == 12
+    assert plan_timing(60.0, Settings(), 800) == 10
+    assert plan_timing(70.0, Settings(), 800) == 8
     assert plan_timing(1000.0, Settings(), 800) == 2
 
 
-def test_quality_plan_counts_existing_runs_and_keeps_a_safety_margin() -> None:
-    """(520 - 20) / 1.25 = 400 s allow 80 runs of 5 s; with 12 existing runs that is 46 pairs."""
-    assert plan_quality(5.0, 12, Settings(), 520) == (46, pytest.approx(80 * 5.0))
-    assert plan_quality(4.0, 12, Settings(), 520) == (50, pytest.approx(88 * 4.0))
-    assert plan_quality(100.0, 12, Settings(), 520) == (12, pytest.approx(12 * 100.0))
+def test_quality_plan_adds_questions_and_keeps_a_safety_margin() -> None:
+    """(365 - 20) / 1.15 = 300 s allow 33 further questions of 9 s; with 12 known ones, 44 fit."""
+    assert plan_quality(9.0, 12, Settings(), 365) == (44, pytest.approx(32 * 9.0))
+    assert plan_quality(7.0, 12, Settings(), 365) == (50, pytest.approx(38 * 7.0))
+    assert plan_quality(500.0, 12, Settings(), 365) == (12, 0.0)
+    assert plan_quality(9.0, 12, Settings(), -50) == (12, 0.0)
 
 
 @pytest.mark.parametrize("idle", [True, False])
@@ -178,30 +184,51 @@ def test_summary_shows_the_measured_values_and_flags_a_busy_machine(idle) -> Non
     condition = {"layout": "stable_first", "cached": True, "reused_share": 0.75}
     condition |= {"median_seconds": 4.0, "quartile_1_seconds": 3.0, "quartile_3_seconds": 5.0}
     condition |= {"mean_input_seconds": 1.0, "mean_output_seconds": 3.0}
+    condition |= {"mean_reused_tokens": 900.0, "mean_processed_tokens": 300.0}
+    uncached = condition | {"cached": False, "median_seconds": 6.0}
     saving = {"stable_first": {"total_seconds": value, "input_seconds": value}}
-    modes = ("free", "constrained", "constrained_minus_free")
+    quality = {
+        mode: dict.fromkeys(SUMMARY_METRICS, value) | {"valid_answer": value | {"count": count}}
+        for mode, count in (("free", 2), ("constrained", 8))
+    }
+    paired = dict.fromkeys(SUMMARY_METRICS, value | {"differing_pairs": 3})
+    paired["exact_match"] = {"value": 0.0, "low": 0.0, "high": 0.0, "n": 8, "differing_pairs": 0}
+    counts = {"valid_answer": 2, "answered_without_search": 5, "wrong_schema": 1}
     layout = {"questions": 4, "distinct_search_calls": 1}
     layout["scores"] = dict.fromkeys(SUMMARY_METRICS, value | {"low": None, "high": None, "n": 4})
     reuse = {"search_call": {"mean_prompt_tokens": 540.0, "mean_reused_tokens": 501.0}}
     text = summary_text(
         {
             "environment": {"processor": "Example", "load_average_before_the_run": 0.2},
-            "plan": {"quality_questions": 8, "timing_questions": 4},
+            "settings": {"quality_questions": 50, "timing_questions": 12},
+            "plan": {"quality_questions": 8, "timing_questions": 4, "reduced": not idle},
             "checks": {"machine_idle": idle},
+            "failures": {"free": counts, "constrained": dict.fromkeys(counts, 0)},
             "timing": {
-                "conditions": [condition],
+                "conditions": [uncached, condition],
                 "relative_saving": saving,
                 "reuse_by_step": {"stable_first": reuse},
             },
             "layout_outputs": {"variable_first": layout},
             "retrieval_hit_with_question_as_query": value | {"count": 2},
-            "quality": {mode: dict.fromkeys(SUMMARY_METRICS, value) for mode in modes},
+            "quality": quality | {"constrained_minus_free": paired},
             "cost_model": _cost_example() if idle else {"error": "a reason"},
         }
     )
+    time, tokens, output = text.splitlines()[2:5]
+    assert time.startswith("The cache saved 25% of the time per question in the stable first")
+    assert "(median 6.00 s without and 4.00 s with the cache)" in time
+    assert ("too busy to trust" in time) != idle
+    assert "900 of 1200 input tokens (75%) in stable first" in tokens
+    assert "valid answer to 8 of 8 questions and free output to 2 of 8" in output
+    assert "answered 5 questions without the search call" in output
+    assert "| answered without search | 5 | 0 |" in text
+    assert "no differing pairs (n = 8)" in text and "0.000 [0.000, 0.000]" not in text
+    assert ("of 50 planned quality questions" in text) != idle
     assert "| stable first | on | 4.00 s (3.00 to 5.00) | 1.00 s | 3.00 s | 75% |" in text
     assert "| stable first | search call | 540 | 501 |" in text
-    assert text.count("0.250 [0.100, 0.400]") == 3 * len(SUMMARY_METRICS) + 2
+    # Two valid-answer cells show a count and the exact match has no differing pairs.
+    assert text.count("0.250 [0.100, 0.400]") == 3 * len(SUMMARY_METRICS) - 3 + 1 + 2
     assert "as the query: 2 of 8 [0.10, 0.40]." in text
     assert "| variable first | 1 of 4 | 0.250 (n = 4, no interval) |" in text
     prices = "2.00 ms per processed input token, 50.0 ms per output token"
@@ -227,6 +254,66 @@ def _trace(tokens: list[int], shift: float, finished: bool = True) -> Trace:
     call = SearchCall(tool="search", query="x")
     refusal = GroundedAnswer(answerable=False, answer="", passage_id=None)
     return Trace(generations=[request, request], call=call, answer=refusal)
+
+
+@pytest.mark.parametrize(
+    ("outputs", "finished", "expected"),
+    [
+        (['{"answerable": true, "answer": "Rome"}'], True, "answered_without_search"),
+        (["Rome"], True, "not_valid_json"),
+        (['{"tool": "search"}'], True, "wrong_schema"),
+        (["[1]"], True, "wrong_schema"),
+        (['{"tool": "search", "query": "a'], False, "cut_off"),
+        (["call", '{"answerable": true, "answer": "Rome"}'], True, "wrong_schema"),
+        (["call", '{"answerable": true'], True, "not_valid_json"),
+    ],
+)
+def test_failures_are_told_apart(outputs, finished, expected) -> None:
+    trace = _trace([1], 0.0, finished)
+    assert failure_kind(trace) is None
+    trace.outputs, trace.answer = outputs, None
+    trace.call = trace.call if len(outputs) == 2 else None
+    assert failure_kind(trace) == expected
+
+
+def test_failure_counts_and_differing_pairs_by_hand() -> None:
+    def row(mode: str, failure: str | None) -> dict:
+        return {"mode": mode, "failure": failure, "scores": {"valid": float(failure is None)}}
+
+    rows = [row("free", None), row("free", "cut_off"), row("constrained", None)]
+    rows.append(row("constrained", None))
+    counts = summarise_failures(rows)
+    assert (counts["free"]["valid_answer"], counts["free"]["cut_off"]) == (1, 1)
+    assert sum(counts["free"].values()) == sum(counts["constrained"].values()) == 2
+    difference = summarise_quality(rows)["constrained_minus_free"]["valid"]
+    assert (difference["value"], difference["differing_pairs"]) == (0.5, 1)
+
+
+class _FixedAssistant:
+    """Gives the same free run and the same constrained run for every question."""
+
+    def __init__(self, unchanged: bool) -> None:
+        self.unchanged, self.modes = unchanged, []
+
+    def answer(self, question, layout, constrained, cache) -> Trace:
+        self.modes.append(constrained)
+        return _trace([1, 2], 0.0)
+
+    def unchanged_by_masks(self, free: Trace) -> bool:
+        return self.unchanged
+
+
+@pytest.mark.parametrize("unchanged", [True, False])
+def test_constrained_runs_are_generated_only_if_needed(unchanged) -> None:
+    """Each run takes 4 s. The first question has a constrained run with other tokens."""
+    questions = [Question(name, "?", (), "p1") for name in "ab"]
+    assistant, known = _FixedAssistant(unchanged), {"a": _trace([1, 3], 0.0)}
+    rows = run_quality(assistant, questions, known, PrefixCache())
+    assert assistant.modes == ([False, False] if unchanged else [False, False, True])
+    assert [row["mode"] for row in rows] == ["free", "constrained"] * 2
+    assert rows[1]["trace"] is known["a"]
+    assert (rows[3]["trace"] is rows[2]["trace"]) == unchanged
+    assert compare_modes(assistant, rows[:2]) == ((4.0, False) if unchanged else (8.0, True))
 
 
 def test_checks_accept_equal_runs_and_report_differences() -> None:

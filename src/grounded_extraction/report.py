@@ -42,6 +42,8 @@ def environment() -> dict:
 def _estimate_text(item: dict) -> str:
     if item["value"] is None:
         return "not available"
+    if item.get("differing_pairs") == 0:
+        return f"no differing pairs (n = {item['n']})"
     if "count" in item:
         return f"{item['count']} of {item['n']} [{item['low']:.2f}, {item['high']:.2f}]"
     if item["low"] is None:
@@ -75,17 +77,58 @@ def _cost_lines(cost: dict) -> list[str]:
     return lines
 
 
+def _answer_sentences(results: dict) -> list[str]:
+    """Answer the three questions of the study in one sentence each."""
+    timing, times, tokens = results["timing"], [], []
+    rows = {(row["layout"], row["cached"]): row for row in timing["conditions"]}
+    for layout, saving in timing["relative_saving"].items():
+        name, share = layout.replace("_", " "), saving["total_seconds"]["value"]
+        plain, cached = rows[layout, False], rows[layout, True]
+        times.append(
+            f"{'saved' if share >= 0 else 'added'} {abs(share):.0%} of the time per question in "
+            f"the {name} layout (median {plain['median_seconds']:.2f} s without and "
+            f"{cached['median_seconds']:.2f} s with the cache)"
+        )
+        reused = cached["mean_reused_tokens"]
+        total = reused + cached["mean_processed_tokens"]
+        tokens.append(f"{reused:.0f} of {total:.0f} input tokens ({reused / total:.0%}) in {name}")
+    idle = results["checks"]["machine_idle"]
+    busy = "" if idle else ", but the machine was too busy to trust this"
+    free, forced = (results["quality"][mode] for mode in ("free", "constrained"))
+    valid, skipped = "valid_answer", results["failures"]["free"]["answered_without_search"]
+    difference = _estimate_text(results["quality"]["constrained_minus_free"]["token_f1"])
+    return [
+        f"The cache {' and '.join(times)}{busy}.",
+        f"Per question, it reused on average {' and '.join(tokens)}.",
+        f"Forced output gave a valid answer to {forced[valid]['count']} of {forced[valid]['n']} "
+        f"questions and free output to {free[valid]['count']} of {free[valid]['n']}, where the "
+        f"model answered {skipped} questions without the search call; token F1 was "
+        f"{forced['token_f1']['value']:.3f} with forced and {free['token_f1']['value']:.3f} with "
+        f"free output (paired difference: {difference}).",
+    ]
+
+
 def summary_text(results: dict) -> str:
-    """Return the main results as Markdown tables."""
+    """Return three sentences with the main results, followed by Markdown tables."""
     load, plan = results["environment"]["load_average_before_the_run"], results["plan"]
-    lines = ["# Measured results", ""]
+    settings, failures = results["settings"], results["failures"]
+    lines = ["# Measured results", "", *_answer_sentences(results), ""]
     if not results["checks"]["machine_idle"]:
         lines += [f"**The machine was busy (load average {load:.1f}); do not use the times.**", ""]
+    if plan["reduced"]:
+        lines += [
+            f"**Reduced to fit the time limit: {plan['quality_questions']} of "
+            f"{settings['quality_questions']} planned quality questions and "
+            f"{plan['timing_questions']} of {settings['timing_questions']} planned timing "
+            "questions.**",
+            "",
+        ]
     lines += [
         f"{results['environment']['processor']}, load average {load:.1f} before the run, "
         f"{plan['quality_questions']} quality and {plan['timing_questions']} timing questions.",
         "",
-        "| Layout | Cache | Median time (quartiles) | Input | Generation | Input tokens reused |",
+        "| Layout | Cache | Median time (quartiles) | Mean input | Mean generation "
+        "| Input tokens reused |",
         "|---|---|---|---|---|---|",
     ]
     for row in results["timing"]["conditions"]:
@@ -120,6 +163,16 @@ def summary_text(results: dict) -> str:
     for metric in SUMMARY_METRICS:
         cells = " | ".join(_estimate_text(mode[metric]) for mode in modes)
         lines.append(f"| {metric.replace('_', ' ')} | {cells} |")
+    lines += [
+        "",
+        "Outcome of each question. Forced output rules out a skipped search call and a wrong "
+        "format, but not a wrong answer.",
+        "",
+        "| Outcome | Free | Constrained |",
+        "|---|---|---|",
+    ]
+    for kind, count in failures["free"].items():
+        lines.append(f"| {kind.replace('_', ' ')} | {count} | {failures['constrained'][kind]} |")
     search_only = _estimate_text(results["retrieval_hit_with_question_as_query"])
     lines += ["", f"- Retrieval hit with the question itself as the query: {search_only}."]
     for layout, saving in results["timing"]["relative_saving"].items():

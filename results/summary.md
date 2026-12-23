@@ -1,44 +1,58 @@
 # Measured results
 
-**The machine was busy (load average 4.8); do not use the times.**
+The cache saved 28% of the time per question in the stable first layout (median 9.82 s without and 7.35 s with the cache) and saved 21% of the time per question in the variable first layout (median 10.48 s without and 8.35 s with the cache).
+Per question, it reused on average 1056 of 1454 input tokens (73%) in stable first and 562 of 1438 input tokens (39%) in variable first.
+Forced output gave a valid answer to 48 of 48 questions and free output to 13 of 48, where the model answered 35 questions without the search call; token F1 was 0.079 with forced and 0.035 with free output (paired difference: 0.044 [0.000, 0.101]).
 
-11th Gen Intel(R) Core(TM) i5-11600K @ 3.90GHz, load average 4.8 before the run, 32 quality and 10 timing questions.
+**Reduced to fit the time limit: 48 of 50 planned quality questions and 12 of 12 planned timing questions.**
 
-| Layout | Cache | Median time (quartiles) | Input | Generation | Input tokens reused |
+AMD EPYC 7B12, load average 0.7 before the run, 48 quality and 12 timing questions.
+
+| Layout | Cache | Median time (quartiles) | Mean input | Mean generation | Input tokens reused |
 |---|---|---|---|---|---|
-| stable first | off | 8.70 s (8.22 to 9.11) | 4.58 s | 4.16 s | 0% |
-| stable first | on | 5.65 s (5.07 to 6.10) | 1.54 s | 4.02 s | 73% |
-| variable first | off | 9.01 s (8.41 to 9.34) | 4.52 s | 4.36 s | 0% |
-| variable first | on | 7.40 s (7.06 to 7.90) | 2.96 s | 4.47 s | 39% |
+| stable first | off | 9.82 s (9.07 to 10.31) | 5.02 s | 4.83 s | 0% |
+| stable first | on | 7.35 s (6.38 to 7.68) | 1.86 s | 5.17 s | 73% |
+| variable first | off | 10.48 s (9.68 to 11.54) | 5.13 s | 5.48 s | 0% |
+| variable first | on | 8.35 s (7.89 to 8.79) | 3.24 s | 5.24 s | 39% |
 
 | Layout, cache on | Loop step | Prompt tokens | Reused |
 |---|---|---|---|
-| stable first | search call | 536 | 501 |
-| stable first | answer | 908 | 552 |
-| variable first | search call | 536 | 5 |
-| variable first | answer | 897 | 553 |
+| stable first | search call | 538 | 501 |
+| stable first | answer | 916 | 554 |
+| variable first | search call | 538 | 5 |
+| variable first | answer | 900 | 556 |
 
 Outputs on the timing questions. Fewer distinct search calls than questions mean that the model did not follow the question.
 
 | Layout | Distinct search calls | Retrieval hit | Valid answer | Token F1 |
 |---|---|---|---|---|
-| stable first | 10 of 10 | 7 of 10 [0.40, 0.89] | 10 of 10 [0.72, 1.00] | 0.200 [0.033, 0.367] |
-| variable first | 10 of 10 | 6 of 10 [0.31, 0.83] | 10 of 10 [0.72, 1.00] | 0.133 [0.000, 0.333] |
+| stable first | 12 of 12 | 8 of 12 [0.39, 0.86] | 12 of 12 [0.76, 1.00] | 0.167 [0.028, 0.333] |
+| variable first | 12 of 12 | 7 of 12 [0.32, 0.81] | 12 of 12 [0.76, 1.00] | 0.111 [0.000, 0.278] |
 
 | Metric | Free | Constrained | Difference |
 |---|---|---|---|
-| valid call | 12 of 32 [0.23, 0.55] | 32 of 32 [0.89, 1.00] | 0.625 [0.469, 0.781] |
-| valid answer | 12 of 32 [0.23, 0.55] | 32 of 32 [0.89, 1.00] | 0.625 [0.469, 0.781] |
-| retrieval hit | 9 of 32 [0.16, 0.45] | 25 of 32 [0.61, 0.89] | 0.500 [0.344, 0.688] |
-| exact match | 0 of 16 [0.00, 0.19] | 0 of 16 [0.00, 0.19] | 0.000 [0.000, 0.000] |
-| token f1 | 0.052 [0.000, 0.125] | 0.119 [0.031, 0.217] | 0.067 [0.000, 0.150] |
-| token f1 given hit | 0.208 (n = 4, no interval) | 0.127 [0.033, 0.231] | 0.000 (n = 4, no interval) |
-| correct citation | 1 of 16 [0.01, 0.28] | 2 of 16 [0.03, 0.36] | 0.062 [0.000, 0.188] |
-| correct abstention | 2 of 16 [0.03, 0.36] | 6 of 16 [0.18, 0.61] | 0.250 [0.062, 0.500] |
+| valid call | 13 of 48 [0.17, 0.41] | 48 of 48 [0.93, 1.00] | 0.729 [0.604, 0.854] |
+| valid answer | 13 of 48 [0.17, 0.41] | 48 of 48 [0.93, 1.00] | 0.729 [0.604, 0.854] |
+| retrieval hit | 9 of 48 [0.10, 0.32] | 37 of 48 [0.63, 0.87] | 0.583 [0.438, 0.729] |
+| exact match | 0 of 24 [0.00, 0.14] | 0 of 24 [0.00, 0.14] | no differing pairs (n = 24) |
+| token f1 | 0.035 [0.000, 0.090] | 0.079 [0.021, 0.149] | 0.044 [0.000, 0.101] |
+| token f1 given hit | 0.208 (n = 4, no interval) | 0.090 [0.024, 0.170] | no differing pairs (n = 4) |
+| correct citation | 1 of 24 [0.01, 0.20] | 2 of 24 [0.02, 0.26] | 0.042 [0.000, 0.125] |
+| correct abstention | 2 of 24 [0.02, 0.26] | 10 of 24 [0.24, 0.61] | 0.333 [0.167, 0.542] |
 
-- Retrieval hit with the question itself as the query: 30 of 32 [0.80, 0.98].
-- Share of time saved by the cache, stable first: 0.366 [0.337, 0.395]; input only: 0.659 [0.626, 0.692].
-- Share of time saved by the cache, variable first: 0.159 [0.122, 0.230]; input only: 0.338 [0.313, 0.374].
-- Measured directly on the 5 fitted questions: 3.25 ms per processed input token, 97.1 ms per output token.
-- Cost model without fixed time: 2.95 ms per processed input token, 103.8 ms per output token, 0.00 s per request, price ratio withheld (fewer than 6 questions were fitted), median held-out error 2.3% per run (stable first 2.0%, variable first 2.8%).
-- Cost model with fixed time: 2.91 ms per processed input token, 99.2 ms per output token, 0.13 s per request, price ratio withheld (fewer than 6 questions were fitted), median held-out error 2.4% per run (stable first 2.3%, variable first 3.0%).
+Outcome of each question. Forced output rules out a skipped search call and a wrong format, but not a wrong answer.
+
+| Outcome | Free | Constrained |
+|---|---|---|
+| valid answer | 13 | 48 |
+| answered without search | 35 | 0 |
+| not valid json | 0 | 0 |
+| wrong schema | 0 | 0 |
+| cut off | 0 | 0 |
+
+- Retrieval hit with the question itself as the query: 44 of 48 [0.80, 0.97].
+- Share of time saved by the cache, stable first: 0.284 [0.223, 0.354]; input only: 0.626 [0.561, 0.681].
+- Share of time saved by the cache, variable first: 0.207 [0.143, 0.258]; input only: 0.357 [0.315, 0.421].
+- Measured directly on the 6 fitted questions: 3.70 ms per processed input token, 117.2 ms per output token.
+- Cost model without fixed time: 3.08 ms per processed input token, 131.2 ms per output token, 0.00 s per request, price ratio 42.5, median held-out error 4.2% per run (stable first 3.5%, variable first 4.9%).
+- Cost model with fixed time: 3.07 ms per processed input token, 128.9 ms per output token, 0.06 s per request, price ratio 42.0, median held-out error 4.2% per run (stable first 3.6%, variable first 4.8%).

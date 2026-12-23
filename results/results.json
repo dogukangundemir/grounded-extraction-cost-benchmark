@@ -1,10 +1,10 @@
 {
   "environment": {
-    "processor": "11th Gen Intel(R) Core(TM) i5-11600K @ 3.90GHz",
-    "physical_cores": 6,
-    "largest_thread_count": 6,
-    "load_average_before_the_run": 4.80810546875,
-    "python": "3.12.15",
+    "processor": "AMD EPYC 7B12",
+    "physical_cores": 4,
+    "largest_thread_count": 4,
+    "load_average_before_the_run": 0.74951171875,
+    "python": "3.12.3",
     "packages": {
       "torch": "2.16.0+cpu",
       "transformers": "5.27.1",
@@ -12,26 +12,26 @@
       "sentence-transformers": "6.3.0",
       "qdrant-client": "1.21.0"
     },
-    "seconds_waited_for_idle": 120.01368541305419
+    "seconds_waited_for_idle": 1.2869999977738189e-05
   },
   "assets": [
     {
       "repository": "HuggingFaceTB/SmolLM2-360M-Instruct",
       "revision": "a10cc1512eabd3dde888204e902eca88bddb4951",
       "licence": "apache-2.0",
-      "bytes": 726652059
+      "bytes": 726657952
     },
     {
       "repository": "sentence-transformers/all-MiniLM-L6-v2",
       "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
       "licence": "apache-2.0",
-      "bytes": 91617680
+      "bytes": 91623910
     },
     {
       "repository": "rajpurkar/squad_v2",
       "revision": "3ffb306f725f7d2ce8394bc1873b24868140c412",
       "licence": "cc-by-sa-4.0",
-      "bytes": 1359427
+      "bytes": 1360308
     }
   ],
   "settings": {
@@ -45,88 +45,84 @@
     "context_tokens": 550,
     "threads": {
       "prompt": 4,
-      "step": 3
+      "step": 1
     },
-    "one_token_ms_library_defaults": 101.9732630229555,
-    "one_token_ms_this_engine": 100.75304552447051,
     "one_token_ms_by_threads": {
-      "1": 120.60745997587219,
-      "2": 106.67608201038092,
-      "3": 98.7550625577569,
-      "4": 100.88496305979788,
-      "6": 110.80418399069458
+      "1": 105.5661775000658,
+      "2": 104.42749799994999,
+      "3": 108.21436700007325,
+      "4": 105.45385299997179
     },
     "block_tokens": 128,
     "block_ms_by_threads": {
-      "1": 1131.486394093372,
-      "2": 620.2295559924096,
-      "3": 690.0950550334528,
-      "4": 516.5415169904009,
-      "6": 550.4877930507064
+      "1": 1322.4168550000286,
+      "2": 900.7835859999886,
+      "3": 815.9334899999067,
+      "4": 576.2996440000734
     },
-    "new_mask_state_ms": 1.6701299682608806
+    "new_mask_state_ms": 1.7291130312493408
   },
   "plan": {
-    "timing_seconds_available": 713.7286581409862,
-    "timing_seconds_per_question_predicted": 39.5152914240025,
-    "timing_questions": 10,
-    "quality_seconds_available": 406.7093456420116,
-    "quality_seconds_per_run": 5.574382455227896,
-    "quality_seconds_predicted": 301.0166525823064,
-    "quality_questions": 32,
-    "safety_factor": 1.25,
+    "timing_seconds_available": 851.223023362,
+    "timing_seconds_per_question_predicted": 42.027556801999935,
+    "timing_questions": 12,
+    "quality_seconds_available": 373.42183851699997,
+    "quality_seconds_per_further_question": 8.527662422666632,
+    "quality_seconds_predicted": 306.99584721599877,
+    "quality_questions": 48,
+    "safety_factor": 1.15,
     "budget_met": true,
     "reduced": true
   },
   "quality": {
     "free": {
       "valid_call": {
-        "value": 0.375,
-        "low": 0.22933887309454212,
-        "high": 0.5474559264692255,
-        "n": 32,
-        "count": 12
+        "value": 0.2708333333333333,
+        "low": 0.16565957627456446,
+        "high": 0.4099696498224061,
+        "n": 48,
+        "count": 13
       },
       "valid_answer": {
-        "value": 0.375,
-        "low": 0.22933887309454212,
-        "high": 0.5474559264692255,
-        "n": 32,
-        "count": 12
+        "value": 0.2708333333333333,
+        "low": 0.16565957627456446,
+        "high": 0.4099696498224061,
+        "n": 48,
+        "count": 13
       },
       "cut_off": {
         "value": 0.0,
         "low": 0.0,
-        "high": 0.10717919825507058,
-        "n": 32,
+        "high": 0.07410012966611745,
+        "n": 48,
         "count": 0
       },
       "retrieval_hit": {
-        "value": 0.28125,
-        "low": 0.1556458049774277,
-        "high": 0.4537450942591657,
-        "n": 32,
+        "value": 0.1875,
+        "low": 0.10191390954847648,
+        "high": 0.31939867149284695,
+        "n": 48,
         "count": 9
       },
       "answered": {
-        "value": 0.25,
-        "low": 0.10182067491213048,
-        "high": 0.49498316535508774,
-        "n": 16,
-        "count": 4
+        "value": 0.20833333333333334,
+        "low": 0.09244825352851854,
+        "high": 0.40470453253188654,
+        "n": 24,
+        "count": 5
       },
       "exact_match": {
         "value": 0.0,
         "low": 0.0,
-        "high": 0.19360768053443644,
-        "n": 16,
+        "high": 0.13797620467498012,
+        "n": 24,
         "count": 0
       },
       "token_f1": {
-        "value": 0.05208333333333333,
+        "value": 0.03472222222222222,
         "low": 0.0,
-        "high": 0.125,
-        "n": 16
+        "high": 0.09027777777777778,
+        "n": 24
       },
       "token_f1_given_hit": {
         "value": 0.20833333333333331,
@@ -135,465 +131,491 @@
         "n": 4
       },
       "correct_citation": {
-        "value": 0.0625,
-        "low": 0.011119344764642547,
-        "high": 0.28328737570298934,
-        "n": 16,
+        "value": 0.041666666666666664,
+        "low": 0.00739345616550581,
+        "high": 0.20241806478655933,
+        "n": 24,
         "count": 1
       },
       "correct_abstention": {
-        "value": 0.125,
-        "low": 0.03497748774324047,
-        "high": 0.36022827265758683,
-        "n": 16,
+        "value": 0.08333333333333333,
+        "low": 0.02315881529704336,
+        "high": 0.25848802193210674,
+        "n": 24,
         "count": 2
       }
     },
     "constrained": {
       "valid_call": {
         "value": 1.0,
-        "low": 0.8928208017449296,
-        "high": 1.0,
-        "n": 32,
-        "count": 32
+        "low": 0.9258998703338824,
+        "high": 0.9999999999999999,
+        "n": 48,
+        "count": 48
       },
       "valid_answer": {
         "value": 1.0,
-        "low": 0.8928208017449296,
-        "high": 1.0,
-        "n": 32,
-        "count": 32
+        "low": 0.9258998703338824,
+        "high": 0.9999999999999999,
+        "n": 48,
+        "count": 48
       },
       "cut_off": {
         "value": 0.0,
         "low": 0.0,
-        "high": 0.10717919825507058,
-        "n": 32,
+        "high": 0.07410012966611745,
+        "n": 48,
         "count": 0
       },
       "retrieval_hit": {
-        "value": 0.78125,
-        "low": 0.6124500635075647,
-        "high": 0.8897616374739581,
-        "n": 32,
-        "count": 25
+        "value": 0.7708333333333334,
+        "low": 0.6346073590999656,
+        "high": 0.8669217373308876,
+        "n": 48,
+        "count": 37
       },
       "answered": {
-        "value": 0.8125,
-        "low": 0.5699111903802587,
-        "high": 0.9340840092857186,
-        "n": 16,
-        "count": 13
+        "value": 0.75,
+        "low": 0.55100555994846,
+        "high": 0.8800063377140499,
+        "n": 24,
+        "count": 18
       },
       "exact_match": {
         "value": 0.0,
         "low": 0.0,
-        "high": 0.19360768053443644,
-        "n": 16,
+        "high": 0.13797620467498012,
+        "n": 24,
         "count": 0
       },
       "token_f1": {
-        "value": 0.11875,
-        "low": 0.03125,
-        "high": 0.21666666666666665,
-        "n": 16
+        "value": 0.07916666666666666,
+        "low": 0.020833333333333332,
+        "high": 0.1486111111111111,
+        "n": 24
       },
       "token_f1_given_hit": {
-        "value": 0.12666666666666665,
-        "low": 0.03333333333333333,
-        "high": 0.2311111111111111,
-        "n": 15
+        "value": 0.09047619047619047,
+        "low": 0.023809523809523808,
+        "high": 0.16984126984126985,
+        "n": 21
       },
       "correct_citation": {
-        "value": 0.125,
-        "low": 0.03497748774324047,
-        "high": 0.36022827265758683,
-        "n": 16,
+        "value": 0.08333333333333333,
+        "low": 0.02315881529704336,
+        "high": 0.25848802193210674,
+        "n": 24,
         "count": 2
       },
       "correct_abstention": {
-        "value": 0.375,
-        "low": 0.18481232558863642,
-        "high": 0.6135895945449727,
-        "n": 16,
-        "count": 6
+        "value": 0.4166666666666667,
+        "low": 0.24467602609811764,
+        "high": 0.6116533413477123,
+        "n": 24,
+        "count": 10
       }
     },
     "constrained_minus_free": {
       "valid_call": {
-        "value": 0.625,
-        "low": 0.46875,
-        "high": 0.78125,
-        "n": 32
+        "value": 0.7291666666666666,
+        "low": 0.6041666666666666,
+        "high": 0.8541666666666666,
+        "n": 48,
+        "differing_pairs": 35
       },
       "valid_answer": {
-        "value": 0.625,
-        "low": 0.46875,
-        "high": 0.78125,
-        "n": 32
+        "value": 0.7291666666666666,
+        "low": 0.6041666666666666,
+        "high": 0.8541666666666666,
+        "n": 48,
+        "differing_pairs": 35
       },
       "cut_off": {
         "value": 0.0,
         "low": 0.0,
         "high": 0.0,
-        "n": 32
+        "n": 48,
+        "differing_pairs": 0
       },
       "retrieval_hit": {
-        "value": 0.5,
-        "low": 0.34375,
-        "high": 0.6875,
-        "n": 32
+        "value": 0.5833333333333334,
+        "low": 0.4375,
+        "high": 0.7291666666666666,
+        "n": 48,
+        "differing_pairs": 28
       },
       "answered": {
-        "value": 0.5625,
-        "low": 0.3125,
-        "high": 0.8125,
-        "n": 16
+        "value": 0.5416666666666666,
+        "low": 0.3333333333333333,
+        "high": 0.75,
+        "n": 24,
+        "differing_pairs": 13
       },
       "exact_match": {
         "value": 0.0,
         "low": 0.0,
         "high": 0.0,
-        "n": 16
+        "n": 24,
+        "differing_pairs": 0
       },
       "token_f1": {
-        "value": 0.06666666666666667,
+        "value": 0.044444444444444446,
         "low": 0.0,
-        "high": 0.15,
-        "n": 16
+        "high": 0.1013888888888889,
+        "n": 24,
+        "differing_pairs": 3
       },
       "token_f1_given_hit": {
         "value": 0.0,
         "low": null,
         "high": null,
-        "n": 4
+        "n": 4,
+        "differing_pairs": 0
       },
       "correct_citation": {
-        "value": 0.0625,
+        "value": 0.041666666666666664,
         "low": 0.0,
-        "high": 0.1875,
-        "n": 16
+        "high": 0.125,
+        "n": 24,
+        "differing_pairs": 1
       },
       "correct_abstention": {
-        "value": 0.25,
-        "low": 0.0625,
-        "high": 0.5,
-        "n": 16
+        "value": 0.3333333333333333,
+        "low": 0.16666666666666666,
+        "high": 0.5416666666666666,
+        "n": 24,
+        "differing_pairs": 8
       }
     }
   },
+  "failures": {
+    "free": {
+      "valid_answer": 13,
+      "answered_without_search": 35,
+      "not_valid_json": 0,
+      "wrong_schema": 0,
+      "cut_off": 0
+    },
+    "constrained": {
+      "valid_answer": 48,
+      "answered_without_search": 0,
+      "not_valid_json": 0,
+      "wrong_schema": 0,
+      "cut_off": 0
+    }
+  },
   "retrieval_hit_with_question_as_query": {
-    "value": 0.9375,
-    "low": 0.7985287685584542,
-    "high": 0.982689432968359,
-    "n": 32,
-    "count": 30
+    "value": 0.9166666666666666,
+    "low": 0.8044669820963272,
+    "high": 0.9671162431819081,
+    "n": 48,
+    "count": 44
   },
   "timing": {
     "conditions": [
       {
         "layout": "stable_first",
         "cached": false,
-        "runs": 10,
-        "median_seconds": 8.70306229608832,
-        "quartile_1_seconds": 8.221481804241193,
-        "quartile_3_seconds": 9.114613002166152,
+        "runs": 12,
+        "median_seconds": 9.820472413999994,
+        "quartile_1_seconds": 9.068382967749983,
+        "quartile_3_seconds": 10.311510501500038,
         "reused_share": 0.0,
-        "mean_processed_tokens": 1444.1,
+        "mean_processed_tokens": 1454.0,
         "mean_reused_tokens": 0.0,
-        "mean_output_tokens": 42.8,
-        "mean_input_seconds": 4.575126089015976,
-        "mean_output_seconds": 4.156690636079293,
-        "mean_total_seconds": 8.744355631095823,
-        "generation_share": 0.47603961087879354
+        "mean_output_tokens": 42.25,
+        "mean_input_seconds": 5.015016255583315,
+        "mean_output_seconds": 4.829530387333364,
+        "mean_total_seconds": 9.859649160499998,
+        "generation_share": 0.4905792579903407
       },
       {
         "layout": "stable_first",
         "cached": true,
-        "runs": 10,
-        "median_seconds": 5.647926650010049,
-        "quartile_1_seconds": 5.069697231869213,
-        "quartile_3_seconds": 6.09601100825239,
-        "reused_share": 0.7297278581815664,
-        "mean_processed_tokens": 390.3,
-        "mean_reused_tokens": 1053.8,
-        "mean_output_tokens": 42.8,
-        "mean_input_seconds": 1.5381550871185028,
-        "mean_output_seconds": 4.0239296985906545,
-        "mean_total_seconds": 5.574382455227896,
-        "generation_share": 0.7234570945285599
+        "runs": 12,
+        "median_seconds": 7.3486231745000055,
+        "quartile_1_seconds": 6.379802002250017,
+        "quartile_3_seconds": 7.675484397499986,
+        "reused_share": 0.7261577258138469,
+        "mean_processed_tokens": 398.1666666666667,
+        "mean_reused_tokens": 1055.8333333333333,
+        "mean_output_tokens": 42.25,
+        "mean_input_seconds": 1.8573804041666715,
+        "mean_output_seconds": 5.167503875833337,
+        "mean_total_seconds": 7.042536051250001,
+        "generation_share": 0.7355998575727899
       },
       {
         "layout": "variable_first",
         "cached": false,
-        "runs": 10,
-        "median_seconds": 9.014860916533507,
-        "quartile_1_seconds": 8.413206806784729,
-        "quartile_3_seconds": 9.33640518860193,
+        "runs": 12,
+        "median_seconds": 10.477471144499987,
+        "quartile_1_seconds": 9.681816316500033,
+        "quartile_3_seconds": 11.538874838000083,
         "reused_share": 0.0,
-        "mean_processed_tokens": 1432.5,
+        "mean_processed_tokens": 1438.0,
         "mean_reused_tokens": 0.0,
-        "mean_output_tokens": 44.1,
-        "mean_input_seconds": 4.5151189106050875,
-        "mean_output_seconds": 4.355590166314505,
-        "mean_total_seconds": 8.882393540604971,
-        "generation_share": 0.491008117676542
+        "mean_output_tokens": 47.0,
+        "mean_input_seconds": 5.1310594750000105,
+        "mean_output_seconds": 5.476279271500014,
+        "mean_total_seconds": 10.624492560166706,
+        "generation_share": 0.5162726865215798
       },
       {
         "layout": "variable_first",
         "cached": true,
-        "runs": 10,
-        "median_seconds": 7.397342325944919,
-        "quartile_1_seconds": 7.055920938437339,
-        "quartile_3_seconds": 7.902475660172058,
-        "reused_share": 0.39008726003490396,
-        "mean_processed_tokens": 873.7,
-        "mean_reused_tokens": 558.8,
-        "mean_output_tokens": 44.1,
-        "mean_input_seconds": 2.964077300543431,
-        "mean_output_seconds": 4.466502373944968,
-        "mean_total_seconds": 7.458589545066934,
-        "generation_share": 0.6010974337950948
+        "runs": 12,
+        "median_seconds": 8.35217044250021,
+        "quartile_1_seconds": 7.8853296265002655,
+        "quartile_3_seconds": 8.789795847249763,
+        "reused_share": 0.39058878071395453,
+        "mean_processed_tokens": 876.3333333333334,
+        "mean_reused_tokens": 561.6666666666666,
+        "mean_output_tokens": 47.0,
+        "mean_input_seconds": 3.235631504166662,
+        "mean_output_seconds": 5.237180608750009,
+        "mean_total_seconds": 8.4883507665,
+        "generation_share": 0.6181159854549363
       }
     ],
     "relative_saving": {
       "stable_first": {
         "total_seconds": {
-          "value": 0.36581688381076116,
-          "low": 0.33664404646663476,
-          "high": 0.3945067886209646,
-          "n": 10
+          "value": 0.28367306085983424,
+          "low": 0.22280714331693602,
+          "high": 0.3538592459552565,
+          "n": 12
         },
         "input_seconds": {
-          "value": 0.6585813656747859,
-          "low": 0.6256468215143964,
-          "high": 0.6917275959972669,
-          "n": 10
+          "value": 0.6257117457063635,
+          "low": 0.5609588025257736,
+          "high": 0.6806757800479417,
+          "n": 12
         }
       },
       "variable_first": {
         "total_seconds": {
-          "value": 0.1593649959568712,
-          "low": 0.12232073619905082,
-          "high": 0.22966635768057198,
-          "n": 10
+          "value": 0.2072391687726337,
+          "low": 0.1425974625878058,
+          "high": 0.2580450191462895,
+          "n": 12
         },
         "input_seconds": {
-          "value": 0.3377483594581362,
-          "low": 0.3134846246762266,
-          "high": 0.37371888246645685,
-          "n": 10
+          "value": 0.35749324054775133,
+          "low": 0.3149218054338577,
+          "high": 0.4214946576488832,
+          "n": 12
         }
       }
     },
     "reuse_by_step": {
       "stable_first": {
         "search_call": {
-          "mean_prompt_tokens": 535.8,
-          "mean_reused_tokens": 501.3
+          "mean_prompt_tokens": 537.8333333333333,
+          "mean_reused_tokens": 501.3333333333333
         },
         "answer": {
-          "mean_prompt_tokens": 908.3,
-          "mean_reused_tokens": 552.5
+          "mean_prompt_tokens": 916.1666666666667,
+          "mean_reused_tokens": 554.5
         }
       },
       "variable_first": {
         "search_call": {
-          "mean_prompt_tokens": 535.8,
-          "mean_reused_tokens": 5.4
+          "mean_prompt_tokens": 537.8333333333334,
+          "mean_reused_tokens": 5.333333333333333
         },
         "answer": {
-          "mean_prompt_tokens": 896.7,
-          "mean_reused_tokens": 553.4
+          "mean_prompt_tokens": 900.1666666666667,
+          "mean_reused_tokens": 556.3333333333334
         }
       }
     }
   },
   "layout_outputs": {
     "stable_first": {
-      "questions": 10,
-      "distinct_search_calls": 10,
-      "distinct_passage_lists": 10,
+      "questions": 12,
+      "distinct_search_calls": 12,
+      "distinct_passage_lists": 12,
       "scores": {
         "valid_call": {
           "value": 1.0,
-          "low": 0.7224672001371109,
+          "low": 0.7575059933447593,
           "high": 1.0,
-          "n": 10,
-          "count": 10
+          "n": 12,
+          "count": 12
         },
         "valid_answer": {
           "value": 1.0,
-          "low": 0.7224672001371109,
+          "low": 0.7575059933447593,
           "high": 1.0,
-          "n": 10,
-          "count": 10
+          "n": 12,
+          "count": 12
         },
         "cut_off": {
           "value": 0.0,
-          "low": 2.7755575615628914e-17,
-          "high": 0.27753279986288915,
-          "n": 10,
+          "low": 0.0,
+          "high": 0.2424940066552408,
+          "n": 12,
           "count": 0
         },
         "retrieval_hit": {
-          "value": 0.7,
-          "low": 0.39677814746114537,
-          "high": 0.8922087325936989,
-          "n": 10,
-          "count": 7
+          "value": 0.6666666666666666,
+          "low": 0.39062208887279953,
+          "high": 0.8618799089087867,
+          "n": 12,
+          "count": 8
         },
         "answered": {
-          "value": 0.8,
-          "low": 0.3755346297625255,
-          "high": 0.9637758913675698,
-          "n": 5,
-          "count": 4
+          "value": 0.8333333333333334,
+          "low": 0.4364971778135299,
+          "high": 0.9699466302516934,
+          "n": 6,
+          "count": 5
         },
         "exact_match": {
           "value": 0.0,
-          "low": 2.7755575615628914e-17,
-          "high": 0.43448246478317465,
-          "n": 5,
+          "low": 0.0,
+          "high": 0.39033428790216523,
+          "n": 6,
           "count": 0
         },
         "token_f1": {
+          "value": 0.16666666666666666,
+          "low": 0.027777777777777776,
+          "high": 0.3333333333333333,
+          "n": 6
+        },
+        "token_f1_given_hit": {
           "value": 0.19999999999999998,
           "low": 0.03333333333333333,
           "high": 0.36666666666666664,
           "n": 5
         },
+        "correct_citation": {
+          "value": 0.16666666666666666,
+          "low": 0.030053369748306635,
+          "high": 0.5635028221864702,
+          "n": 6,
+          "count": 1
+        },
+        "correct_abstention": {
+          "value": 0.5,
+          "low": 0.18761630648265054,
+          "high": 0.8123836935173494,
+          "n": 6,
+          "count": 3
+        }
+      }
+    },
+    "variable_first": {
+      "questions": 12,
+      "distinct_search_calls": 12,
+      "distinct_passage_lists": 12,
+      "scores": {
+        "valid_call": {
+          "value": 1.0,
+          "low": 0.7575059933447593,
+          "high": 1.0,
+          "n": 12,
+          "count": 12
+        },
+        "valid_answer": {
+          "value": 1.0,
+          "low": 0.7575059933447593,
+          "high": 1.0,
+          "n": 12,
+          "count": 12
+        },
+        "cut_off": {
+          "value": 0.0,
+          "low": 0.0,
+          "high": 0.2424940066552408,
+          "n": 12,
+          "count": 0
+        },
+        "retrieval_hit": {
+          "value": 0.5833333333333334,
+          "low": 0.3195113125495498,
+          "high": 0.8067396863412434,
+          "n": 12,
+          "count": 7
+        },
+        "answered": {
+          "value": 1.0,
+          "low": 0.6096657120978348,
+          "high": 1.0,
+          "n": 6,
+          "count": 6
+        },
+        "exact_match": {
+          "value": 0.0,
+          "low": 0.0,
+          "high": 0.39033428790216523,
+          "n": 6,
+          "count": 0
+        },
+        "token_f1": {
+          "value": 0.1111111111111111,
+          "low": 0.0,
+          "high": 0.2777777777777778,
+          "n": 6
+        },
         "token_f1_given_hit": {
-          "value": 0.24999999999999997,
+          "value": 0.16666666666666666,
           "low": null,
           "high": null,
           "n": 4
         },
         "correct_citation": {
-          "value": 0.2,
-          "low": 0.03622410863243014,
-          "high": 0.6244653702374745,
-          "n": 5,
+          "value": 0.16666666666666666,
+          "low": 0.030053369748306635,
+          "high": 0.5635028221864702,
+          "n": 6,
           "count": 1
         },
         "correct_abstention": {
-          "value": 0.4,
-          "low": 0.11762077423264794,
-          "high": 0.769275718723987,
-          "n": 5,
-          "count": 2
-        }
-      }
-    },
-    "variable_first": {
-      "questions": 10,
-      "distinct_search_calls": 10,
-      "distinct_passage_lists": 10,
-      "scores": {
-        "valid_call": {
-          "value": 1.0,
-          "low": 0.7224672001371109,
-          "high": 1.0,
-          "n": 10,
-          "count": 10
-        },
-        "valid_answer": {
-          "value": 1.0,
-          "low": 0.7224672001371109,
-          "high": 1.0,
-          "n": 10,
-          "count": 10
-        },
-        "cut_off": {
           "value": 0.0,
-          "low": 2.7755575615628914e-17,
-          "high": 0.27753279986288915,
-          "n": 10,
-          "count": 0
-        },
-        "retrieval_hit": {
-          "value": 0.6,
-          "low": 0.3126737697336583,
-          "high": 0.8318196702937637,
-          "n": 10,
-          "count": 6
-        },
-        "answered": {
-          "value": 1.0,
-          "low": 0.5655175352168254,
-          "high": 1.0,
-          "n": 5,
-          "count": 5
-        },
-        "exact_match": {
-          "value": 0.0,
-          "low": 2.7755575615628914e-17,
-          "high": 0.43448246478317465,
-          "n": 5,
-          "count": 0
-        },
-        "token_f1": {
-          "value": 0.13333333333333333,
           "low": 0.0,
-          "high": 0.3333333333333333,
-          "n": 5
-        },
-        "token_f1_given_hit": {
-          "value": 0.2222222222222222,
-          "low": null,
-          "high": null,
-          "n": 3
-        },
-        "correct_citation": {
-          "value": 0.0,
-          "low": 2.7755575615628914e-17,
-          "high": 0.43448246478317465,
-          "n": 5,
-          "count": 0
-        },
-        "correct_abstention": {
-          "value": 0.0,
-          "low": 2.7755575615628914e-17,
-          "high": 0.43448246478317465,
-          "n": 5,
+          "high": 0.39033428790216523,
+          "n": 6,
           "count": 0
         }
       }
     }
   },
   "cost_model": {
-    "fit_questions": 5,
-    "fit_requests": 40,
-    "held_out_requests": 40,
-    "fit_output_token_spread": 5.702268440040037,
-    "measured_input_milliseconds_per_token": 3.2491210556688785,
-    "measured_output_milliseconds_per_token": 97.13377757065001,
+    "fit_questions": 6,
+    "fit_requests": 48,
+    "held_out_requests": 48,
+    "fit_output_token_spread": 5.830530467057382,
+    "measured_input_milliseconds_per_token": 3.702065608890533,
+    "measured_output_milliseconds_per_token": 117.24042328464391,
     "price_tolerance": 0.2,
     "models": {
       "without_fixed_time": {
-        "input_milliseconds_per_token": 2.9493646777643963,
-        "output_milliseconds_per_token": 103.77575012369515,
+        "input_milliseconds_per_token": 3.0831008374065783,
+        "output_milliseconds_per_token": 131.16096351306118,
         "fixed_seconds_per_request": 0.0,
-        "output_to_input_price_ratio": null,
-        "ratio_withheld_because": "fewer than 6 questions were fitted",
-        "held_out_median_relative_error_per_request": 0.039648593105313754,
-        "held_out_median_relative_error_per_run": 0.0232985883930655,
+        "output_to_input_price_ratio": 42.54189870201918,
+        "ratio_withheld_because": null,
+        "held_out_median_relative_error_per_request": 0.06052371916268903,
+        "held_out_median_relative_error_per_run": 0.04214980537034352,
         "held_out_median_relative_error_per_run_by_layout": {
-          "stable_first": 0.02030977087488687,
-          "variable_first": 0.0277461397387787
+          "stable_first": 0.03465305642354849,
+          "variable_first": 0.04949970196456077
         }
       },
       "with_fixed_time": {
-        "input_milliseconds_per_token": 2.911437807741518,
-        "output_milliseconds_per_token": 99.2266210666138,
-        "fixed_seconds_per_request": 0.12512377842213895,
-        "output_to_input_price_ratio": null,
-        "ratio_withheld_because": "fewer than 6 questions were fitted",
-        "held_out_median_relative_error_per_request": 0.03502092264495174,
-        "held_out_median_relative_error_per_run": 0.024421120087941908,
+        "input_milliseconds_per_token": 3.0652153584378716,
+        "output_milliseconds_per_token": 128.85464490277442,
+        "fixed_seconds_per_request": 0.06422782713222493,
+        "output_to_input_price_ratio": 42.03771345072561,
+        "ratio_withheld_because": null,
+        "held_out_median_relative_error_per_request": 0.061862911363662704,
+        "held_out_median_relative_error_per_run": 0.04176900761873288,
         "held_out_median_relative_error_per_run_by_layout": {
-          "stable_first": 0.02297788804369061,
-          "variable_first": 0.030126520938266572
+          "stable_first": 0.03595556348936946,
+          "variable_first": 0.04831726347391385
         }
       }
     }
@@ -608,6 +630,7 @@
       "source_paragraph": "p0001",
       "retrieved_paragraphs": [],
       "source_rank": null,
+      "failure": "answered_without_search",
       "scores": {
         "valid_call": 0.0,
         "valid_answer": 0.0,
@@ -635,6 +658,7 @@
         "p0195"
       ],
       "source_rank": null,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -662,6 +686,7 @@
         "p0125"
       ],
       "source_rank": 1,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -689,6 +714,7 @@
         "p0125"
       ],
       "source_rank": 1,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -711,6 +737,7 @@
       "source_paragraph": "p0003",
       "retrieved_paragraphs": [],
       "source_rank": null,
+      "failure": "answered_without_search",
       "scores": {
         "valid_call": 0.0,
         "valid_answer": 0.0,
@@ -738,6 +765,7 @@
         "p0298"
       ],
       "source_rank": 1,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -765,6 +793,7 @@
         "p0268"
       ],
       "source_rank": null,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -792,6 +821,7 @@
         "p0268"
       ],
       "source_rank": null,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -814,6 +844,7 @@
       "source_paragraph": "p0005",
       "retrieved_paragraphs": [],
       "source_rank": null,
+      "failure": "answered_without_search",
       "scores": {
         "valid_call": 0.0,
         "valid_answer": 0.0,
@@ -841,6 +872,7 @@
         "p0070"
       ],
       "source_rank": 1,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -863,6 +895,7 @@
       "source_paragraph": "p0006",
       "retrieved_paragraphs": [],
       "source_rank": null,
+      "failure": "answered_without_search",
       "scores": {
         "valid_call": 0.0,
         "valid_answer": 0.0,
@@ -890,6 +923,7 @@
         "p0204"
       ],
       "source_rank": 1,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -912,6 +946,7 @@
       "source_paragraph": "p0007",
       "retrieved_paragraphs": [],
       "source_rank": null,
+      "failure": "answered_without_search",
       "scores": {
         "valid_call": 0.0,
         "valid_answer": 0.0,
@@ -939,6 +974,7 @@
         "p0146"
       ],
       "source_rank": null,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -961,6 +997,7 @@
       "source_paragraph": "p0008",
       "retrieved_paragraphs": [],
       "source_rank": null,
+      "failure": "answered_without_search",
       "scores": {
         "valid_call": 0.0,
         "valid_answer": 0.0,
@@ -988,6 +1025,7 @@
         "p0294"
       ],
       "source_rank": 1,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -1015,6 +1053,7 @@
         "p0167"
       ],
       "source_rank": 1,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -1042,6 +1081,7 @@
         "p0167"
       ],
       "source_rank": 1,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -1064,6 +1104,7 @@
       "source_paragraph": "p0010",
       "retrieved_paragraphs": [],
       "source_rank": null,
+      "failure": "answered_without_search",
       "scores": {
         "valid_call": 0.0,
         "valid_answer": 0.0,
@@ -1091,6 +1132,7 @@
         "p0276"
       ],
       "source_rank": 1,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -1118,6 +1160,7 @@
         "p0215"
       ],
       "source_rank": null,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -1145,6 +1188,7 @@
         "p0215"
       ],
       "source_rank": null,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -1167,6 +1211,7 @@
       "source_paragraph": "p0012",
       "retrieved_paragraphs": [],
       "source_rank": null,
+      "failure": "answered_without_search",
       "scores": {
         "valid_call": 0.0,
         "valid_answer": 0.0,
@@ -1194,6 +1239,7 @@
         "p0233"
       ],
       "source_rank": 1,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -1216,6 +1262,7 @@
       "source_paragraph": "p0013",
       "retrieved_paragraphs": [],
       "source_rank": null,
+      "failure": "answered_without_search",
       "scores": {
         "valid_call": 0.0,
         "valid_answer": 0.0,
@@ -1243,6 +1290,7 @@
         "p0192"
       ],
       "source_rank": null,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -1270,6 +1318,7 @@
         "p0154"
       ],
       "source_rank": 2,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -1297,6 +1346,7 @@
         "p0154"
       ],
       "source_rank": 2,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -1324,6 +1374,7 @@
         "p0008"
       ],
       "source_rank": 1,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -1351,6 +1402,7 @@
         "p0008"
       ],
       "source_rank": 1,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -1373,6 +1425,7 @@
       "source_paragraph": "p0016",
       "retrieved_paragraphs": [],
       "source_rank": null,
+      "failure": "answered_without_search",
       "scores": {
         "valid_call": 0.0,
         "valid_answer": 0.0,
@@ -1400,6 +1453,7 @@
         "p0072"
       ],
       "source_rank": 1,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -1422,6 +1476,7 @@
       "source_paragraph": "p0017",
       "retrieved_paragraphs": [],
       "source_rank": null,
+      "failure": "answered_without_search",
       "scores": {
         "valid_call": 0.0,
         "valid_answer": 0.0,
@@ -1449,6 +1504,7 @@
         "p0020"
       ],
       "source_rank": 2,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -1471,6 +1527,7 @@
       "source_paragraph": "p0018",
       "retrieved_paragraphs": [],
       "source_rank": null,
+      "failure": "answered_without_search",
       "scores": {
         "valid_call": 0.0,
         "valid_answer": 0.0,
@@ -1498,6 +1555,7 @@
         "p0079"
       ],
       "source_rank": 1,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -1525,6 +1583,7 @@
         "p0159"
       ],
       "source_rank": 1,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -1552,6 +1611,7 @@
         "p0159"
       ],
       "source_rank": 1,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -1574,6 +1634,7 @@
       "source_paragraph": "p0020",
       "retrieved_paragraphs": [],
       "source_rank": null,
+      "failure": "answered_without_search",
       "scores": {
         "valid_call": 0.0,
         "valid_answer": 0.0,
@@ -1601,6 +1662,7 @@
         "p0119"
       ],
       "source_rank": 1,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -1623,6 +1685,7 @@
       "source_paragraph": "p0021",
       "retrieved_paragraphs": [],
       "source_rank": null,
+      "failure": "answered_without_search",
       "scores": {
         "valid_call": 0.0,
         "valid_answer": 0.0,
@@ -1650,6 +1713,7 @@
         "p0299"
       ],
       "source_rank": 1,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -1672,6 +1736,7 @@
       "source_paragraph": "p0022",
       "retrieved_paragraphs": [],
       "source_rank": null,
+      "failure": "answered_without_search",
       "scores": {
         "valid_call": 0.0,
         "valid_answer": 0.0,
@@ -1699,6 +1764,7 @@
         "p0058"
       ],
       "source_rank": 1,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -1726,6 +1792,7 @@
         "p0213"
       ],
       "source_rank": null,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -1753,6 +1820,7 @@
         "p0213"
       ],
       "source_rank": null,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -1775,6 +1843,7 @@
       "source_paragraph": "p0024",
       "retrieved_paragraphs": [],
       "source_rank": null,
+      "failure": "answered_without_search",
       "scores": {
         "valid_call": 0.0,
         "valid_answer": 0.0,
@@ -1802,6 +1871,7 @@
         "p0071"
       ],
       "source_rank": 1,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -1824,6 +1894,7 @@
       "source_paragraph": "p0025",
       "retrieved_paragraphs": [],
       "source_rank": null,
+      "failure": "answered_without_search",
       "scores": {
         "valid_call": 0.0,
         "valid_answer": 0.0,
@@ -1851,6 +1922,7 @@
         "p0031"
       ],
       "source_rank": null,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -1873,6 +1945,7 @@
       "source_paragraph": "p0026",
       "retrieved_paragraphs": [],
       "source_rank": null,
+      "failure": "answered_without_search",
       "scores": {
         "valid_call": 0.0,
         "valid_answer": 0.0,
@@ -1900,6 +1973,7 @@
         "p0259"
       ],
       "source_rank": 1,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -1927,6 +2001,7 @@
         "p0250"
       ],
       "source_rank": 1,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -1954,6 +2029,7 @@
         "p0250"
       ],
       "source_rank": 1,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -1981,6 +2057,7 @@
         "p0028"
       ],
       "source_rank": 3,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -2008,6 +2085,7 @@
         "p0028"
       ],
       "source_rank": 3,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -2030,6 +2108,7 @@
       "source_paragraph": "p0029",
       "retrieved_paragraphs": [],
       "source_rank": null,
+      "failure": "answered_without_search",
       "scores": {
         "valid_call": 0.0,
         "valid_answer": 0.0,
@@ -2057,6 +2136,7 @@
         "p0077"
       ],
       "source_rank": 1,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -2084,6 +2164,7 @@
         "p0109"
       ],
       "source_rank": 1,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -2111,6 +2192,7 @@
         "p0109"
       ],
       "source_rank": 1,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -2138,6 +2220,7 @@
         "p0087"
       ],
       "source_rank": 1,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -2165,6 +2248,7 @@
         "p0087"
       ],
       "source_rank": 1,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -2187,6 +2271,7 @@
       "source_paragraph": "p0032",
       "retrieved_paragraphs": [],
       "source_rank": null,
+      "failure": "answered_without_search",
       "scores": {
         "valid_call": 0.0,
         "valid_answer": 0.0,
@@ -2214,6 +2299,828 @@
         "p0094"
       ],
       "source_rank": 1,
+      "failure": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": 1.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": 0.0,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "mode": "free",
+      "question_id": "5a669a2cf038b7001ab0c048",
+      "outputs": [
+        "{\"answerable\": true, \"answer\": \"the advancement of science and technology\", \"passage_id\": 1}"
+      ],
+      "source_paragraph": "p0033",
+      "retrieved_paragraphs": [],
+      "source_rank": null,
+      "failure": "answered_without_search",
+      "scores": {
+        "valid_call": 0.0,
+        "valid_answer": 0.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 0.0
+      }
+    },
+    {
+      "mode": "constrained",
+      "question_id": "5a669a2cf038b7001ab0c048",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"milestone for\"}",
+        "{\"answerable\": false, \"answer\": \"\", \"passage_id\": null}"
+      ],
+      "source_paragraph": "p0033",
+      "retrieved_paragraphs": [
+        "p0111",
+        "p0158",
+        "p0037"
+      ],
+      "source_rank": null,
+      "failure": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 1.0
+      }
+    },
+    {
+      "mode": "free",
+      "question_id": "57107e6ca58dae1900cd69f3",
+      "outputs": [
+        "{\"answerable\": true, \"answer\": \"St. Bartholomew's Day Massacre\"}"
+      ],
+      "source_paragraph": "p0034",
+      "retrieved_paragraphs": [],
+      "source_rank": null,
+      "failure": "answered_without_search",
+      "scores": {
+        "valid_call": 0.0,
+        "valid_answer": 0.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": 0.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": null,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "mode": "constrained",
+      "question_id": "57107e6ca58dae1900cd69f3",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"worst example of Huguenot persecution\"}",
+        "{\"answerable\": false, \"answer\": \"\", \"passage_id\": null}"
+      ],
+      "source_paragraph": "p0034",
+      "retrieved_paragraphs": [
+        "p0034",
+        "p0219",
+        "p0054"
+      ],
+      "source_rank": 1,
+      "failure": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": 0.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": 0.0,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "mode": "free",
+      "question_id": "5ad537a15b96ef001a10ab9a",
+      "outputs": [
+        "{\"answerable\": true, \"answer\": \"15\", \"passage_id\": 1}"
+      ],
+      "source_paragraph": "p0035",
+      "retrieved_paragraphs": [],
+      "source_rank": null,
+      "failure": "answered_without_search",
+      "scores": {
+        "valid_call": 0.0,
+        "valid_answer": 0.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 0.0
+      }
+    },
+    {
+      "mode": "constrained",
+      "question_id": "5ad537a15b96ef001a10ab9a",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"traveling salesman problem\"}",
+        "{\"answerable\": true, \"answer\": \"15\", \"passage_id\": 2}"
+      ],
+      "source_paragraph": "p0035",
+      "retrieved_paragraphs": [
+        "p0035",
+        "p0245",
+        "p0289"
+      ],
+      "source_rank": 1,
+      "failure": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 0.0
+      }
+    },
+    {
+      "mode": "free",
+      "question_id": "5725b33f6a3fe71400b89531",
+      "outputs": [
+        "{\"answerable\": true, \"answer\": \"Mohandas Gandhi\"}"
+      ],
+      "source_paragraph": "p0036",
+      "retrieved_paragraphs": [],
+      "source_rank": null,
+      "failure": "answered_without_search",
+      "scores": {
+        "valid_call": 0.0,
+        "valid_answer": 0.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": 0.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": null,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "mode": "constrained",
+      "question_id": "5725b33f6a3fe71400b89531",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"proclaimed the oil embargo\"}",
+        "{\"answerable\": false, \"answer\": \"\", \"passage_id\": null}"
+      ],
+      "source_paragraph": "p0036",
+      "retrieved_paragraphs": [
+        "p0223",
+        "p0036",
+        "p0088"
+      ],
+      "source_rank": 2,
+      "failure": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": 0.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": 0.0,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "mode": "free",
+      "question_id": "5a3e495c378766001a002545",
+      "outputs": [
+        "{\"answerable\": true, \"answer\": \"2013\"}"
+      ],
+      "source_paragraph": "p0037",
+      "retrieved_paragraphs": [],
+      "source_rank": null,
+      "failure": "answered_without_search",
+      "scores": {
+        "valid_call": 0.0,
+        "valid_answer": 0.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 0.0
+      }
+    },
+    {
+      "mode": "constrained",
+      "question_id": "5a3e495c378766001a002545",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"date affirmed by the IPCC\"}",
+        "{\"answerable\": false, \"answer\": \"\", \"passage_id\": null}"
+      ],
+      "source_paragraph": "p0037",
+      "retrieved_paragraphs": [
+        "p0037",
+        "p0217",
+        "p0137"
+      ],
+      "source_rank": 1,
+      "failure": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 1.0
+      }
+    },
+    {
+      "mode": "free",
+      "question_id": "5726249538643c19005ad081",
+      "outputs": [
+        "{\"answerable\": true, \"answer\": \"space exploration\", \"passage_id\": 3}"
+      ],
+      "source_paragraph": "p0038",
+      "retrieved_paragraphs": [],
+      "source_rank": null,
+      "failure": "answered_without_search",
+      "scores": {
+        "valid_call": 0.0,
+        "valid_answer": 0.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": 0.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": null,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "mode": "constrained",
+      "question_id": "5726249538643c19005ad081",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"key things\"}",
+        "{\"answerable\": true, \"answer\": \"Japanese imports, primarily the Toyota Corolla, the Datsun B210, the Datsun 510, the Honda Civic, the Mitsubishi Galant,\", \"passage_id\": 3}"
+      ],
+      "source_paragraph": "p0038",
+      "retrieved_paragraphs": [
+        "p0241",
+        "p0067",
+        "p0223"
+      ],
+      "source_rank": null,
+      "failure": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": 1.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": null,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "mode": "free",
+      "question_id": "5ad507d25b96ef001a10aa4f",
+      "outputs": [
+        "{\"answerable\": true, \"answer\": \"Horn\"}"
+      ],
+      "source_paragraph": "p0039",
+      "retrieved_paragraphs": [],
+      "source_rank": null,
+      "failure": "answered_without_search",
+      "scores": {
+        "valid_call": 0.0,
+        "valid_answer": 0.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 0.0
+      }
+    },
+    {
+      "mode": "constrained",
+      "question_id": "5ad507d25b96ef001a10aa4f",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"village where triton stops to rest\"}",
+        "{\"answerable\": false, \"answer\": \"\", \"passage_id\": null}"
+      ],
+      "source_paragraph": "p0039",
+      "retrieved_paragraphs": [
+        "p0078",
+        "p0231",
+        "p0084"
+      ],
+      "source_rank": null,
+      "failure": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 1.0
+      }
+    },
+    {
+      "mode": "free",
+      "question_id": "5730bc308ab72b1400f9c73d",
+      "outputs": [
+        "{\"answerable\": true, \"answer\": \"Sultan Selim I\"}"
+      ],
+      "source_paragraph": "p0040",
+      "retrieved_paragraphs": [],
+      "source_rank": null,
+      "failure": "answered_without_search",
+      "scores": {
+        "valid_call": 0.0,
+        "valid_answer": 0.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": 0.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": null,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "mode": "constrained",
+      "question_id": "5730bc308ab72b1400f9c73d",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"reign of the Ottoman empire\"}",
+        "{\"answerable\": true, \"answer\": \"the Ottoman Empire\", \"passage_id\": 3}"
+      ],
+      "source_paragraph": "p0040",
+      "retrieved_paragraphs": [
+        "p0040",
+        "p0276",
+        "p0221"
+      ],
+      "source_rank": 1,
+      "failure": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": 1.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": 0.0,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "mode": "free",
+      "question_id": "5ad26d27d7d075001a4293c1",
+      "outputs": [
+        "{\"answerable\": true, \"answer\": \"Germany\", \"passage_id\": 1}"
+      ],
+      "source_paragraph": "p0041",
+      "retrieved_paragraphs": [],
+      "source_rank": null,
+      "failure": "answered_without_search",
+      "scores": {
+        "valid_call": 0.0,
+        "valid_answer": 0.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 0.0
+      }
+    },
+    {
+      "mode": "constrained",
+      "question_id": "5ad26d27d7d075001a4293c1",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"border of Bavaria\"}",
+        "{\"answerable\": true, \"answer\": \"the Rhine\", \"passage_id\": 3}"
+      ],
+      "source_paragraph": "p0041",
+      "retrieved_paragraphs": [
+        "p0041",
+        "p0095",
+        "p0262"
+      ],
+      "source_rank": 1,
+      "failure": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 0.0
+      }
+    },
+    {
+      "mode": "free",
+      "question_id": "5728804b4b864d1900164a48",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"similar to\"}",
+        "{\"answerable\": true, \"answer\": \"packet switching\", \"passage_id\": 3}"
+      ],
+      "source_paragraph": "p0042",
+      "retrieved_paragraphs": [
+        "p0141",
+        "p0072",
+        "p0277"
+      ],
+      "source_rank": null,
+      "failure": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": 1.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": null,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "mode": "constrained",
+      "question_id": "5728804b4b864d1900164a48",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"similar to\"}",
+        "{\"answerable\": true, \"answer\": \"packet switching\", \"passage_id\": 3}"
+      ],
+      "source_paragraph": "p0042",
+      "retrieved_paragraphs": [
+        "p0141",
+        "p0072",
+        "p0277"
+      ],
+      "source_rank": null,
+      "failure": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": 1.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": null,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "mode": "free",
+      "question_id": "5ad3f350604f3c001a3ff8ef",
+      "outputs": [
+        "{\"answerable\": true, \"answer\": \"1046\"}"
+      ],
+      "source_paragraph": "p0043",
+      "retrieved_paragraphs": [],
+      "source_rank": null,
+      "failure": "answered_without_search",
+      "scores": {
+        "valid_call": 0.0,
+        "valid_answer": 0.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 0.0
+      }
+    },
+    {
+      "mode": "constrained",
+      "question_id": "5ad3f350604f3c001a3ff8ef",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"when did Edward the Confessor's son return from his fathers refuge\"}",
+        "{\"answerable\": false, \"answer\": \"\", \"passage_id\": null}"
+      ],
+      "source_paragraph": "p0043",
+      "retrieved_paragraphs": [
+        "p0043",
+        "p0195",
+        "p0005"
+      ],
+      "source_rank": 1,
+      "failure": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 1.0
+      }
+    },
+    {
+      "mode": "free",
+      "question_id": "572754fff1498d1400e8f662",
+      "outputs": [
+        "{\"answerable\": true, \"answer\": \"the harbour of Vienna\", \"passage_id\": 1}"
+      ],
+      "source_paragraph": "p0044",
+      "retrieved_paragraphs": [],
+      "source_rank": null,
+      "failure": "answered_without_search",
+      "scores": {
+        "valid_call": 0.0,
+        "valid_answer": 0.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": 0.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": null,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "mode": "constrained",
+      "question_id": "572754fff1498d1400e8f662",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"existing facilities\"}",
+        "{\"answerable\": true, \"answer\": \"the University of Chicago\", \"passage_id\": 3}"
+      ],
+      "source_paragraph": "p0044",
+      "retrieved_paragraphs": [
+        "p0044",
+        "p0026",
+        "p0002"
+      ],
+      "source_rank": 1,
+      "failure": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": 1.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": 0.0,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "mode": "free",
+      "question_id": "5a6690d6f038b7001ab0bff3",
+      "outputs": [
+        "{\"answerable\": true, \"answer\": \"Wells Fargo Bank\", \"passage_id\": 1}"
+      ],
+      "source_paragraph": "p0045",
+      "retrieved_paragraphs": [],
+      "source_rank": null,
+      "failure": "answered_without_search",
+      "scores": {
+        "valid_call": 0.0,
+        "valid_answer": 0.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 0.0
+      }
+    },
+    {
+      "mode": "constrained",
+      "question_id": "5a6690d6f038b7001ab0bff3",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"business incorporated in 1975\"}",
+        "{\"answerable\": true, \"answer\": \"Warsaw Stock Exchange\", \"passage_id\": 2}"
+      ],
+      "source_paragraph": "p0045",
+      "retrieved_paragraphs": [
+        "p0088",
+        "p0255",
+        "p0045"
+      ],
+      "source_rank": 3,
+      "failure": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 0.0
+      }
+    },
+    {
+      "mode": "free",
+      "question_id": "571ce9bddd7acb1400e4c1a4",
+      "outputs": [
+        "{\"answerable\": false, \"answer\": \"\", \"passage_id\": null}"
+      ],
+      "source_paragraph": "p0046",
+      "retrieved_paragraphs": [],
+      "source_rank": null,
+      "failure": "answered_without_search",
+      "scores": {
+        "valid_call": 0.0,
+        "valid_answer": 0.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": 0.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": null,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "mode": "constrained",
+      "question_id": "571ce9bddd7acb1400e4c1a4",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"who did a pressurized oxygen cabin fire kill\"}",
+        "{\"answerable\": false, \"answer\": \"\", \"passage_id\": null}"
+      ],
+      "source_paragraph": "p0046",
+      "retrieved_paragraphs": [
+        "p0046",
+        "p0216",
+        "p0275"
+      ],
+      "source_rank": 1,
+      "failure": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": 0.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": 0.0,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "mode": "free",
+      "question_id": "5ad3fccf604f3c001a3ffbb5",
+      "outputs": [
+        "{\"answerable\": true, \"answer\": \"Giovanni Battista Sforza\"}"
+      ],
+      "source_paragraph": "p0047",
+      "retrieved_paragraphs": [],
+      "source_rank": null,
+      "failure": "answered_without_search",
+      "scores": {
+        "valid_call": 0.0,
+        "valid_answer": 0.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 0.0
+      }
+    },
+    {
+      "mode": "constrained",
+      "question_id": "5ad3fccf604f3c001a3ffbb5",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"who fled from southern italy\"}",
+        "{\"answerable\": true, \"answer\": \"the plague\", \"passage_id\": 3}"
+      ],
+      "source_paragraph": "p0047",
+      "retrieved_paragraphs": [
+        "p0047",
+        "p0103",
+        "p0239"
+      ],
+      "source_rank": 1,
+      "failure": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 0.0
+      }
+    },
+    {
+      "mode": "free",
+      "question_id": "572ffc0f947a6a140053cef2",
+      "outputs": [
+        "{\"answerable\": true, \"answer\": \"the Rhine River\", \"passage_id\": 1}"
+      ],
+      "source_paragraph": "p0048",
+      "retrieved_paragraphs": [],
+      "source_rank": null,
+      "failure": "answered_without_search",
+      "scores": {
+        "valid_call": 0.0,
+        "valid_answer": 0.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": 0.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": null,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "mode": "constrained",
+      "question_id": "572ffc0f947a6a140053cef2",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"where streams the Rhine captured\"}",
+        "{\"answerable\": true, \"answer\": \"the Middle Rhine\", \"passage_id\": 2}"
+      ],
+      "source_paragraph": "p0048",
+      "retrieved_paragraphs": [
+        "p0048",
+        "p0244",
+        "p0081"
+      ],
+      "source_rank": 1,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -2232,28 +3139,28 @@
     {
       "question": 6,
       "layout": "stable_first",
-      "cached": false,
-      "processed_tokens": 1449,
-      "reused_tokens": 0,
+      "cached": true,
+      "processed_tokens": 402,
+      "reused_tokens": 1047,
       "output_tokens": 37,
-      "input_seconds": 4.547972196945921,
-      "output_seconds": 3.4490787939867005,
-      "model_seconds": 7.997050990932621,
-      "total_seconds": 8.018244519946165,
+      "input_seconds": 1.545315005000134,
+      "output_seconds": 4.127504026999986,
+      "model_seconds": 5.67281903200012,
+      "total_seconds": 5.687321111000074,
       "requests": [
         {
-          "processed_tokens": 532,
-          "reused_tokens": 0,
+          "processed_tokens": 30,
+          "reused_tokens": 502,
           "output_tokens": 14,
-          "input_seconds": 1.6484538749791682,
-          "output_seconds": 1.2632005229825154
+          "input_seconds": 0.2078592270000854,
+          "output_seconds": 1.3868744650000053
         },
         {
-          "processed_tokens": 917,
-          "reused_tokens": 0,
+          "processed_tokens": 372,
+          "reused_tokens": 545,
           "output_tokens": 23,
-          "input_seconds": 2.8995183219667524,
-          "output_seconds": 2.185878271004185
+          "input_seconds": 1.3374557780000487,
+          "output_seconds": 2.740629561999981
         }
       ],
       "question_id": "5ad3fc1f604f3c001a3ffb7c",
@@ -2268,6 +3175,7 @@
         "p0146"
       ],
       "source_rank": null,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -2284,28 +3192,28 @@
     {
       "question": 5,
       "layout": "variable_first",
-      "cached": false,
-      "processed_tokens": 1430,
-      "reused_tokens": 0,
+      "cached": true,
+      "processed_tokens": 877,
+      "reused_tokens": 553,
       "output_tokens": 50,
-      "input_seconds": 4.226810034015216,
-      "output_seconds": 4.946984341018833,
-      "model_seconds": 9.17379437503405,
-      "total_seconds": 9.184691139031202,
+      "input_seconds": 3.2228318119999813,
+      "output_seconds": 5.424951417999978,
+      "model_seconds": 8.647783229999959,
+      "total_seconds": 8.663745458999983,
       "requests": [
         {
-          "processed_tokens": 530,
-          "reused_tokens": 0,
+          "processed_tokens": 525,
+          "reused_tokens": 5,
           "output_tokens": 19,
-          "input_seconds": 1.5813618199899793,
-          "output_seconds": 1.7774864110397175
+          "input_seconds": 1.9036083729999973,
+          "output_seconds": 1.9861613079999643
         },
         {
-          "processed_tokens": 900,
-          "reused_tokens": 0,
+          "processed_tokens": 352,
+          "reused_tokens": 548,
           "output_tokens": 31,
-          "input_seconds": 2.6454482140252367,
-          "output_seconds": 3.1694979299791157
+          "input_seconds": 1.319223438999984,
+          "output_seconds": 3.4387901100000136
         }
       ],
       "question_id": "5726ed6cf1498d1400e8f00c",
@@ -2320,6 +3228,590 @@
         "p0204"
       ],
       "source_rank": 1,
+      "failure": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": 1.0,
+        "exact_match": 0.0,
+        "token_f1": 0.16666666666666666,
+        "token_f1_given_hit": 0.16666666666666666,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "question": 11,
+      "layout": "variable_first",
+      "cached": true,
+      "processed_tokens": 715,
+      "reused_tokens": 595,
+      "output_tokens": 63,
+      "input_seconds": 2.4522017099998266,
+      "output_seconds": 6.60172595500012,
+      "model_seconds": 9.053927664999947,
+      "total_seconds": 9.07185627499996,
+      "requests": [
+        {
+          "processed_tokens": 553,
+          "reused_tokens": 5,
+          "output_tokens": 33,
+          "input_seconds": 1.7838268009999183,
+          "output_seconds": 3.3683955630000355
+        },
+        {
+          "processed_tokens": 162,
+          "reused_tokens": 590,
+          "output_tokens": 30,
+          "input_seconds": 0.6683749089999083,
+          "output_seconds": 3.2333303920000844
+        }
+      ],
+      "question_id": "57060df252bb891400689821",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"other than San Bernardino, what is the name of the other city that maintains the districts including University Town\"}",
+        "{\"answerable\": true, \"answer\": \"the San Bernardino-Riverside area\", \"passage_id\": 1}"
+      ],
+      "source_paragraph": "p0012",
+      "retrieved_paragraphs": [
+        "p0012",
+        "p0233",
+        "p0127"
+      ],
+      "source_rank": 1,
+      "failure": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": 1.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": 0.0,
+        "correct_citation": 1.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "question": 6,
+      "layout": "stable_first",
+      "cached": false,
+      "processed_tokens": 1449,
+      "reused_tokens": 0,
+      "output_tokens": 37,
+      "input_seconds": 4.842655613999909,
+      "output_seconds": 3.8398130140001285,
+      "model_seconds": 8.682468628000038,
+      "total_seconds": 8.695668427999976,
+      "requests": [
+        {
+          "processed_tokens": 532,
+          "reused_tokens": 0,
+          "output_tokens": 14,
+          "input_seconds": 1.7464748229999714,
+          "output_seconds": 1.407121074000088
+        },
+        {
+          "processed_tokens": 917,
+          "reused_tokens": 0,
+          "output_tokens": 23,
+          "input_seconds": 3.096180790999938,
+          "output_seconds": 2.4326919400000406
+        }
+      ],
+      "question_id": "5ad3fc1f604f3c001a3ffb7c",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"port face\"}",
+        "{\"answerable\": true, \"answer\": \"port face\", \"passage_id\": 2}"
+      ],
+      "source_paragraph": "p0007",
+      "retrieved_paragraphs": [
+        "p0174",
+        "p0141",
+        "p0146"
+      ],
+      "source_rank": null,
+      "failure": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 0.0
+      }
+    },
+    {
+      "question": 7,
+      "layout": "stable_first",
+      "cached": true,
+      "processed_tokens": 407,
+      "reused_tokens": 1056,
+      "output_tokens": 44,
+      "input_seconds": 1.7283304439999938,
+      "output_seconds": 5.078988607999918,
+      "model_seconds": 6.807319051999912,
+      "total_seconds": 6.823801180999908,
+      "requests": [
+        {
+          "processed_tokens": 34,
+          "reused_tokens": 502,
+          "output_tokens": 19,
+          "input_seconds": 0.21621612699993875,
+          "output_seconds": 1.9327846209999962
+        },
+        {
+          "processed_tokens": 373,
+          "reused_tokens": 554,
+          "output_tokens": 25,
+          "input_seconds": 1.512114317000055,
+          "output_seconds": 3.1462039869999217
+        }
+      ],
+      "question_id": "57114dfb50c2381900b54a55",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"working fluid used in mercury vapor turbine\"}",
+        "{\"answerable\": true, \"answer\": \"mercury vapor turbine\", \"passage_id\": 3}"
+      ],
+      "source_paragraph": "p0008",
+      "retrieved_paragraphs": [
+        "p0008",
+        "p0102",
+        "p0294"
+      ],
+      "source_rank": 1,
+      "failure": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": 1.0,
+        "exact_match": 0.0,
+        "token_f1": 0.5,
+        "token_f1_given_hit": 0.5,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "question": 3,
+      "layout": "stable_first",
+      "cached": true,
+      "processed_tokens": 425,
+      "reused_tokens": 1060,
+      "output_tokens": 33,
+      "input_seconds": 1.6701559609999777,
+      "output_seconds": 3.9152925319999667,
+      "model_seconds": 5.585448492999944,
+      "total_seconds": 5.601241161999951,
+      "requests": [
+        {
+          "processed_tokens": 45,
+          "reused_tokens": 501,
+          "output_tokens": 14,
+          "input_seconds": 0.29993525700001555,
+          "output_seconds": 1.5201427109999486
+        },
+        {
+          "processed_tokens": 380,
+          "reused_tokens": 559,
+          "output_tokens": 19,
+          "input_seconds": 1.370220703999962,
+          "output_seconds": 2.395149821000018
+        }
+      ],
+      "question_id": "5728f7774b864d1900165132",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"immune response\"}",
+        "{\"answerable\": false, \"answer\": \"\", \"passage_id\": null}"
+      ],
+      "source_paragraph": "p0004",
+      "retrieved_paragraphs": [
+        "p0160",
+        "p0116",
+        "p0268"
+      ],
+      "source_rank": null,
+      "failure": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": 0.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": null,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "question": 1,
+      "layout": "stable_first",
+      "cached": false,
+      "processed_tokens": 1439,
+      "reused_tokens": 0,
+      "output_tokens": 44,
+      "input_seconds": 4.849477262999926,
+      "output_seconds": 4.903142811000066,
+      "model_seconds": 9.752620073999992,
+      "total_seconds": 9.768567564000023,
+      "requests": [
+        {
+          "processed_tokens": 532,
+          "reused_tokens": 0,
+          "output_tokens": 20,
+          "input_seconds": 1.8393264689999569,
+          "output_seconds": 2.0710831350000944
+        },
+        {
+          "processed_tokens": 907,
+          "reused_tokens": 0,
+          "output_tokens": 24,
+          "input_seconds": 3.010150793999969,
+          "output_seconds": 2.8320596759999717
+        }
+      ],
+      "question_id": "57274e975951b619008f87f9",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"project structures that assist the owner in integration\"}",
+        "{\"answerable\": true, \"answer\": \"design-build\", \"passage_id\": 1}"
+      ],
+      "source_paragraph": "p0002",
+      "retrieved_paragraphs": [
+        "p0002",
+        "p0274",
+        "p0125"
+      ],
+      "source_rank": 1,
+      "failure": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": 1.0,
+        "exact_match": 0.0,
+        "token_f1": 0.3333333333333333,
+        "token_f1_given_hit": 0.3333333333333333,
+        "correct_citation": 1.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "question": 6,
+      "layout": "variable_first",
+      "cached": true,
+      "processed_tokens": 899,
+      "reused_tokens": 550,
+      "output_tokens": 38,
+      "input_seconds": 3.450504209000087,
+      "output_seconds": 4.38045329800002,
+      "model_seconds": 7.830957507000107,
+      "total_seconds": 7.8446224870001515,
+      "requests": [
+        {
+          "processed_tokens": 527,
+          "reused_tokens": 5,
+          "output_tokens": 14,
+          "input_seconds": 1.8539050780000252,
+          "output_seconds": 1.4869293120000293
+        },
+        {
+          "processed_tokens": 372,
+          "reused_tokens": 545,
+          "output_tokens": 24,
+          "input_seconds": 1.5965991310000618,
+          "output_seconds": 2.893523985999991
+        }
+      ],
+      "question_id": "5ad3fc1f604f3c001a3ffb7c",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"port face\"}",
+        "{\"answerable\": true, \"answer\": \"the port face\", \"passage_id\": 2}"
+      ],
+      "source_paragraph": "p0007",
+      "retrieved_paragraphs": [
+        "p0174",
+        "p0141",
+        "p0146"
+      ],
+      "source_rank": null,
+      "failure": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 0.0
+      }
+    },
+    {
+      "question": 1,
+      "layout": "stable_first",
+      "cached": true,
+      "processed_tokens": 387,
+      "reused_tokens": 1052,
+      "output_tokens": 44,
+      "input_seconds": 2.1606263050000507,
+      "output_seconds": 6.050847087999955,
+      "model_seconds": 8.211473393000006,
+      "total_seconds": 8.229275572000006,
+      "requests": [
+        {
+          "processed_tokens": 31,
+          "reused_tokens": 501,
+          "output_tokens": 20,
+          "input_seconds": 0.23949186800007283,
+          "output_seconds": 2.4342825009999842
+        },
+        {
+          "processed_tokens": 356,
+          "reused_tokens": 551,
+          "output_tokens": 24,
+          "input_seconds": 1.9211344369999779,
+          "output_seconds": 3.6165645869999707
+        }
+      ],
+      "question_id": "57274e975951b619008f87f9",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"project structures that assist the owner in integration\"}",
+        "{\"answerable\": true, \"answer\": \"design-build\", \"passage_id\": 1}"
+      ],
+      "source_paragraph": "p0002",
+      "retrieved_paragraphs": [
+        "p0002",
+        "p0274",
+        "p0125"
+      ],
+      "source_rank": 1,
+      "failure": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": 1.0,
+        "exact_match": 0.0,
+        "token_f1": 0.3333333333333333,
+        "token_f1_given_hit": 0.3333333333333333,
+        "correct_citation": 1.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "question": 0,
+      "layout": "stable_first",
+      "cached": true,
+      "processed_tokens": 402,
+      "reused_tokens": 1054,
+      "output_tokens": 38,
+      "input_seconds": 2.3042064329999903,
+      "output_seconds": 5.065495188999989,
+      "model_seconds": 7.36970162199998,
+      "total_seconds": 7.39292449200002,
+      "requests": [
+        {
+          "processed_tokens": 32,
+          "reused_tokens": 502,
+          "output_tokens": 19,
+          "input_seconds": 0.2527613070000143,
+          "output_seconds": 2.3864998609999475
+        },
+        {
+          "processed_tokens": 370,
+          "reused_tokens": 552,
+          "output_tokens": 19,
+          "input_seconds": 2.051445125999976,
+          "output_seconds": 2.678995328000042
+        }
+      ],
+      "question_id": "5ad3fb6e604f3c001a3ffb5f",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"dominace of william before conquest\"}",
+        "{\"answerable\": false, \"answer\": \"\", \"passage_id\": null}"
+      ],
+      "source_paragraph": "p0001",
+      "retrieved_paragraphs": [
+        "p0225",
+        "p0156",
+        "p0195"
+      ],
+      "source_rank": null,
+      "failure": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 1.0
+      }
+    },
+    {
+      "question": 11,
+      "layout": "variable_first",
+      "cached": false,
+      "processed_tokens": 1310,
+      "reused_tokens": 0,
+      "output_tokens": 63,
+      "input_seconds": 5.048371858999985,
+      "output_seconds": 7.937062794999974,
+      "model_seconds": 12.98543465399996,
+      "total_seconds": 13.003890533999993,
+      "requests": [
+        {
+          "processed_tokens": 558,
+          "reused_tokens": 0,
+          "output_tokens": 33,
+          "input_seconds": 2.319555292000018,
+          "output_seconds": 4.342791667999904
+        },
+        {
+          "processed_tokens": 752,
+          "reused_tokens": 0,
+          "output_tokens": 30,
+          "input_seconds": 2.728816566999967,
+          "output_seconds": 3.59427112700007
+        }
+      ],
+      "question_id": "57060df252bb891400689821",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"other than San Bernardino, what is the name of the other city that maintains the districts including University Town\"}",
+        "{\"answerable\": true, \"answer\": \"the San Bernardino-Riverside area\", \"passage_id\": 1}"
+      ],
+      "source_paragraph": "p0012",
+      "retrieved_paragraphs": [
+        "p0012",
+        "p0233",
+        "p0127"
+      ],
+      "source_rank": 1,
+      "failure": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": 1.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": 0.0,
+        "correct_citation": 1.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "question": 4,
+      "layout": "stable_first",
+      "cached": true,
+      "processed_tokens": 376,
+      "reused_tokens": 1058,
+      "output_tokens": 39,
+      "input_seconds": 2.2328208730001506,
+      "output_seconds": 5.546287303999975,
+      "model_seconds": 7.779108177000126,
+      "total_seconds": 7.800655847000144,
+      "requests": [
+        {
+          "processed_tokens": 37,
+          "reused_tokens": 501,
+          "output_tokens": 20,
+          "input_seconds": 0.25824652700009665,
+          "output_seconds": 2.556444588999966
+        },
+        {
+          "processed_tokens": 339,
+          "reused_tokens": 557,
+          "output_tokens": 19,
+          "input_seconds": 1.974574346000054,
+          "output_seconds": 2.989842715000009
+        }
+      ],
+      "question_id": "5ad3c626604f3c001a3ff013",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"aristocracy that served as avid Crusaders\"}",
+        "{\"answerable\": false, \"answer\": \"\", \"passage_id\": null}"
+      ],
+      "source_paragraph": "p0005",
+      "retrieved_paragraphs": [
+        "p0005",
+        "p0221",
+        "p0070"
+      ],
+      "source_rank": 1,
+      "failure": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 1.0
+      }
+    },
+    {
+      "question": 5,
+      "layout": "variable_first",
+      "cached": false,
+      "processed_tokens": 1430,
+      "reused_tokens": 0,
+      "output_tokens": 50,
+      "input_seconds": 5.531010831999993,
+      "output_seconds": 5.983095423999998,
+      "model_seconds": 11.514106255999991,
+      "total_seconds": 11.534026396000058,
+      "requests": [
+        {
+          "processed_tokens": 530,
+          "reused_tokens": 0,
+          "output_tokens": 19,
+          "input_seconds": 2.060515935000012,
+          "output_seconds": 2.3118030120000412
+        },
+        {
+          "processed_tokens": 900,
+          "reused_tokens": 0,
+          "output_tokens": 31,
+          "input_seconds": 3.4704948969999805,
+          "output_seconds": 3.671292411999957
+        }
+      ],
+      "question_id": "5726ed6cf1498d1400e8f00c",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"why might customers order from internet pharmacies\"}",
+        "{\"answerable\": true, \"answer\": \"the American Medical Association (AMA) Code of Ethics\", \"passage_id\": 3}"
+      ],
+      "source_paragraph": "p0006",
+      "retrieved_paragraphs": [
+        "p0006",
+        "p0075",
+        "p0204"
+      ],
+      "source_rank": 1,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -2340,24 +3832,24 @@
       "processed_tokens": 1464,
       "reused_tokens": 0,
       "output_tokens": 45,
-      "input_seconds": 4.768638023873791,
-      "output_seconds": 4.414221498067491,
-      "model_seconds": 9.182859521941282,
-      "total_seconds": 9.195289615890943,
+      "input_seconds": 5.39307964000011,
+      "output_seconds": 5.401789570000005,
+      "model_seconds": 10.794869210000115,
+      "total_seconds": 10.811527323000064,
       "requests": [
         {
           "processed_tokens": 536,
           "reused_tokens": 0,
           "output_tokens": 20,
-          "input_seconds": 1.9419176529627293,
-          "output_seconds": 1.9958808349911124
+          "input_seconds": 1.9181786290000673,
+          "output_seconds": 2.4078177579999647
         },
         {
           "processed_tokens": 928,
           "reused_tokens": 0,
           "output_tokens": 25,
-          "input_seconds": 2.8267203709110618,
-          "output_seconds": 2.4183406630763784
+          "input_seconds": 3.4749010110000427,
+          "output_seconds": 2.9939718120000407
         }
       ],
       "question_id": "57114dfb50c2381900b54a55",
@@ -2372,6 +3864,7 @@
         "p0294"
       ],
       "source_rank": 1,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -2386,446 +3879,30 @@
       }
     },
     {
-      "question": 9,
-      "layout": "stable_first",
-      "cached": false,
-      "processed_tokens": 1509,
-      "reused_tokens": 0,
-      "output_tokens": 42,
-      "input_seconds": 4.5079197230516,
-      "output_seconds": 4.171061518019997,
-      "model_seconds": 8.678981241071597,
-      "total_seconds": 8.688817835063674,
-      "requests": [
-        {
-          "processed_tokens": 534,
-          "reused_tokens": 0,
-          "output_tokens": 18,
-          "input_seconds": 1.503619822091423,
-          "output_seconds": 1.6982743099797517
-        },
-        {
-          "processed_tokens": 975,
-          "reused_tokens": 0,
-          "output_tokens": 24,
-          "input_seconds": 3.004299900960177,
-          "output_seconds": 2.472787208040245
-        }
-      ],
-      "question_id": "572a07a86aef0514001551d3",
-      "outputs": [
-        "{\"tool\": \"search\", \"query\": \"index of health and social problems\"}",
-        "{\"answerable\": true, \"answer\": \"the Black Death\", \"passage_id\": 3}"
-      ],
-      "source_paragraph": "p0010",
-      "retrieved_paragraphs": [
-        "p0010",
-        "p0058",
-        "p0276"
-      ],
-      "source_rank": 1,
-      "scores": {
-        "valid_call": 1.0,
-        "valid_answer": 1.0,
-        "cut_off": 0.0,
-        "retrieval_hit": 1.0,
-        "answered": 1.0,
-        "exact_match": 0.0,
-        "token_f1": 0.0,
-        "token_f1_given_hit": 0.0,
-        "correct_citation": 0.0,
-        "correct_abstention": null
-      }
-    },
-    {
-      "question": 6,
-      "layout": "variable_first",
-      "cached": true,
-      "processed_tokens": 898,
-      "reused_tokens": 551,
-      "output_tokens": 38,
-      "input_seconds": 3.0333114529494196,
-      "output_seconds": 4.058362002018839,
-      "model_seconds": 7.091673454968259,
-      "total_seconds": 7.1013319079065695,
-      "requests": [
-        {
-          "processed_tokens": 526,
-          "reused_tokens": 6,
-          "output_tokens": 14,
-          "input_seconds": 1.7365327229490504,
-          "output_seconds": 1.5613581381039694
-        },
-        {
-          "processed_tokens": 372,
-          "reused_tokens": 545,
-          "output_tokens": 24,
-          "input_seconds": 1.2967787300003693,
-          "output_seconds": 2.4970038639148697
-        }
-      ],
-      "question_id": "5ad3fc1f604f3c001a3ffb7c",
-      "outputs": [
-        "{\"tool\": \"search\", \"query\": \"port face\"}",
-        "{\"answerable\": true, \"answer\": \"the port face\", \"passage_id\": 2}"
-      ],
-      "source_paragraph": "p0007",
-      "retrieved_paragraphs": [
-        "p0174",
-        "p0141",
-        "p0146"
-      ],
-      "source_rank": null,
-      "scores": {
-        "valid_call": 1.0,
-        "valid_answer": 1.0,
-        "cut_off": 0.0,
-        "retrieval_hit": 0.0,
-        "answered": null,
-        "exact_match": null,
-        "token_f1": null,
-        "token_f1_given_hit": null,
-        "correct_citation": null,
-        "correct_abstention": 0.0
-      }
-    },
-    {
-      "question": 9,
-      "layout": "variable_first",
-      "cached": false,
-      "processed_tokens": 1432,
-      "reused_tokens": 0,
-      "output_tokens": 37,
-      "input_seconds": 4.5336361300433055,
-      "output_seconds": 3.7024132220540196,
-      "model_seconds": 8.236049352097325,
-      "total_seconds": 8.246650614077225,
-      "requests": [
-        {
-          "processed_tokens": 534,
-          "reused_tokens": 0,
-          "output_tokens": 14,
-          "input_seconds": 1.7465200379956514,
-          "output_seconds": 1.391991388052702
-        },
-        {
-          "processed_tokens": 898,
-          "reused_tokens": 0,
-          "output_tokens": 23,
-          "input_seconds": 2.787116092047654,
-          "output_seconds": 2.3104218340013176
-        }
-      ],
-      "question_id": "572a07a86aef0514001551d3",
-      "outputs": [
-        "{\"tool\": \"search\", \"query\": \"index creator\"}",
-        "{\"answerable\": true, \"answer\": \"polytime\", \"passage_id\": 3}"
-      ],
-      "source_paragraph": "p0010",
-      "retrieved_paragraphs": [
-        "p0260",
-        "p0063",
-        "p0144"
-      ],
-      "source_rank": null,
-      "scores": {
-        "valid_call": 1.0,
-        "valid_answer": 1.0,
-        "cut_off": 0.0,
-        "retrieval_hit": 0.0,
-        "answered": 1.0,
-        "exact_match": 0.0,
-        "token_f1": 0.0,
-        "token_f1_given_hit": null,
-        "correct_citation": 0.0,
-        "correct_abstention": null
-      }
-    },
-    {
-      "question": 1,
-      "layout": "stable_first",
-      "cached": false,
-      "processed_tokens": 1439,
-      "reused_tokens": 0,
-      "output_tokens": 44,
-      "input_seconds": 4.597841367009096,
-      "output_seconds": 4.1749741829698905,
-      "model_seconds": 8.772815549978986,
-      "total_seconds": 8.783311614999548,
-      "requests": [
-        {
-          "processed_tokens": 532,
-          "reused_tokens": 0,
-          "output_tokens": 20,
-          "input_seconds": 1.6766486000269651,
-          "output_seconds": 1.8295554149663076
-        },
-        {
-          "processed_tokens": 907,
-          "reused_tokens": 0,
-          "output_tokens": 24,
-          "input_seconds": 2.9211927669821307,
-          "output_seconds": 2.345418768003583
-        }
-      ],
-      "question_id": "57274e975951b619008f87f9",
-      "outputs": [
-        "{\"tool\": \"search\", \"query\": \"project structures that assist the owner in integration\"}",
-        "{\"answerable\": true, \"answer\": \"design-build\", \"passage_id\": 1}"
-      ],
-      "source_paragraph": "p0002",
-      "retrieved_paragraphs": [
-        "p0002",
-        "p0274",
-        "p0125"
-      ],
-      "source_rank": 1,
-      "scores": {
-        "valid_call": 1.0,
-        "valid_answer": 1.0,
-        "cut_off": 0.0,
-        "retrieval_hit": 1.0,
-        "answered": 1.0,
-        "exact_match": 0.0,
-        "token_f1": 0.3333333333333333,
-        "token_f1_given_hit": 0.3333333333333333,
-        "correct_citation": 1.0,
-        "correct_abstention": null
-      }
-    },
-    {
-      "question": 6,
-      "layout": "stable_first",
-      "cached": true,
-      "processed_tokens": 402,
-      "reused_tokens": 1047,
-      "output_tokens": 37,
-      "input_seconds": 1.6116716951364651,
-      "output_seconds": 3.272054649889469,
-      "model_seconds": 4.883726345025934,
-      "total_seconds": 4.893437659018673,
-      "requests": [
-        {
-          "processed_tokens": 30,
-          "reused_tokens": 502,
-          "output_tokens": 14,
-          "input_seconds": 0.2569571010535583,
-          "output_seconds": 1.2075092339655384
-        },
-        {
-          "processed_tokens": 372,
-          "reused_tokens": 545,
-          "output_tokens": 23,
-          "input_seconds": 1.3547145940829068,
-          "output_seconds": 2.0645454159239307
-        }
-      ],
-      "question_id": "5ad3fc1f604f3c001a3ffb7c",
-      "outputs": [
-        "{\"tool\": \"search\", \"query\": \"port face\"}",
-        "{\"answerable\": true, \"answer\": \"port face\", \"passage_id\": 2}"
-      ],
-      "source_paragraph": "p0007",
-      "retrieved_paragraphs": [
-        "p0174",
-        "p0141",
-        "p0146"
-      ],
-      "source_rank": null,
-      "scores": {
-        "valid_call": 1.0,
-        "valid_answer": 1.0,
-        "cut_off": 0.0,
-        "retrieval_hit": 0.0,
-        "answered": null,
-        "exact_match": null,
-        "token_f1": null,
-        "token_f1_given_hit": null,
-        "correct_citation": null,
-        "correct_abstention": 0.0
-      }
-    },
-    {
-      "question": 3,
-      "layout": "stable_first",
-      "cached": true,
-      "processed_tokens": 425,
-      "reused_tokens": 1060,
-      "output_tokens": 33,
-      "input_seconds": 1.6015275210374966,
-      "output_seconds": 3.102791198063642,
-      "model_seconds": 4.704318719101138,
-      "total_seconds": 4.717067562160082,
-      "requests": [
-        {
-          "processed_tokens": 45,
-          "reused_tokens": 501,
-          "output_tokens": 14,
-          "input_seconds": 0.2578249979997054,
-          "output_seconds": 1.368203894002363
-        },
-        {
-          "processed_tokens": 380,
-          "reused_tokens": 559,
-          "output_tokens": 19,
-          "input_seconds": 1.3437025230377913,
-          "output_seconds": 1.7345873040612787
-        }
-      ],
-      "question_id": "5728f7774b864d1900165132",
-      "outputs": [
-        "{\"tool\": \"search\", \"query\": \"immune response\"}",
-        "{\"answerable\": false, \"answer\": \"\", \"passage_id\": null}"
-      ],
-      "source_paragraph": "p0004",
-      "retrieved_paragraphs": [
-        "p0160",
-        "p0116",
-        "p0268"
-      ],
-      "source_rank": null,
-      "scores": {
-        "valid_call": 1.0,
-        "valid_answer": 1.0,
-        "cut_off": 0.0,
-        "retrieval_hit": 0.0,
-        "answered": 0.0,
-        "exact_match": 0.0,
-        "token_f1": 0.0,
-        "token_f1_given_hit": null,
-        "correct_citation": 0.0,
-        "correct_abstention": null
-      }
-    },
-    {
-      "question": 0,
-      "layout": "stable_first",
-      "cached": true,
-      "processed_tokens": 403,
-      "reused_tokens": 1053,
-      "output_tokens": 38,
-      "input_seconds": 1.4950199531158432,
-      "output_seconds": 3.684988272958435,
-      "model_seconds": 5.180008226074278,
-      "total_seconds": 5.19809810409788,
-      "requests": [
-        {
-          "processed_tokens": 33,
-          "reused_tokens": 501,
-          "output_tokens": 19,
-          "input_seconds": 0.2385399560444057,
-          "output_seconds": 1.8538913499796763
-        },
-        {
-          "processed_tokens": 370,
-          "reused_tokens": 552,
-          "output_tokens": 19,
-          "input_seconds": 1.2564799970714375,
-          "output_seconds": 1.8310969229787588
-        }
-      ],
-      "question_id": "5ad3fb6e604f3c001a3ffb5f",
-      "outputs": [
-        "{\"tool\": \"search\", \"query\": \"dominace of william before conquest\"}",
-        "{\"answerable\": false, \"answer\": \"\", \"passage_id\": null}"
-      ],
-      "source_paragraph": "p0001",
-      "retrieved_paragraphs": [
-        "p0225",
-        "p0156",
-        "p0195"
-      ],
-      "source_rank": null,
-      "scores": {
-        "valid_call": 1.0,
-        "valid_answer": 1.0,
-        "cut_off": 0.0,
-        "retrieval_hit": 0.0,
-        "answered": null,
-        "exact_match": null,
-        "token_f1": null,
-        "token_f1_given_hit": null,
-        "correct_citation": null,
-        "correct_abstention": 1.0
-      }
-    },
-    {
-      "question": 4,
-      "layout": "stable_first",
-      "cached": false,
-      "processed_tokens": 1434,
-      "reused_tokens": 0,
-      "output_tokens": 39,
-      "input_seconds": 4.747579421149567,
-      "output_seconds": 3.6609439079184085,
-      "model_seconds": 8.408523329067975,
-      "total_seconds": 8.421043500071391,
-      "requests": [
-        {
-          "processed_tokens": 538,
-          "reused_tokens": 0,
-          "output_tokens": 20,
-          "input_seconds": 1.9433231140719727,
-          "output_seconds": 1.9793669839855283
-        },
-        {
-          "processed_tokens": 896,
-          "reused_tokens": 0,
-          "output_tokens": 19,
-          "input_seconds": 2.804256307077594,
-          "output_seconds": 1.6815769239328802
-        }
-      ],
-      "question_id": "5ad3c626604f3c001a3ff013",
-      "outputs": [
-        "{\"tool\": \"search\", \"query\": \"aristocracy that served as avid Crusaders\"}",
-        "{\"answerable\": false, \"answer\": \"\", \"passage_id\": null}"
-      ],
-      "source_paragraph": "p0005",
-      "retrieved_paragraphs": [
-        "p0005",
-        "p0221",
-        "p0070"
-      ],
-      "source_rank": 1,
-      "scores": {
-        "valid_call": 1.0,
-        "valid_answer": 1.0,
-        "cut_off": 0.0,
-        "retrieval_hit": 1.0,
-        "answered": null,
-        "exact_match": null,
-        "token_f1": null,
-        "token_f1_given_hit": null,
-        "correct_citation": null,
-        "correct_abstention": 1.0
-      }
-    },
-    {
       "question": 4,
       "layout": "variable_first",
       "cached": false,
       "processed_tokens": 1434,
       "reused_tokens": 0,
       "output_tokens": 44,
-      "input_seconds": 4.262181109050289,
-      "output_seconds": 4.139991657924838,
-      "model_seconds": 8.402172766975127,
-      "total_seconds": 8.413037779042497,
+      "input_seconds": 5.530025910999939,
+      "output_seconds": 5.290709693999929,
+      "model_seconds": 10.820735604999868,
+      "total_seconds": 10.841943157999935,
       "requests": [
         {
           "processed_tokens": 538,
           "reused_tokens": 0,
           "output_tokens": 20,
-          "input_seconds": 1.6898108180612326,
-          "output_seconds": 1.9474773110123351
+          "input_seconds": 1.9738702579999199,
+          "output_seconds": 2.4282375020000018
         },
         {
           "processed_tokens": 896,
           "reused_tokens": 0,
           "output_tokens": 24,
-          "input_seconds": 2.5723702909890562,
-          "output_seconds": 2.1925143469125032
+          "input_seconds": 3.556155653000019,
+          "output_seconds": 2.8624721919999274
         }
       ],
       "question_id": "5ad3c626604f3c001a3ff013",
@@ -2840,6 +3917,7 @@
         "p0070"
       ],
       "source_rank": 1,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -2856,28 +3934,28 @@
     {
       "question": 4,
       "layout": "stable_first",
-      "cached": true,
-      "processed_tokens": 376,
-      "reused_tokens": 1058,
+      "cached": false,
+      "processed_tokens": 1434,
+      "reused_tokens": 0,
       "output_tokens": 39,
-      "input_seconds": 1.4036601460538805,
-      "output_seconds": 3.6130436150124297,
-      "model_seconds": 5.01670376106631,
-      "total_seconds": 5.026896941126324,
+      "input_seconds": 5.0223126399999956,
+      "output_seconds": 4.797952203000023,
+      "model_seconds": 9.820264843000018,
+      "total_seconds": 9.837024824999958,
       "requests": [
         {
-          "processed_tokens": 37,
-          "reused_tokens": 501,
+          "processed_tokens": 538,
+          "reused_tokens": 0,
           "output_tokens": 20,
-          "input_seconds": 0.2163555750157684,
-          "output_seconds": 1.830768913961947
+          "input_seconds": 1.9130731879999985,
+          "output_seconds": 2.287839298999984
         },
         {
-          "processed_tokens": 339,
-          "reused_tokens": 557,
+          "processed_tokens": 896,
+          "reused_tokens": 0,
           "output_tokens": 19,
-          "input_seconds": 1.187304571038112,
-          "output_seconds": 1.7822747010504827
+          "input_seconds": 3.109239451999997,
+          "output_seconds": 2.5101129040000387
         }
       ],
       "question_id": "5ad3c626604f3c001a3ff013",
@@ -2892,6 +3970,7 @@
         "p0070"
       ],
       "source_rank": 1,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -2906,134 +3985,30 @@
       }
     },
     {
-      "question": 1,
-      "layout": "stable_first",
-      "cached": true,
-      "processed_tokens": 387,
-      "reused_tokens": 1052,
-      "output_tokens": 44,
-      "input_seconds": 1.6112937850411981,
-      "output_seconds": 3.9614561969647184,
-      "model_seconds": 5.5727499820059165,
-      "total_seconds": 5.582889501005411,
-      "requests": [
-        {
-          "processed_tokens": 31,
-          "reused_tokens": 501,
-          "output_tokens": 20,
-          "input_seconds": 0.23943951702676713,
-          "output_seconds": 1.7581952139735222
-        },
-        {
-          "processed_tokens": 356,
-          "reused_tokens": 551,
-          "output_tokens": 24,
-          "input_seconds": 1.371854268014431,
-          "output_seconds": 2.203260982991196
-        }
-      ],
-      "question_id": "57274e975951b619008f87f9",
-      "outputs": [
-        "{\"tool\": \"search\", \"query\": \"project structures that assist the owner in integration\"}",
-        "{\"answerable\": true, \"answer\": \"design-build\", \"passage_id\": 1}"
-      ],
-      "source_paragraph": "p0002",
-      "retrieved_paragraphs": [
-        "p0002",
-        "p0274",
-        "p0125"
-      ],
-      "source_rank": 1,
-      "scores": {
-        "valid_call": 1.0,
-        "valid_answer": 1.0,
-        "cut_off": 0.0,
-        "retrieval_hit": 1.0,
-        "answered": 1.0,
-        "exact_match": 0.0,
-        "token_f1": 0.3333333333333333,
-        "token_f1_given_hit": 0.3333333333333333,
-        "correct_citation": 1.0,
-        "correct_abstention": null
-      }
-    },
-    {
-      "question": 5,
-      "layout": "variable_first",
-      "cached": true,
-      "processed_tokens": 877,
-      "reused_tokens": 553,
-      "output_tokens": 50,
-      "input_seconds": 3.3138592711184174,
-      "output_seconds": 4.800677824881859,
-      "model_seconds": 8.114537096000277,
-      "total_seconds": 8.127990842913277,
-      "requests": [
-        {
-          "processed_tokens": 525,
-          "reused_tokens": 5,
-          "output_tokens": 19,
-          "input_seconds": 1.9163352550240234,
-          "output_seconds": 1.7559480759082362
-        },
-        {
-          "processed_tokens": 352,
-          "reused_tokens": 548,
-          "output_tokens": 31,
-          "input_seconds": 1.397524016094394,
-          "output_seconds": 3.044729748973623
-        }
-      ],
-      "question_id": "5726ed6cf1498d1400e8f00c",
-      "outputs": [
-        "{\"tool\": \"search\", \"query\": \"why might customers order from internet pharmacies\"}",
-        "{\"answerable\": true, \"answer\": \"the American Medical Association (AMA) Code of Ethics\", \"passage_id\": 3}"
-      ],
-      "source_paragraph": "p0006",
-      "retrieved_paragraphs": [
-        "p0006",
-        "p0075",
-        "p0204"
-      ],
-      "source_rank": 1,
-      "scores": {
-        "valid_call": 1.0,
-        "valid_answer": 1.0,
-        "cut_off": 0.0,
-        "retrieval_hit": 1.0,
-        "answered": 1.0,
-        "exact_match": 0.0,
-        "token_f1": 0.16666666666666666,
-        "token_f1_given_hit": 0.16666666666666666,
-        "correct_citation": 0.0,
-        "correct_abstention": null
-      }
-    },
-    {
       "question": 2,
       "layout": "variable_first",
       "cached": true,
-      "processed_tokens": 681,
-      "reused_tokens": 549,
+      "processed_tokens": 680,
+      "reused_tokens": 550,
       "output_tokens": 42,
-      "input_seconds": 2.234794642077759,
-      "output_seconds": 4.127863433910534,
-      "model_seconds": 6.362658075988293,
-      "total_seconds": 6.373392267967574,
+      "input_seconds": 2.887937954999984,
+      "output_seconds": 4.6753468949999615,
+      "model_seconds": 7.563284849999945,
+      "total_seconds": 7.577261581999892,
       "requests": [
         {
-          "processed_tokens": 525,
-          "reused_tokens": 5,
+          "processed_tokens": 524,
+          "reused_tokens": 6,
           "output_tokens": 15,
-          "input_seconds": 1.64361380005721,
-          "output_seconds": 1.4349746078951284
+          "input_seconds": 2.209558465999976,
+          "output_seconds": 1.656382477999955
         },
         {
           "processed_tokens": 156,
           "reused_tokens": 544,
           "output_tokens": 27,
-          "input_seconds": 0.5911808420205489,
-          "output_seconds": 2.6928888260154054
+          "input_seconds": 0.6783794890000081,
+          "output_seconds": 3.0189644170000065
         }
       ],
       "question_id": "5ad5501f5b96ef001a10ac90",
@@ -3048,6 +4023,7 @@
         "p0118"
       ],
       "source_rank": 1,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -3068,24 +4044,24 @@
       "processed_tokens": 1286,
       "reused_tokens": 0,
       "output_tokens": 57,
-      "input_seconds": 3.9048646729206666,
-      "output_seconds": 5.308217157027684,
-      "model_seconds": 9.21308182994835,
-      "total_seconds": 9.225046797888353,
+      "input_seconds": 4.729495401999998,
+      "output_seconds": 7.312115100000028,
+      "model_seconds": 12.041610502000026,
+      "total_seconds": 12.05494417400007,
       "requests": [
         {
           "processed_tokens": 530,
           "reused_tokens": 0,
           "output_tokens": 16,
-          "input_seconds": 1.5880277099786326,
-          "output_seconds": 1.3915583769557998
+          "input_seconds": 1.8999351259999457,
+          "output_seconds": 1.6393061950000174
         },
         {
           "processed_tokens": 756,
           "reused_tokens": 0,
           "output_tokens": 41,
-          "input_seconds": 2.316836962942034,
-          "output_seconds": 3.9166587800718844
+          "input_seconds": 2.829560276000052,
+          "output_seconds": 5.672808905000011
         }
       ],
       "question_id": "5ad5501f5b96ef001a10ac90",
@@ -3100,6 +4076,7 @@
         "p0298"
       ],
       "source_rank": 1,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -3120,24 +4097,24 @@
       "processed_tokens": 1485,
       "reused_tokens": 0,
       "output_tokens": 33,
-      "input_seconds": 4.485717156087048,
-      "output_seconds": 2.959090517833829,
-      "model_seconds": 7.444807673920877,
-      "total_seconds": 7.454967088880949,
+      "input_seconds": 5.10133845200005,
+      "output_seconds": 3.6612851639999917,
+      "model_seconds": 8.762623616000042,
+      "total_seconds": 8.776062478000085,
       "requests": [
         {
           "processed_tokens": 546,
           "reused_tokens": 0,
           "output_tokens": 14,
-          "input_seconds": 1.680439192103222,
-          "output_seconds": 1.3711502759251744
+          "input_seconds": 2.0113363240000126,
+          "output_seconds": 1.5256288960000575
         },
         {
           "processed_tokens": 939,
           "reused_tokens": 0,
           "output_tokens": 19,
-          "input_seconds": 2.8052779639838263,
-          "output_seconds": 1.5879402419086546
+          "input_seconds": 3.0900021280000374,
+          "output_seconds": 2.1356562679999342
         }
       ],
       "question_id": "5728f7774b864d1900165132",
@@ -3152,6 +4129,7 @@
         "p0268"
       ],
       "source_rank": null,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -3166,49 +4144,50 @@
       }
     },
     {
-      "question": 8,
+      "question": 10,
       "layout": "variable_first",
-      "cached": true,
-      "processed_tokens": 943,
-      "reused_tokens": 572,
-      "output_tokens": 48,
-      "input_seconds": 3.351959857158363,
-      "output_seconds": 5.705966120935045,
-      "model_seconds": 9.057925978093408,
-      "total_seconds": 9.192549791070633,
+      "cached": false,
+      "processed_tokens": 1621,
+      "reused_tokens": 0,
+      "output_tokens": 60,
+      "input_seconds": 5.3559876569999005,
+      "output_seconds": 6.900910328000009,
+      "model_seconds": 12.25689798499991,
+      "total_seconds": 12.27208605699991,
       "requests": [
         {
-          "processed_tokens": 540,
-          "reused_tokens": 6,
-          "output_tokens": 21,
-          "input_seconds": 1.662662771064788,
-          "output_seconds": 2.7820767619414255
+          "processed_tokens": 538,
+          "reused_tokens": 0,
+          "output_tokens": 15,
+          "input_seconds": 1.740189819999955,
+          "output_seconds": 1.5337011889999985
         },
         {
-          "processed_tokens": 403,
-          "reused_tokens": 566,
-          "output_tokens": 27,
-          "input_seconds": 1.6892970860935748,
-          "output_seconds": 2.9238893589936197
+          "processed_tokens": 1083,
+          "reused_tokens": 0,
+          "output_tokens": 45,
+          "input_seconds": 3.6157978369999455,
+          "output_seconds": 5.3672091390000105
         }
       ],
-      "question_id": "5a6cb89e4eec6b001a80a642",
+      "question_id": "5a582cfa770dc0001aef0018",
       "outputs": [
-        "{\"tool\": \"search\", \"query\": \"German translation of Dioscorides' book\"}",
-        "{\"answerable\": true, \"answer\": \"the Rhine-Meuse delta\", \"passage_id\": 2}"
+        "{\"tool\": \"search\", \"query\": \"one catastrophic event\"}",
+        "{\"answerable\": true, \"answer\": \"systematic economic inequalities, within the United States and around the world, have created deep financial 'faultlines\", \"passage_id\": 3}"
       ],
-      "source_paragraph": "p0009",
+      "source_paragraph": "p0011",
       "retrieved_paragraphs": [
-        "p0009",
-        "p0167",
-        "p0022"
+        "p0239",
+        "p0099",
+        "p0215"
       ],
-      "source_rank": 1,
+      "source_rank": null,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
         "cut_off": 0.0,
-        "retrieval_hit": 1.0,
+        "retrieval_hit": 0.0,
         "answered": null,
         "exact_match": null,
         "token_f1": null,
@@ -3224,24 +4203,24 @@
       "processed_tokens": 1230,
       "reused_tokens": 0,
       "output_tokens": 42,
-      "input_seconds": 4.384166317991912,
-      "output_seconds": 4.017941637081094,
-      "model_seconds": 8.402107955073006,
-      "total_seconds": 8.413713890011422,
+      "input_seconds": 4.542629110000121,
+      "output_seconds": 5.186764622999931,
+      "model_seconds": 9.729393733000052,
+      "total_seconds": 9.745111595000026,
       "requests": [
         {
           "processed_tokens": 530,
           "reused_tokens": 0,
           "output_tokens": 15,
-          "input_seconds": 2.1032722109230235,
-          "output_seconds": 1.4952029311098158
+          "input_seconds": 1.770224823000035,
+          "output_seconds": 1.9585487709999825
         },
         {
           "processed_tokens": 700,
           "reused_tokens": 0,
           "output_tokens": 27,
-          "input_seconds": 2.280894107068889,
-          "output_seconds": 2.5227387059712783
+          "input_seconds": 2.772404287000086,
+          "output_seconds": 3.2282158519999484
         }
       ],
       "question_id": "5ad5501f5b96ef001a10ac90",
@@ -3256,6 +4235,7 @@
         "p0118"
       ],
       "source_rank": 1,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -3270,53 +4250,54 @@
       }
     },
     {
-      "question": 3,
-      "layout": "variable_first",
-      "cached": true,
-      "processed_tokens": 921,
-      "reused_tokens": 576,
-      "output_tokens": 49,
-      "input_seconds": 3.036499714013189,
-      "output_seconds": 4.870710250921547,
-      "model_seconds": 7.9072099649347365,
-      "total_seconds": 7.948107871925458,
+      "question": 11,
+      "layout": "stable_first",
+      "cached": false,
+      "processed_tokens": 1386,
+      "reused_tokens": 0,
+      "output_tokens": 45,
+      "input_seconds": 5.176689820999968,
+      "output_seconds": 5.364529498000024,
+      "model_seconds": 10.541219318999993,
+      "total_seconds": 10.55647283199994,
       "requests": [
         {
-          "processed_tokens": 541,
-          "reused_tokens": 5,
-          "output_tokens": 26,
-          "input_seconds": 1.6802694520447403,
-          "output_seconds": 2.606545288930647
+          "processed_tokens": 558,
+          "reused_tokens": 0,
+          "output_tokens": 20,
+          "input_seconds": 2.1641500899999073,
+          "output_seconds": 2.3450309460000653
         },
         {
-          "processed_tokens": 380,
-          "reused_tokens": 571,
-          "output_tokens": 23,
-          "input_seconds": 1.3562302619684488,
-          "output_seconds": 2.2641649619909003
+          "processed_tokens": 828,
+          "reused_tokens": 0,
+          "output_tokens": 25,
+          "input_seconds": 3.012539731000061,
+          "output_seconds": 3.019498551999959
         }
       ],
-      "question_id": "5728f7774b864d1900165132",
+      "question_id": "57060df252bb891400689821",
       "outputs": [
-        "{\"tool\": \"search\", \"query\": \"what antigen binds to in order to elicit a response of the immune system\"}",
-        "{\"answerable\": true, \"answer\": \"antigen\", \"passage_id\": 3}"
+        "{\"tool\": \"search\", \"query\": \"other cities that maintain districts including University Town\"}",
+        "{\"answerable\": true, \"answer\": \"the University of Chicago\", \"passage_id\": 2}"
       ],
-      "source_paragraph": "p0004",
+      "source_paragraph": "p0012",
       "retrieved_paragraphs": [
-        "p0116",
-        "p0160",
-        "p0268"
+        "p0012",
+        "p0026",
+        "p0233"
       ],
-      "source_rank": null,
+      "source_rank": 1,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
         "cut_off": 0.0,
-        "retrieval_hit": 0.0,
+        "retrieval_hit": 1.0,
         "answered": 1.0,
         "exact_match": 0.0,
         "token_f1": 0.0,
-        "token_f1_given_hit": null,
+        "token_f1_given_hit": 0.0,
         "correct_citation": 0.0,
         "correct_abstention": null
       }
@@ -3328,24 +4309,24 @@
       "processed_tokens": 381,
       "reused_tokens": 1049,
       "output_tokens": 50,
-      "input_seconds": 1.5084104269044474,
-      "output_seconds": 4.775228490005247,
-      "model_seconds": 6.283638916909695,
-      "total_seconds": 6.29707410489209,
+      "input_seconds": 1.6662601480001058,
+      "output_seconds": 5.864046799999983,
+      "model_seconds": 7.530306948000089,
+      "total_seconds": 7.547038370000109,
       "requests": [
         {
           "processed_tokens": 29,
           "reused_tokens": 501,
           "output_tokens": 19,
-          "input_seconds": 0.2077809099573642,
-          "output_seconds": 1.749682458001189
+          "input_seconds": 0.27177135900001304,
+          "output_seconds": 2.128955734999977
         },
         {
           "processed_tokens": 352,
           "reused_tokens": 548,
           "output_tokens": 31,
-          "input_seconds": 1.3006295169470832,
-          "output_seconds": 3.0255460320040584
+          "input_seconds": 1.3944887890000928,
+          "output_seconds": 3.735091065000006
         }
       ],
       "question_id": "5726ed6cf1498d1400e8f00c",
@@ -3360,6 +4341,7 @@
         "p0204"
       ],
       "source_rank": 1,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -3374,82 +4356,30 @@
       }
     },
     {
-      "question": 7,
-      "layout": "stable_first",
-      "cached": true,
-      "processed_tokens": 408,
-      "reused_tokens": 1055,
-      "output_tokens": 44,
-      "input_seconds": 1.8570243929279968,
-      "output_seconds": 4.342052672058344,
-      "model_seconds": 6.199077064986341,
-      "total_seconds": 6.213719716994092,
-      "requests": [
-        {
-          "processed_tokens": 35,
-          "reused_tokens": 501,
-          "output_tokens": 19,
-          "input_seconds": 0.2865632449975237,
-          "output_seconds": 1.880559309036471
-        },
-        {
-          "processed_tokens": 373,
-          "reused_tokens": 554,
-          "output_tokens": 25,
-          "input_seconds": 1.570461147930473,
-          "output_seconds": 2.461493363021873
-        }
-      ],
-      "question_id": "57114dfb50c2381900b54a55",
-      "outputs": [
-        "{\"tool\": \"search\", \"query\": \"working fluid used in mercury vapor turbine\"}",
-        "{\"answerable\": true, \"answer\": \"mercury vapor turbine\", \"passage_id\": 3}"
-      ],
-      "source_paragraph": "p0008",
-      "retrieved_paragraphs": [
-        "p0008",
-        "p0102",
-        "p0294"
-      ],
-      "source_rank": 1,
-      "scores": {
-        "valid_call": 1.0,
-        "valid_answer": 1.0,
-        "cut_off": 0.0,
-        "retrieval_hit": 1.0,
-        "answered": 1.0,
-        "exact_match": 0.0,
-        "token_f1": 0.5,
-        "token_f1_given_hit": 0.5,
-        "correct_citation": 0.0,
-        "correct_abstention": null
-      }
-    },
-    {
       "question": 8,
       "layout": "variable_first",
       "cached": false,
       "processed_tokens": 1515,
       "reused_tokens": 0,
       "output_tokens": 48,
-      "input_seconds": 4.779752991045825,
-      "output_seconds": 4.838900775066577,
-      "model_seconds": 9.618653766112402,
-      "total_seconds": 9.630189131130464,
+      "input_seconds": 5.769916686000101,
+      "output_seconds": 5.764105895000057,
+      "model_seconds": 11.534022581000158,
+      "total_seconds": 11.553420164000158,
       "requests": [
         {
           "processed_tokens": 546,
           "reused_tokens": 0,
           "output_tokens": 21,
-          "input_seconds": 1.7387353180674836,
-          "output_seconds": 2.1824153480120003
+          "input_seconds": 1.9353589470000543,
+          "output_seconds": 2.430801018000011
         },
         {
           "processed_tokens": 969,
           "reused_tokens": 0,
           "output_tokens": 27,
-          "input_seconds": 3.0410176729783416,
-          "output_seconds": 2.6564854270545766
+          "input_seconds": 3.834557739000047,
+          "output_seconds": 3.333304877000046
         }
       ],
       "question_id": "5a6cb89e4eec6b001a80a642",
@@ -3464,6 +4394,7 @@
         "p0022"
       ],
       "source_rank": 1,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -3478,30 +4409,83 @@
       }
     },
     {
+      "question": 10,
+      "layout": "variable_first",
+      "cached": true,
+      "processed_tokens": 1063,
+      "reused_tokens": 558,
+      "output_tokens": 60,
+      "input_seconds": 3.9486131660000865,
+      "output_seconds": 7.351457495999853,
+      "model_seconds": 11.30007066199994,
+      "total_seconds": 11.313721383999905,
+      "requests": [
+        {
+          "processed_tokens": 532,
+          "reused_tokens": 6,
+          "output_tokens": 15,
+          "input_seconds": 1.8831118100000594,
+          "output_seconds": 1.6004963989998942
+        },
+        {
+          "processed_tokens": 531,
+          "reused_tokens": 552,
+          "output_tokens": 45,
+          "input_seconds": 2.065501356000027,
+          "output_seconds": 5.7509610969999585
+        }
+      ],
+      "question_id": "5a582cfa770dc0001aef0018",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"one catastrophic event\"}",
+        "{\"answerable\": true, \"answer\": \"systematic economic inequalities, within the United States and around the world, have created deep financial 'faultlines\", \"passage_id\": 3}"
+      ],
+      "source_paragraph": "p0011",
+      "retrieved_paragraphs": [
+        "p0239",
+        "p0099",
+        "p0215"
+      ],
+      "source_rank": null,
+      "failure": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 0.0
+      }
+    },
+    {
       "question": 8,
       "layout": "stable_first",
       "cached": true,
-      "processed_tokens": 425,
-      "reused_tokens": 1065,
+      "processed_tokens": 426,
+      "reused_tokens": 1064,
       "output_tokens": 44,
-      "input_seconds": 1.6027161770034581,
-      "output_seconds": 4.099690031958744,
-      "model_seconds": 5.702406208962202,
-      "total_seconds": 5.7129637990146875,
+      "input_seconds": 1.9976571019998346,
+      "output_seconds": 5.28339617000006,
+      "model_seconds": 7.281053271999895,
+      "total_seconds": 7.304321856999991,
       "requests": [
         {
-          "processed_tokens": 44,
-          "reused_tokens": 502,
+          "processed_tokens": 45,
+          "reused_tokens": 501,
           "output_tokens": 18,
-          "input_seconds": 0.265378957032226,
-          "output_seconds": 1.6331299520097673
+          "input_seconds": 0.3582574879999356,
+          "output_seconds": 2.049903114000017
         },
         {
           "processed_tokens": 381,
           "reused_tokens": 563,
           "output_tokens": 26,
-          "input_seconds": 1.3373372199712321,
-          "output_seconds": 2.4665600799489766
+          "input_seconds": 1.639399613999899,
+          "output_seconds": 3.233493056000043
         }
       ],
       "question_id": "5a6cb89e4eec6b001a80a642",
@@ -3516,6 +4500,7 @@
         "p0167"
       ],
       "source_rank": 1,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -3530,30 +4515,83 @@
       }
     },
     {
+      "question": 9,
+      "layout": "stable_first",
+      "cached": true,
+      "processed_tokens": 457,
+      "reused_tokens": 1052,
+      "output_tokens": 42,
+      "input_seconds": 2.1863819220000096,
+      "output_seconds": 5.5641696220000085,
+      "model_seconds": 7.750551544000018,
+      "total_seconds": 7.766373079999994,
+      "requests": [
+        {
+          "processed_tokens": 33,
+          "reused_tokens": 501,
+          "output_tokens": 18,
+          "input_seconds": 0.32608267600005547,
+          "output_seconds": 2.059567750000042
+        },
+        {
+          "processed_tokens": 424,
+          "reused_tokens": 551,
+          "output_tokens": 24,
+          "input_seconds": 1.860299245999954,
+          "output_seconds": 3.5046018719999665
+        }
+      ],
+      "question_id": "572a07a86aef0514001551d3",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"index of health and social problems\"}",
+        "{\"answerable\": true, \"answer\": \"the Black Death\", \"passage_id\": 3}"
+      ],
+      "source_paragraph": "p0010",
+      "retrieved_paragraphs": [
+        "p0010",
+        "p0058",
+        "p0276"
+      ],
+      "source_rank": 1,
+      "failure": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": 1.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": 0.0,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
       "question": 2,
       "layout": "stable_first",
       "cached": true,
-      "processed_tokens": 239,
-      "reused_tokens": 1047,
+      "processed_tokens": 240,
+      "reused_tokens": 1046,
       "output_tokens": 57,
-      "input_seconds": 0.8911288769450039,
-      "output_seconds": 5.456369154970162,
-      "model_seconds": 6.3474980319151655,
-      "total_seconds": 6.358792281942442,
+      "input_seconds": 1.0940670749999981,
+      "output_seconds": 6.536550147000071,
+      "model_seconds": 7.630617222000069,
+      "total_seconds": 7.645188169999983,
       "requests": [
         {
-          "processed_tokens": 28,
-          "reused_tokens": 502,
+          "processed_tokens": 29,
+          "reused_tokens": 501,
           "output_tokens": 16,
-          "input_seconds": 0.20678864500951022,
-          "output_seconds": 1.3808031909866259
+          "input_seconds": 0.26756935299999896,
+          "output_seconds": 1.7667665740000302
         },
         {
           "processed_tokens": 211,
           "reused_tokens": 545,
           "output_tokens": 41,
-          "input_seconds": 0.6843402319354936,
-          "output_seconds": 4.075565963983536
+          "input_seconds": 0.8264977219999992,
+          "output_seconds": 4.769783573000041
         }
       ],
       "question_id": "5ad5501f5b96ef001a10ac90",
@@ -3568,6 +4606,7 @@
         "p0298"
       ],
       "source_rank": 1,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -3585,27 +4624,27 @@
       "question": 0,
       "layout": "variable_first",
       "cached": true,
-      "processed_tokens": 880,
-      "reused_tokens": 556,
+      "processed_tokens": 879,
+      "reused_tokens": 557,
       "output_tokens": 45,
-      "input_seconds": 2.925497433054261,
-      "output_seconds": 4.818622694932856,
-      "model_seconds": 7.744120127987117,
-      "total_seconds": 7.765579024911858,
+      "input_seconds": 3.1381758959998933,
+      "output_seconds": 5.084266316000026,
+      "model_seconds": 8.222442211999919,
+      "total_seconds": 8.237206639999954,
       "requests": [
         {
-          "processed_tokens": 529,
-          "reused_tokens": 5,
+          "processed_tokens": 528,
+          "reused_tokens": 6,
           "output_tokens": 18,
-          "input_seconds": 1.6322971610352397,
-          "output_seconds": 1.9373549879528582
+          "input_seconds": 1.7408904529999063,
+          "output_seconds": 1.930064352000045
         },
         {
           "processed_tokens": 351,
           "reused_tokens": 551,
           "output_tokens": 27,
-          "input_seconds": 1.2932002720190212,
-          "output_seconds": 2.8812677069799975
+          "input_seconds": 1.397285442999987,
+          "output_seconds": 3.1542019639999808
         }
       ],
       "question_id": "5ad3fb6e604f3c001a3ffb5f",
@@ -3620,6 +4659,7 @@
         "p0047"
       ],
       "source_rank": null,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -3640,24 +4680,24 @@
       "processed_tokens": 1436,
       "reused_tokens": 0,
       "output_tokens": 45,
-      "input_seconds": 4.52941917499993,
-      "output_seconds": 4.842042962904088,
-      "model_seconds": 9.371462137904018,
-      "total_seconds": 9.383443712838925,
+      "input_seconds": 4.833376338999983,
+      "output_seconds": 4.883592300000032,
+      "model_seconds": 9.716968639000015,
+      "total_seconds": 9.732648376000043,
       "requests": [
         {
           "processed_tokens": 534,
           "reused_tokens": 0,
           "output_tokens": 18,
-          "input_seconds": 1.7489827879471704,
-          "output_seconds": 2.183409232995473
+          "input_seconds": 1.8472526249998964,
+          "output_seconds": 1.8630831620000663
         },
         {
           "processed_tokens": 902,
           "reused_tokens": 0,
           "output_tokens": 27,
-          "input_seconds": 2.7804363870527595,
-          "output_seconds": 2.6586337299086154
+          "input_seconds": 2.9861237140000867,
+          "output_seconds": 3.020509137999966
         }
       ],
       "question_id": "5ad3fb6e604f3c001a3ffb5f",
@@ -3672,6 +4712,7 @@
         "p0047"
       ],
       "source_rank": null,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -3692,24 +4733,24 @@
       "processed_tokens": 872,
       "reused_tokens": 562,
       "output_tokens": 44,
-      "input_seconds": 2.8353118340019137,
-      "output_seconds": 4.199589495896362,
-      "model_seconds": 7.034901329898275,
-      "total_seconds": 7.046747603919357,
+      "input_seconds": 3.599251582999841,
+      "output_seconds": 5.1463779050000085,
+      "model_seconds": 8.74562948799985,
+      "total_seconds": 8.76003839699979,
       "requests": [
         {
           "processed_tokens": 533,
           "reused_tokens": 5,
           "output_tokens": 20,
-          "input_seconds": 1.760868235025555,
-          "output_seconds": 1.8307717279531062
+          "input_seconds": 2.2902221439999266,
+          "output_seconds": 2.514442377000023
         },
         {
           "processed_tokens": 339,
           "reused_tokens": 557,
           "output_tokens": 24,
-          "input_seconds": 1.0744435989763588,
-          "output_seconds": 2.3688177679432556
+          "input_seconds": 1.3090294389999144,
+          "output_seconds": 2.6319355279999854
         }
       ],
       "question_id": "5ad3c626604f3c001a3ff013",
@@ -3724,6 +4765,7 @@
         "p0070"
       ],
       "source_rank": 1,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -3744,24 +4786,24 @@
       "processed_tokens": 1456,
       "reused_tokens": 0,
       "output_tokens": 38,
-      "input_seconds": 4.497767518041655,
-      "output_seconds": 3.645491442992352,
-      "model_seconds": 8.143258961034007,
-      "total_seconds": 8.15496123896446,
+      "input_seconds": 4.7737257529997805,
+      "output_seconds": 4.0237773110000035,
+      "model_seconds": 8.797503063999784,
+      "total_seconds": 8.812021122999795,
       "requests": [
         {
           "processed_tokens": 534,
           "reused_tokens": 0,
           "output_tokens": 19,
-          "input_seconds": 1.644208307028748,
-          "output_seconds": 1.7929376310203224
+          "input_seconds": 1.7988705819998358,
+          "output_seconds": 1.9893118669999694
         },
         {
           "processed_tokens": 922,
           "reused_tokens": 0,
           "output_tokens": 19,
-          "input_seconds": 2.8535592110129073,
-          "output_seconds": 1.8525538119720295
+          "input_seconds": 2.9748551709999447,
+          "output_seconds": 2.034465444000034
         }
       ],
       "question_id": "5ad3fb6e604f3c001a3ffb5f",
@@ -3776,6 +4818,7 @@
         "p0195"
       ],
       "source_rank": null,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -3790,44 +4833,45 @@
       }
     },
     {
-      "question": 9,
+      "question": 3,
       "layout": "variable_first",
       "cached": true,
-      "processed_tokens": 879,
-      "reused_tokens": 553,
-      "output_tokens": 37,
-      "input_seconds": 2.961731846095063,
-      "output_seconds": 3.2822735959198326,
-      "model_seconds": 6.244005442014895,
-      "total_seconds": 6.25340245408006,
+      "processed_tokens": 921,
+      "reused_tokens": 576,
+      "output_tokens": 49,
+      "input_seconds": 3.4282844969998223,
+      "output_seconds": 5.432269731999895,
+      "model_seconds": 8.860554228999717,
+      "total_seconds": 8.879068197999686,
       "requests": [
         {
-          "processed_tokens": 528,
-          "reused_tokens": 6,
-          "output_tokens": 14,
-          "input_seconds": 1.7658418490318581,
-          "output_seconds": 1.192443256964907
+          "processed_tokens": 541,
+          "reused_tokens": 5,
+          "output_tokens": 26,
+          "input_seconds": 1.8035809919999792,
+          "output_seconds": 2.7286047599998255
         },
         {
-          "processed_tokens": 351,
-          "reused_tokens": 547,
+          "processed_tokens": 380,
+          "reused_tokens": 571,
           "output_tokens": 23,
-          "input_seconds": 1.1958899970632046,
-          "output_seconds": 2.0898303389549255
+          "input_seconds": 1.624703504999843,
+          "output_seconds": 2.7036649720000696
         }
       ],
-      "question_id": "572a07a86aef0514001551d3",
+      "question_id": "5728f7774b864d1900165132",
       "outputs": [
-        "{\"tool\": \"search\", \"query\": \"index creator\"}",
-        "{\"answerable\": true, \"answer\": \"polytime\", \"passage_id\": 3}"
+        "{\"tool\": \"search\", \"query\": \"what antigen binds to in order to elicit a response of the immune system\"}",
+        "{\"answerable\": true, \"answer\": \"antigen\", \"passage_id\": 3}"
       ],
-      "source_paragraph": "p0010",
+      "source_paragraph": "p0004",
       "retrieved_paragraphs": [
-        "p0260",
-        "p0063",
-        "p0144"
+        "p0116",
+        "p0160",
+        "p0268"
       ],
       "source_rank": null,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -3848,24 +4892,24 @@
       "processed_tokens": 1463,
       "reused_tokens": 0,
       "output_tokens": 44,
-      "input_seconds": 4.7092574359849095,
-      "output_seconds": 3.9970976400654763,
-      "model_seconds": 8.706355076050386,
-      "total_seconds": 8.717306757112965,
+      "input_seconds": 5.408747424000012,
+      "output_seconds": 4.935878580999997,
+      "model_seconds": 10.34462600500001,
+      "total_seconds": 10.36263007399998,
       "requests": [
         {
           "processed_tokens": 536,
           "reused_tokens": 0,
           "output_tokens": 19,
-          "input_seconds": 1.8252421909710392,
-          "output_seconds": 1.6292011090554297
+          "input_seconds": 1.8012684020000052,
+          "output_seconds": 2.021854824000002
         },
         {
           "processed_tokens": 927,
           "reused_tokens": 0,
           "output_tokens": 25,
-          "input_seconds": 2.8840152450138703,
-          "output_seconds": 2.3678965310100466
+          "input_seconds": 3.607479022000007,
+          "output_seconds": 2.9140237569999954
         }
       ],
       "question_id": "57114dfb50c2381900b54a55",
@@ -3880,6 +4924,7 @@
         "p0294"
       ],
       "source_rank": 1,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -3900,24 +4945,24 @@
       "processed_tokens": 904,
       "reused_tokens": 560,
       "output_tokens": 45,
-      "input_seconds": 2.857762119965628,
-      "output_seconds": 4.2141859700204805,
-      "model_seconds": 7.071948089986108,
-      "total_seconds": 7.0834409419912845,
+      "input_seconds": 3.0973892610002167,
+      "output_seconds": 4.78680105300009,
+      "model_seconds": 7.884190314000307,
+      "total_seconds": 7.8988986730003035,
       "requests": [
         {
           "processed_tokens": 531,
           "reused_tokens": 5,
           "output_tokens": 20,
-          "input_seconds": 1.6050339799840003,
-          "output_seconds": 1.7357786550419405
+          "input_seconds": 1.7010514590001549,
+          "output_seconds": 2.072526331000063
         },
         {
           "processed_tokens": 373,
           "reused_tokens": 555,
           "output_tokens": 25,
-          "input_seconds": 1.2527281399816275,
-          "output_seconds": 2.47840731497854
+          "input_seconds": 1.3963378020000619,
+          "output_seconds": 2.7142747220000274
         }
       ],
       "question_id": "57114dfb50c2381900b54a55",
@@ -3932,6 +4977,7 @@
         "p0294"
       ],
       "source_rank": 1,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -3946,30 +4992,136 @@
       }
     },
     {
+      "question": 10,
+      "layout": "stable_first",
+      "cached": false,
+      "processed_tokens": 1621,
+      "reused_tokens": 0,
+      "output_tokens": 34,
+      "input_seconds": 5.457673149999891,
+      "output_seconds": 3.6831917770000473,
+      "model_seconds": 9.140864926999939,
+      "total_seconds": 9.153836916000046,
+      "requests": [
+        {
+          "processed_tokens": 538,
+          "reused_tokens": 0,
+          "output_tokens": 15,
+          "input_seconds": 1.881222434999927,
+          "output_seconds": 1.499140245000035
+        },
+        {
+          "processed_tokens": 1083,
+          "reused_tokens": 0,
+          "output_tokens": 19,
+          "input_seconds": 3.5764507149999645,
+          "output_seconds": 2.1840515320000122
+        }
+      ],
+      "question_id": "5a582cfa770dc0001aef0018",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"one catastrophic event\"}",
+        "{\"answerable\": false, \"answer\": \"\", \"passage_id\": null}"
+      ],
+      "source_paragraph": "p0011",
+      "retrieved_paragraphs": [
+        "p0239",
+        "p0099",
+        "p0215"
+      ],
+      "source_rank": null,
+      "failure": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 1.0
+      }
+    },
+    {
+      "question": 9,
+      "layout": "stable_first",
+      "cached": false,
+      "processed_tokens": 1509,
+      "reused_tokens": 0,
+      "output_tokens": 42,
+      "input_seconds": 5.043531643000051,
+      "output_seconds": 5.142127503999973,
+      "model_seconds": 10.185659147000024,
+      "total_seconds": 10.200170865000018,
+      "requests": [
+        {
+          "processed_tokens": 534,
+          "reused_tokens": 0,
+          "output_tokens": 18,
+          "input_seconds": 1.78300735300013,
+          "output_seconds": 1.8424564679999094
+        },
+        {
+          "processed_tokens": 975,
+          "reused_tokens": 0,
+          "output_tokens": 24,
+          "input_seconds": 3.260524289999921,
+          "output_seconds": 3.2996710360000634
+        }
+      ],
+      "question_id": "572a07a86aef0514001551d3",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"index of health and social problems\"}",
+        "{\"answerable\": true, \"answer\": \"the Black Death\", \"passage_id\": 3}"
+      ],
+      "source_paragraph": "p0010",
+      "retrieved_paragraphs": [
+        "p0010",
+        "p0058",
+        "p0276"
+      ],
+      "source_rank": 1,
+      "failure": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": 1.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": 0.0,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
       "question": 6,
       "layout": "variable_first",
       "cached": false,
       "processed_tokens": 1449,
       "reused_tokens": 0,
       "output_tokens": 38,
-      "input_seconds": 4.565406357054599,
-      "output_seconds": 3.512186767999083,
-      "model_seconds": 8.077593125053681,
-      "total_seconds": 8.091033024014905,
+      "input_seconds": 5.010078465999868,
+      "output_seconds": 4.203011216000277,
+      "model_seconds": 9.213089682000145,
+      "total_seconds": 9.226022361000105,
       "requests": [
         {
           "processed_tokens": 532,
           "reused_tokens": 0,
           "output_tokens": 14,
-          "input_seconds": 1.6232198550133035,
-          "output_seconds": 1.252985161030665
+          "input_seconds": 1.815927580999869,
+          "output_seconds": 1.4387477990001116
         },
         {
           "processed_tokens": 917,
           "reused_tokens": 0,
           "output_tokens": 24,
-          "input_seconds": 2.942186502041295,
-          "output_seconds": 2.2592016069684178
+          "input_seconds": 3.194150884999999,
+          "output_seconds": 2.7642634170001656
         }
       ],
       "question_id": "5ad3fc1f604f3c001a3ffb7c",
@@ -3984,6 +5136,7 @@
         "p0146"
       ],
       "source_rank": null,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -3998,30 +5151,189 @@
       }
     },
     {
+      "question": 8,
+      "layout": "variable_first",
+      "cached": true,
+      "processed_tokens": 943,
+      "reused_tokens": 572,
+      "output_tokens": 48,
+      "input_seconds": 3.2502361500000916,
+      "output_seconds": 5.200500481000063,
+      "model_seconds": 8.450736631000154,
+      "total_seconds": 8.465922250000176,
+      "requests": [
+        {
+          "processed_tokens": 540,
+          "reused_tokens": 6,
+          "output_tokens": 21,
+          "input_seconds": 1.7720868040000823,
+          "output_seconds": 2.148579755000128
+        },
+        {
+          "processed_tokens": 403,
+          "reused_tokens": 566,
+          "output_tokens": 27,
+          "input_seconds": 1.4781493460000092,
+          "output_seconds": 3.051920725999935
+        }
+      ],
+      "question_id": "5a6cb89e4eec6b001a80a642",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"German translation of Dioscorides' book\"}",
+        "{\"answerable\": true, \"answer\": \"the Rhine-Meuse delta\", \"passage_id\": 2}"
+      ],
+      "source_paragraph": "p0009",
+      "retrieved_paragraphs": [
+        "p0009",
+        "p0167",
+        "p0022"
+      ],
+      "source_rank": 1,
+      "failure": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 1.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 0.0
+      }
+    },
+    {
+      "question": 9,
+      "layout": "variable_first",
+      "cached": true,
+      "processed_tokens": 880,
+      "reused_tokens": 552,
+      "output_tokens": 37,
+      "input_seconds": 3.0920529319998877,
+      "output_seconds": 3.8039683880001576,
+      "model_seconds": 6.896021320000045,
+      "total_seconds": 6.909449217999963,
+      "requests": [
+        {
+          "processed_tokens": 529,
+          "reused_tokens": 5,
+          "output_tokens": 14,
+          "input_seconds": 1.8033187109999744,
+          "output_seconds": 1.3499881360000927
+        },
+        {
+          "processed_tokens": 351,
+          "reused_tokens": 547,
+          "output_tokens": 23,
+          "input_seconds": 1.2887342209999133,
+          "output_seconds": 2.453980252000065
+        }
+      ],
+      "question_id": "572a07a86aef0514001551d3",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"index creator\"}",
+        "{\"answerable\": true, \"answer\": \"polytime\", \"passage_id\": 3}"
+      ],
+      "source_paragraph": "p0010",
+      "retrieved_paragraphs": [
+        "p0260",
+        "p0063",
+        "p0144"
+      ],
+      "source_rank": null,
+      "failure": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": 1.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": null,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
+      "question": 9,
+      "layout": "variable_first",
+      "cached": false,
+      "processed_tokens": 1432,
+      "reused_tokens": 0,
+      "output_tokens": 37,
+      "input_seconds": 4.892135994,
+      "output_seconds": 4.189071552000087,
+      "model_seconds": 9.081207546000087,
+      "total_seconds": 9.10049965400026,
+      "requests": [
+        {
+          "processed_tokens": 534,
+          "reused_tokens": 0,
+          "output_tokens": 14,
+          "input_seconds": 1.8321114590000889,
+          "output_seconds": 1.6330859649999638
+        },
+        {
+          "processed_tokens": 898,
+          "reused_tokens": 0,
+          "output_tokens": 23,
+          "input_seconds": 3.0600245349999113,
+          "output_seconds": 2.555985587000123
+        }
+      ],
+      "question_id": "572a07a86aef0514001551d3",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"index creator\"}",
+        "{\"answerable\": true, \"answer\": \"polytime\", \"passage_id\": 3}"
+      ],
+      "source_paragraph": "p0010",
+      "retrieved_paragraphs": [
+        "p0260",
+        "p0063",
+        "p0144"
+      ],
+      "source_rank": null,
+      "failure": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": 1.0,
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "token_f1_given_hit": null,
+        "correct_citation": 0.0,
+        "correct_abstention": null
+      }
+    },
+    {
       "question": 3,
       "layout": "variable_first",
       "cached": false,
       "processed_tokens": 1497,
       "reused_tokens": 0,
       "output_tokens": 49,
-      "input_seconds": 4.600121969007887,
-      "output_seconds": 4.8111225119791925,
-      "model_seconds": 9.41124448098708,
-      "total_seconds": 9.420855805976316,
+      "input_seconds": 4.881995793999977,
+      "output_seconds": 5.244648654000002,
+      "model_seconds": 10.126644447999979,
+      "total_seconds": 10.14341496599991,
       "requests": [
         {
           "processed_tokens": 546,
           "reused_tokens": 0,
           "output_tokens": 26,
-          "input_seconds": 1.7336380319902673,
-          "output_seconds": 2.4783982570515946
+          "input_seconds": 1.7942602610000904,
+          "output_seconds": 2.6556423689999065
         },
         {
           "processed_tokens": 951,
           "reused_tokens": 0,
           "output_tokens": 23,
-          "input_seconds": 2.8664839370176196,
-          "output_seconds": 2.332724254927598
+          "input_seconds": 3.0877355329998863,
+          "output_seconds": 2.589006285000096
         }
       ],
       "question_id": "5728f7774b864d1900165132",
@@ -4036,6 +5348,7 @@
         "p0268"
       ],
       "source_rank": null,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -4056,24 +5369,24 @@
       "processed_tokens": 1438,
       "reused_tokens": 0,
       "output_tokens": 43,
-      "input_seconds": 4.501056998968124,
-      "output_seconds": 4.330096289049834,
-      "model_seconds": 8.831153288017958,
-      "total_seconds": 8.845030694035813,
+      "input_seconds": 4.7841054120001445,
+      "output_seconds": 4.730589206999866,
+      "model_seconds": 9.51469461900001,
+      "total_seconds": 9.529320138000003,
       "requests": [
         {
           "processed_tokens": 532,
           "reused_tokens": 0,
           "output_tokens": 19,
-          "input_seconds": 1.6305236029438674,
-          "output_seconds": 1.7187708590645343
+          "input_seconds": 1.7595019240000056,
+          "output_seconds": 2.0209098819998417
         },
         {
           "processed_tokens": 906,
           "reused_tokens": 0,
           "output_tokens": 24,
-          "input_seconds": 2.870533396024257,
-          "output_seconds": 2.6113254299852997
+          "input_seconds": 3.024603488000139,
+          "output_seconds": 2.7096793250000246
         }
       ],
       "question_id": "57274e975951b619008f87f9",
@@ -4088,6 +5401,7 @@
         "p0125"
       ],
       "source_rank": 1,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -4102,44 +5416,98 @@
       }
     },
     {
-      "question": 9,
+      "question": 10,
       "layout": "stable_first",
       "cached": true,
-      "processed_tokens": 457,
-      "reused_tokens": 1052,
-      "output_tokens": 42,
-      "input_seconds": 1.7990978970192373,
-      "output_seconds": 3.931622704025358,
-      "model_seconds": 5.730720601044595,
-      "total_seconds": 5.742884882027283,
+      "processed_tokens": 567,
+      "reused_tokens": 1054,
+      "output_tokens": 34,
+      "input_seconds": 2.3440021149999666,
+      "output_seconds": 4.043794284000114,
+      "model_seconds": 6.387796399000081,
+      "total_seconds": 6.403458118000117,
       "requests": [
         {
-          "processed_tokens": 33,
-          "reused_tokens": 501,
-          "output_tokens": 18,
-          "input_seconds": 0.2582314070314169,
-          "output_seconds": 1.7499357810011134
+          "processed_tokens": 36,
+          "reused_tokens": 502,
+          "output_tokens": 15,
+          "input_seconds": 0.22612268100010624,
+          "output_seconds": 1.4856940669999403
         },
         {
-          "processed_tokens": 424,
-          "reused_tokens": 551,
-          "output_tokens": 24,
-          "input_seconds": 1.5408664899878204,
-          "output_seconds": 2.1816869230242446
+          "processed_tokens": 531,
+          "reused_tokens": 552,
+          "output_tokens": 19,
+          "input_seconds": 2.1178794339998603,
+          "output_seconds": 2.558100217000174
         }
       ],
-      "question_id": "572a07a86aef0514001551d3",
+      "question_id": "5a582cfa770dc0001aef0018",
       "outputs": [
-        "{\"tool\": \"search\", \"query\": \"index of health and social problems\"}",
-        "{\"answerable\": true, \"answer\": \"the Black Death\", \"passage_id\": 3}"
+        "{\"tool\": \"search\", \"query\": \"one catastrophic event\"}",
+        "{\"answerable\": false, \"answer\": \"\", \"passage_id\": null}"
       ],
-      "source_paragraph": "p0010",
+      "source_paragraph": "p0011",
       "retrieved_paragraphs": [
-        "p0010",
-        "p0058",
-        "p0276"
+        "p0239",
+        "p0099",
+        "p0215"
+      ],
+      "source_rank": null,
+      "failure": null,
+      "scores": {
+        "valid_call": 1.0,
+        "valid_answer": 1.0,
+        "cut_off": 0.0,
+        "retrieval_hit": 0.0,
+        "answered": null,
+        "exact_match": null,
+        "token_f1": null,
+        "token_f1_given_hit": null,
+        "correct_citation": null,
+        "correct_abstention": 1.0
+      }
+    },
+    {
+      "question": 11,
+      "layout": "stable_first",
+      "cached": true,
+      "processed_tokens": 308,
+      "reused_tokens": 1078,
+      "output_tokens": 45,
+      "input_seconds": 1.3587414669998452,
+      "output_seconds": 4.9336747390000255,
+      "model_seconds": 6.292416205999871,
+      "total_seconds": 6.308833654999717,
+      "requests": [
+        {
+          "processed_tokens": 57,
+          "reused_tokens": 501,
+          "output_tokens": 20,
+          "input_seconds": 0.37281942899994647,
+          "output_seconds": 2.137427652000042
+        },
+        {
+          "processed_tokens": 251,
+          "reused_tokens": 577,
+          "output_tokens": 25,
+          "input_seconds": 0.9859220379998987,
+          "output_seconds": 2.7962470869999834
+        }
+      ],
+      "question_id": "57060df252bb891400689821",
+      "outputs": [
+        "{\"tool\": \"search\", \"query\": \"other cities that maintain districts including University Town\"}",
+        "{\"answerable\": true, \"answer\": \"the University of Chicago\", \"passage_id\": 2}"
+      ],
+      "source_paragraph": "p0012",
+      "retrieved_paragraphs": [
+        "p0012",
+        "p0026",
+        "p0233"
       ],
       "source_rank": 1,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -4160,24 +5528,24 @@
       "processed_tokens": 1490,
       "reused_tokens": 0,
       "output_tokens": 44,
-      "input_seconds": 5.051584945991635,
-      "output_seconds": 4.660020540934056,
-      "model_seconds": 9.711605486925691,
-      "total_seconds": 9.724733483977616,
+      "input_seconds": 4.991926753000143,
+      "output_seconds": 4.795231801999989,
+      "model_seconds": 9.787158555000133,
+      "total_seconds": 9.80392000300003,
       "requests": [
         {
           "processed_tokens": 546,
           "reused_tokens": 0,
           "output_tokens": 18,
-          "input_seconds": 1.8922060939949006,
-          "output_seconds": 1.7853935799794272
+          "input_seconds": 1.7876516710000487,
+          "output_seconds": 1.8298873480000566
         },
         {
           "processed_tokens": 944,
           "reused_tokens": 0,
           "output_tokens": 26,
-          "input_seconds": 3.1593788519967347,
-          "output_seconds": 2.874626960954629
+          "input_seconds": 3.2042750820000947,
+          "output_seconds": 2.9653444539999327
         }
       ],
       "question_id": "5a6cb89e4eec6b001a80a642",
@@ -4192,6 +5560,7 @@
         "p0167"
       ],
       "source_rank": 1,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -4212,24 +5581,24 @@
       "processed_tokens": 1430,
       "reused_tokens": 0,
       "output_tokens": 50,
-      "input_seconds": 4.700756452977657,
-      "output_seconds": 5.540930659044534,
-      "model_seconds": 10.241687112022191,
-      "total_seconds": 10.255123474053107,
+      "input_seconds": 4.782621152000047,
+      "output_seconds": 5.495319883000093,
+      "model_seconds": 10.27794103500014,
+      "total_seconds": 10.294470644000057,
       "requests": [
         {
           "processed_tokens": 530,
           "reused_tokens": 0,
           "output_tokens": 19,
-          "input_seconds": 1.747246711049229,
-          "output_seconds": 1.871933315997012
+          "input_seconds": 1.7786197919999722,
+          "output_seconds": 1.9954909040000075
         },
         {
           "processed_tokens": 900,
           "reused_tokens": 0,
           "output_tokens": 31,
-          "input_seconds": 2.9535097419284284,
-          "output_seconds": 3.668997343047522
+          "input_seconds": 3.004001360000075,
+          "output_seconds": 3.4998289790000854
         }
       ],
       "question_id": "5726ed6cf1498d1400e8f00c",
@@ -4244,6 +5613,7 @@
         "p0204"
       ],
       "source_rank": 1,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -4261,27 +5631,27 @@
       "question": 1,
       "layout": "variable_first",
       "cached": true,
-      "processed_tokens": 882,
-      "reused_tokens": 556,
+      "processed_tokens": 883,
+      "reused_tokens": 555,
       "output_tokens": 43,
-      "input_seconds": 3.090044835000299,
-      "output_seconds": 4.586772350012325,
-      "model_seconds": 7.676817185012624,
-      "total_seconds": 7.693352743983269,
+      "input_seconds": 3.2600988790002248,
+      "output_seconds": 4.958048367999936,
+      "model_seconds": 8.21814724700016,
+      "total_seconds": 8.238418635000244,
       "requests": [
         {
-          "processed_tokens": 526,
-          "reused_tokens": 6,
+          "processed_tokens": 527,
+          "reused_tokens": 5,
           "output_tokens": 19,
-          "input_seconds": 1.700822192011401,
-          "output_seconds": 2.0150327780283988
+          "input_seconds": 1.9260050400000637,
+          "output_seconds": 2.262290842000084
         },
         {
           "processed_tokens": 356,
           "reused_tokens": 550,
           "output_tokens": 24,
-          "input_seconds": 1.3892226429888979,
-          "output_seconds": 2.571739571983926
+          "input_seconds": 1.334093839000161,
+          "output_seconds": 2.695757525999852
         }
       ],
       "question_id": "57274e975951b619008f87f9",
@@ -4296,6 +5666,7 @@
         "p0125"
       ],
       "source_rank": 1,
+      "failure": null,
       "scores": {
         "valid_call": 1.0,
         "valid_answer": 1.0,
@@ -4312,19 +5683,20 @@
   ],
   "checks": {
     "generated_tokens_identical": true,
-    "compared_requests": 40,
-    "largest_logit_difference": 2.765655517578125e-05,
+    "compared_requests": 48,
+    "largest_logit_difference": 3.0517578125e-05,
     "logit_tolerance": 0.001,
     "logits_within_tolerance": true,
-    "requests": 168,
+    "requests": 211,
     "token_accounting_exact": true,
-    "masked_outputs_completed": 124,
+    "masked_outputs_completed": 168,
     "masked_outputs_cut_off": 0,
     "completed_masked_outputs_all_valid": true,
+    "masks_keep_allowed_outputs": true,
     "search_calls_follow_questions": true,
-    "runtime_seconds": 748.7251660419861,
+    "runtime_seconds": 819.3355616040001,
     "runtime_within_limit": true,
     "all_passed": true,
-    "machine_idle": false
+    "machine_idle": true
   }
 }

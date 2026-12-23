@@ -1,6 +1,9 @@
 """The study: size planning, quality runs, timing runs, checks and summaries."""
 
+import json
 import random
+from collections import Counter
+from collections.abc import Mapping
 from dataclasses import asdict, dataclass
 from itertools import product
 from pathlib import Path
@@ -22,7 +25,8 @@ from grounded_extraction.metrics import (
 )
 from grounded_extraction.retrieval import Question
 
-MODES = {"free": False, "constrained": True}
+MODES = ("free", "constrained")
+FAILURES = ("answered_without_search", "not_valid_json", "wrong_schema", "cut_off")
 STEPS = ("search_call", "answer")
 COUNTERS = ("processed_tokens", "reused_tokens", "output_tokens", "input_seconds", "output_seconds")
 FRACTIONAL_METRICS = {"token_f1", "token_f1_given_hit"}
@@ -31,8 +35,8 @@ FEWEST_FIT_QUESTIONS = 6
 PRICE_TOLERANCE = 0.2
 LOGIT_TOLERANCE = 1e-3
 TIME_LIMIT = 900.0
-TIMING_SHARE = 0.65
-SAFETY_FACTOR = 1.25
+TIMING_SHARE = 0.75
+SAFETY_FACTOR = 1.15
 CLOSING_SECONDS = 20.0
 
 
@@ -53,18 +57,17 @@ def plan_timing(question_seconds: float, settings: Settings, available: float) -
 
 
 def plan_quality(
-    run_seconds: float, timing_questions: int, settings: Settings, available: float
+    question_seconds: float, timing_questions: int, settings: Settings, available: float
 ) -> tuple[int, float]:
     """Return the even number of quality questions that fit and the predicted seconds.
 
-    A question needs one run per output mode. The constrained run of a timing question exists
-    already, so all timing questions are always part of the quality questions.
+    The timing questions have both output modes already, so only further questions cost time.
     """
-    runs = int((available - CLOSING_SECONDS) / (SAFETY_FACTOR * run_seconds))
-    affordable = (runs + timing_questions) // 2
+    further = int((available - CLOSING_SECONDS) / (SAFETY_FACTOR * question_seconds))
+    affordable = timing_questions + max(0, further)
     count = min(settings.quality_questions, affordable - affordable % 2)
     count = max(timing_questions, count)
-    return count, (2 * count - timing_questions) * run_seconds
+    return count, (count - timing_questions) * question_seconds
 
 
 def schedule(questions: int, seed: int) -> list[tuple[int, Layout, bool]]:
@@ -99,8 +102,27 @@ def score(question: Question, trace: Trace) -> dict[str, float | None]:
     return {name: None if value is None else float(value) for name, value in row.items()}
 
 
+def failure_kind(trace: Trace) -> str | None:
+    """Return why a run gave no valid answer, or None if it gave one.
+
+    The last output decides. A first reply that is an answer object instead of a search call is
+    counted as answered without search, whether or not it matches the answer schema.
+    """
+    if trace.answer is not None:
+        return None
+    if not trace.generations[-1].finished:
+        return "cut_off"
+    try:
+        value = json.loads(trace.outputs[-1])
+    except ValueError:
+        return "not_valid_json"
+    if trace.call is None and isinstance(value, dict) and "answer" in value and "tool" not in value:
+        return "answered_without_search"
+    return "wrong_schema"
+
+
 def describe(question: Question, trace: Trace) -> dict:
-    """Return the outputs, the retrieved paragraphs and the scores of one run."""
+    """Return the outputs, the retrieved paragraphs, the failure and the scores of one run."""
     found, source = [passage.id for passage in trace.passages], question.paragraph_id
     return {
         "question_id": question.id,
@@ -108,30 +130,60 @@ def describe(question: Question, trace: Trace) -> dict:
         "source_paragraph": source,
         "retrieved_paragraphs": found,
         "source_rank": found.index(source) + 1 if source in found else None,
+        "failure": failure_kind(trace),
         "scores": score(question, trace),
         "trace": trace,
     }
 
 
 def run_quality(
-    assistant: Assistant, questions: list[Question], timing: list[dict], cache: PrefixCache
+    assistant: Assistant,
+    questions: list[Question],
+    known: Mapping[str, Trace],
+    cache: PrefixCache,
 ) -> list[dict]:
     """Answer every question in both output modes with the cache on.
 
-    The constrained runs of the timing questions are taken from the cached stable-first runs.
+    `known` holds constrained runs that exist already, by question id. A free run that the masks
+    would not change also counts as the constrained run.
     """
-    known = {
-        row["question"]: row["trace"]
-        for row in timing
-        if row["cached"] and row["layout"] == Layout.STABLE_FIRST
-    }
     rows = []
-    for (number, question), (mode, constrained) in product(enumerate(questions), MODES.items()):
-        trace = known.get(number) if constrained else None
-        if trace is None:
-            trace = assistant.answer(question.text, Layout.STABLE_FIRST, constrained, cache)
-        rows.append({"mode": mode} | describe(question, trace))
+    for question in questions:
+        free = assistant.answer(question.text, Layout.STABLE_FIRST, False, cache)
+        constrained = known.get(question.id)
+        if constrained is None:
+            constrained = free
+            if not assistant.unchanged_by_masks(free):
+                constrained = assistant.answer(question.text, Layout.STABLE_FIRST, True, cache)
+        for mode, trace in zip(MODES, (free, constrained), strict=True):
+            rows.append({"mode": mode} | describe(question, trace))
     return rows
+
+
+def compare_modes(assistant: Assistant, rows: list[dict]) -> tuple[float, bool]:
+    """Compare separately generated free and constrained runs of the timing questions.
+
+    Returns the mean seconds that a further question needs, and whether each free run that the
+    masks would not change has the same tokens as its constrained run.
+    """
+    seconds, equal = [], True
+    for free, constrained in zip(rows[::2], rows[1::2], strict=True):
+        left, right = free["trace"], constrained["trace"]
+        unchanged = assistant.unchanged_by_masks(left)
+        seconds.append(left.seconds + (0.0 if unchanged else right.seconds))
+        if unchanged:
+            tokens = [[item.tokens for item in trace.generations] for trace in (left, right)]
+            equal &= tokens[0] == tokens[1]
+    return float(np.mean(seconds)), equal
+
+
+def summarise_failures(rows: list[dict]) -> dict:
+    """Count valid answers and each kind of failure per output mode."""
+    result = {}
+    for mode in MODES:
+        kinds = Counter(row["failure"] for row in rows if row["mode"] == mode)
+        result[mode] = {"valid_answer": kinds[None]} | {kind: kinds[kind] for kind in FAILURES}
+    return result
 
 
 def summarise_scores(table: pd.DataFrame) -> dict:
@@ -143,16 +195,22 @@ def summarise_scores(table: pd.DataFrame) -> dict:
 
 
 def summarise_quality(rows: list[dict]) -> dict:
-    """Estimate every metric per mode and the paired difference between the modes."""
+    """Estimate every metric per mode and the paired difference between the modes.
+
+    `differing_pairs` counts the questions on which the modes differ. If there are none, the
+    bootstrap interval has no width and says nothing about the uncertainty.
+    """
     tables = {
         mode: pd.DataFrame([row["scores"] for row in rows if row["mode"] == mode], dtype=float)
         for mode in MODES
     }
     difference = tables["constrained"] - tables["free"]
+    paired = {}
+    for metric in difference:
+        values = difference[metric].dropna()
+        paired[metric] = estimate(values) | {"differing_pairs": int(np.count_nonzero(values))}
     return {mode: summarise_scores(table) for mode, table in tables.items()} | {
-        "constrained_minus_free": {
-            metric: estimate(difference[metric].dropna()) for metric in difference
-        }
+        "constrained_minus_free": paired
     }
 
 
@@ -171,7 +229,7 @@ def run_timing(
         row = dict(zip(("question", "layout", "cached"), run, strict=True))
         row |= {name: trace.total(name) for name in COUNTERS}
         row["model_seconds"] = row["input_seconds"] + row["output_seconds"]
-        row["total_seconds"] = row["model_seconds"] + trace.search_seconds
+        row["total_seconds"] = trace.seconds
         row["requests"] = [
             {name: getattr(generation, name) for name in COUNTERS}
             for generation in trace.generations
@@ -359,8 +417,10 @@ def run_experiment(assets: Path, settings: Settings, started: float) -> dict:
     """Run the complete study and return the content of the results file.
 
     `started` is the `perf_counter` value from which the time limit counts. The warm-up of the
-    caches sets the number of timing questions. The timing runs then set the number of quality
-    questions; this uses their times only, before any quality metric is summarised.
+    caches sets the number of timing questions; it counts cached runs as uncached ones, so it
+    predicts too much rather than too little. The timing questions are then answered in both
+    output modes, and the times of these runs, not their scores, set the number of quality
+    questions.
     """
     results = {"assets": retrieval.check_assets(assets)}
     results["settings"] = asdict(settings) | {"output_token_limit": OUTPUT_LIMIT}
@@ -383,17 +443,22 @@ def run_experiment(assets: Path, settings: Settings, started: float) -> dict:
     print(f"{timing_count} timing questions, about {question_seconds:.0f} s each", flush=True)
     timing = run_timing(assistant, questions[:timing_count], caches, settings.seed)
 
-    timing_frame = pd.DataFrame(timing)
-    usual = timing_frame["cached"] & (timing_frame["layout"] == Layout.STABLE_FIRST)
-    run_seconds = float(timing_frame.loc[usual, "total_seconds"].mean())
+    timing_frame, cache = pd.DataFrame(timing), caches[Layout.STABLE_FIRST]
+    known = {
+        questions[row["question"]].id: row["trace"]
+        for row in timing
+        if row["cached"] and row["layout"] == Layout.STABLE_FIRST
+    }
+    quality = run_quality(assistant, questions[:timing_count], known, cache)
+    mean_seconds, masks_keep_tokens = compare_modes(assistant, quality)
     available = TIME_LIMIT - (perf_counter() - started)
-    count, predicted = plan_quality(run_seconds, timing_count, settings, available)
+    count, predicted = plan_quality(mean_seconds, timing_count, settings, available)
     results["plan"] = {
         "timing_seconds_available": timing_available,
         "timing_seconds_per_question_predicted": question_seconds,
         "timing_questions": timing_count,
         "quality_seconds_available": available,
-        "quality_seconds_per_run": run_seconds,
+        "quality_seconds_per_further_question": mean_seconds,
         "quality_seconds_predicted": predicted,
         "quality_questions": count,
         "safety_factor": SAFETY_FACTOR,
@@ -401,15 +466,16 @@ def run_experiment(assets: Path, settings: Settings, started: float) -> dict:
         "reduced": (count, timing_count)
         != (settings.quality_questions, settings.timing_questions),
     }
-    print(f"{count} quality questions, about {predicted:.0f} s in total", flush=True)
+    print(f"{count} quality questions, about {predicted:.0f} s more", flush=True)
     questions = questions[:count]
-    quality = run_quality(assistant, questions, timing, caches[Layout.STABLE_FIRST])
+    quality += run_quality(assistant, questions[timing_count:], {}, cache)
 
-    checks = check_runs(quality, timing)
+    checks = check_runs(quality, timing) | {"masks_keep_allowed_outputs": masks_keep_tokens}
     for row in quality + timing:
         del row["trace"]
     hits = [q.paragraph_id in {found.id for found in index.search(q.text)} for q in questions]
     results["quality"] = summarise_quality(quality)
+    results["failures"] = summarise_failures(quality)
     results["retrieval_hit_with_question_as_query"] = proportion(hits)
     results["timing"] = summarise_timing(timing_frame)
     results["timing"]["reuse_by_step"] = summarise_reuse(timing)

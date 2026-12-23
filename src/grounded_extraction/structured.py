@@ -145,3 +145,13 @@ class TokenMask:
             blocked[self._stop] = state not in self._accepting
             self._memory[state] = blocked, following
         return self._memory[state]
+
+    def allows(self, tokens: Sequence[int]) -> bool:
+        """Return whether no token of a complete output, nor its end, would be blocked."""
+        state = START
+        for token in tokens:
+            blocked, following = self.step(state)
+            if blocked[token]:
+                return False
+            state = int(following[token])
+        return state in self._accepting

@@ -77,6 +77,7 @@ def test_mask_and_validator_agree(reply, expected) -> None:
     for byte in text.encode():
         state = automaton.rows[state][byte]
     assert (state in automaton.accepting) == expected
+    assert TokenMask(automaton, VOCABULARY, STOP).allows(list(text.encode())) == expected
     assert (parse(GroundedAnswer, text) is not None) == expected
 
 

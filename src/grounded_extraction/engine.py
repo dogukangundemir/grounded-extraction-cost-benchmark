@@ -6,16 +6,11 @@ from time import perf_counter
 
 import numpy as np
 import torch
-from torch.nn.functional import scaled_dot_product_attention
-from transformers import AttentionInterface, AttentionMaskInterface, PreTrainedModel
-from transformers.cache_utils import Cache, DynamicLayer
-from transformers.masking_utils import sdpa_mask
+from transformers import DynamicCache, PreTrainedModel
 
 from grounded_extraction.structured import START, TokenMask
 
-ATTENTION = "grouped_sdpa"
-CAPACITY = 2048
-PROFILE_STEPS = 16
+PROFILE_STEPS = 8
 PROFILE_BLOCK = 128
 
 
@@ -42,57 +37,6 @@ class Generation:
     first_logits: np.ndarray
 
 
-def grouped_attention(module, query, key, value, attention_mask, scaling=None, **_):
-    """Attention for key-value heads that are shared by several query heads.
-
-    The library passes `enable_gqa` to PyTorch, whose documentation lists fused kernels for it on
-    CUDA only. Here a single query token is regrouped to the key-value heads instead, which needs
-    no copy of the cached states. Longer inputs repeat the key-value heads once.
-    """
-    batch, heads, length, width = query.shape
-    groups = heads // key.shape[1]
-    if length == 1:
-        query = query.reshape(batch, key.shape[1], groups, width)
-    else:
-        key, value = (states.repeat_interleave(groups, dim=1) for states in (key, value))
-    causal = length > 1 and attention_mask is None
-    output = scaled_dot_product_attention(
-        query, key, value, attn_mask=attention_mask, is_causal=causal, scale=scaling
-    )
-    return output.reshape(batch, heads, length, width).transpose(1, 2).contiguous(), None
-
-
-AttentionInterface.register(ATTENTION, grouped_attention)
-AttentionMaskInterface.register(ATTENTION, sdpa_mask)
-
-
-class PreallocatedLayer(DynamicLayer):
-    """Key-value states in a buffer with spare room, so a new token does not copy the old ones."""
-
-    def __init__(self, **kwargs) -> None:
-        super().__init__(**kwargs)
-        self._buffers: tuple[torch.Tensor, ...] = ()
-
-    def update(self, key_states, value_states, *args, **kwargs):
-        """Append the new states and return views of all states."""
-        if not self.is_initialized:
-            self.lazy_initialization(key_states, value_states)
-        new, start = (key_states, value_states), self.get_seq_length()
-        end = start + key_states.shape[-2]
-        if not self._buffers or self._buffers[0].shape[-2] < end:
-            room = max(CAPACITY, 2 * end)
-            self._buffers = tuple(
-                states.new_empty((*states.shape[:-2], room, states.shape[-1])) for states in new
-            )
-            if start:
-                for buffer, old in zip(self._buffers, (self.keys, self.values), strict=True):
-                    buffer[..., :start, :] = old
-        for buffer, states in zip(self._buffers, new, strict=True):
-            buffer[..., start:end, :] = states
-        self.keys, self.values = (buffer[..., :end, :] for buffer in self._buffers)
-        return self.keys, self.values
-
-
 def common_prefix_length(left: Sequence[int], right: Sequence[int]) -> int:
     """Return the number of leading tokens that both sequences share."""
     pairs = enumerate(zip(left, right, strict=False))
@@ -102,9 +46,9 @@ def common_prefix_length(left: Sequence[int], right: Sequence[int]) -> int:
 class PrefixCache:
     """Key-value states of the most recent token sequence (one slot)."""
 
-    def __init__(self, layer: type[DynamicLayer] = PreallocatedLayer) -> None:
+    def __init__(self) -> None:
         self.tokens: list[int] = []
-        self.states = Cache(layer_class_to_replicate=layer)
+        self.states = DynamicCache()
 
     def keep_prefix(self, prompt: Sequence[int]) -> None:
         """Drop states after the common prefix. The last prompt token is always processed
@@ -184,19 +128,12 @@ def choose_threads(block_ms: dict[int, float], step_ms: dict[int, float]) -> Thr
 
 @torch.inference_mode()
 def profile(model: PreTrainedModel, prompt: list[int]) -> tuple[Threads, dict]:
-    """Time forward passes after `prompt` and choose the thread counts.
-
-    One-token passes are also timed with the attention and cache layer of the library, to show
-    what the replacements in this module change.
-    """
-    cores = torch.get_num_threads()
+    """Time forward passes after `prompt` and choose the thread counts."""
+    cores, cache = torch.get_num_threads(), PrefixCache()
     counts = sorted({count for count in (1, 2, 3, 4, cores) if count <= cores})
 
-    def forward_ms(length: int, threads: int, repeats: int, cache: PrefixCache) -> float:
+    def forward_ms(length: int, threads: int, repeats: int) -> float:
         torch.set_num_threads(threads)
-        cache.keep_prefix(prompt)
-        if len(cache.tokens) < len(prompt) - 1:
-            _forward(model, prompt[len(cache.tokens) : -1], cache)
         seconds = []
         for _ in range(repeats + 1):
             cache.keep_prefix(prompt)
@@ -205,19 +142,13 @@ def profile(model: PreTrainedModel, prompt: list[int]) -> tuple[Threads, dict]:
             seconds.append(perf_counter() - started)
         return 1000 * float(np.median(seconds[1:]))
 
-    own = PrefixCache()
-    steps = {count: forward_ms(1, count, PROFILE_STEPS, own) for count in counts}
-    blocks = {count: forward_ms(PROFILE_BLOCK, count, 3, own) for count in counts}
+    _forward(model, prompt[:-1], cache)
+    steps = {count: forward_ms(1, count, PROFILE_STEPS) for count in counts}
+    blocks = {count: forward_ms(PROFILE_BLOCK, count, 3) for count in counts}
     threads = choose_threads(blocks, steps)
-    replaced = forward_ms(1, threads.step, PROFILE_STEPS, PrefixCache())
-    model.set_attn_implementation("sdpa")
-    library = forward_ms(1, threads.step, PROFILE_STEPS, PrefixCache(DynamicLayer))
-    model.set_attn_implementation(ATTENTION)
     return threads, {
         "context_tokens": len(prompt),
         "threads": asdict(threads),
-        "one_token_ms_library_defaults": library,
-        "one_token_ms_this_engine": replaced,
         "one_token_ms_by_threads": steps,
         "block_tokens": PROFILE_BLOCK,
         "block_ms_by_threads": blocks,

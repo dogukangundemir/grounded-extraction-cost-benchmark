@@ -28,8 +28,9 @@ ROOT = Path(__file__).resolve().parent
 LONGEST_WAIT = 120.0
 
 
-def wait_for_idle(started: float) -> None:
+def wait_for_idle() -> None:
     """Wait at most `LONGEST_WAIT` seconds for the load of earlier programs to drop."""
+    started = perf_counter()
     while psutil.getloadavg()[0] > IDLE_LOAD and perf_counter() - started < LONGEST_WAIT:
         sleep(2)
 
@@ -40,16 +41,19 @@ def main() -> int:
     parser.add_argument("--quick", action="store_true", help="short run with few questions")
     parser.add_argument("--download", action="store_true", help="only download the assets")
     options = parser.parse_args()
+    (ROOT / "results").mkdir(exist_ok=True)
     if options.download:
         download_assets(ROOT / "assets")
         return 0
-    torch.set_num_threads(psutil.cpu_count(logical=False) or 1)
+    usable = len(os.sched_getaffinity(0))
+    torch.set_num_threads(min(psutil.cpu_count(logical=False) or usable, usable))
     short = Settings(quality_questions=6, timing_questions=2)
     settings = short if options.quick else Settings()
-    started = perf_counter()
+    waiting_since = perf_counter()
     if not options.quick:
-        wait_for_idle(started)
-    machine = environment() | {"seconds_waited_for_idle": perf_counter() - started}
+        wait_for_idle()
+    started = perf_counter()
+    machine = environment() | {"seconds_waited_for_idle": started - waiting_since}
     load = machine["load_average_before_the_run"]
     if load > IDLE_LOAD:
         print(f"WARNING: load average {load:.1f}; the times will be marked unusable", flush=True)

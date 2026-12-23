@@ -13,7 +13,6 @@ from tokenizers import Tokenizer, decoders, models, pre_tokenizers
 from transformers import LlamaConfig, LlamaForCausalLM
 
 from grounded_extraction.engine import (
-    ATTENTION,
     PrefixCache,
     Threads,
     choose_threads,
@@ -34,9 +33,7 @@ def model() -> LlamaForCausalLM:
     sizes = {"vocab_size": 258, "hidden_size": 32, "intermediate_size": 64}
     heads = {"num_hidden_layers": 2, "num_attention_heads": 4, "num_key_value_heads": 2}
     config = LlamaConfig(**sizes, **heads, max_position_embeddings=8192)
-    built = LlamaForCausalLM(config).double().eval()
-    built.set_attn_implementation(ATTENTION)
-    return built
+    return LlamaForCausalLM(config).double().eval()
 
 
 @pytest.fixture(scope="module")
@@ -56,11 +53,14 @@ def test_prefix_matcher_equals_the_standard_library() -> None:
         assert common_prefix_length(left, right) == len(os.path.commonprefix([left, right]))
 
 
-def test_cached_generation_equals_full_recomputation(model) -> None:
+@pytest.mark.parametrize(("dtype", "tolerance"), [(torch.float64, 1e-5), (torch.float32, 1e-3)])
+def test_cached_generation_equals_full_recomputation(model, dtype, tolerance) -> None:
     """The reference is the library's plain attention without any cache.
 
-    Its softmax runs in 32-bit precision even for this 64-bit model, hence the tolerance.
+    The study runs in 32-bit precision. The softmax of the reference does so even for the 64-bit
+    model, hence the tolerance in that case.
     """
+    model = copy.deepcopy(model).to(dtype)
     reference = copy.deepcopy(model)
     reference.set_attn_implementation("eager")
     rng = random.Random(3)
@@ -76,7 +76,8 @@ def test_cached_generation_equals_full_recomputation(model) -> None:
         result = generate(model, prompt, stop_token=-1, limit=8, cache=cache)
         assert prompt + result.tokens == sequence
         assert not result.finished and result.output_tokens == 8
-        np.testing.assert_allclose(result.first_logits, logits[0], atol=1e-5)
+        assert result.first_logits.dtype == logits[0].dtype == str(dtype).removeprefix("torch.")
+        np.testing.assert_allclose(result.first_logits, logits[0], rtol=0, atol=tolerance)
         shared = len(os.path.commonprefix([previous, prompt]))
         assert result.reused_tokens == min(shared, len(prompt) - 1)
         assert result.processed_tokens == len(prompt) - result.reused_tokens
@@ -97,9 +98,7 @@ def test_speed_check_chooses_threads_from_its_reported_times(model) -> None:
         torch.set_num_threads(before)
     blocks, steps = report["block_ms_by_threads"], report["one_token_ms_by_threads"]
     assert min(*blocks.values(), *steps.values()) > 0
-    assert min(report["one_token_ms_library_defaults"], report["one_token_ms_this_engine"]) > 0
     assert threads == choose_threads(blocks, steps)
-    assert model.config._attn_implementation == ATTENTION
 
 
 def test_example_replies_are_chat_turns_in_the_canonical_form() -> None:
@@ -160,6 +159,9 @@ def test_masked_loop_is_valid_even_for_an_untrained_model(model, tokenizer, layo
         assert cached.outputs == plain.outputs
         assert cached.total("reused_tokens") > plain.total("reused_tokens") == 0
         assert cached.total("prompt_tokens") == plain.total("processed_tokens")
+        assert assistant.unchanged_by_masks(plain)
+        free = assistant.answer(question, layout, False, None)
+        assert free.answer is None and not assistant.unchanged_by_masks(free)
 
 
 def test_output_cut_off_by_the_limit_is_a_failure(model, tokenizer) -> None:
